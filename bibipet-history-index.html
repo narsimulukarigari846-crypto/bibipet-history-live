@@ -36,9 +36,9 @@ footer{text-align:center;padding:25px;color:var(--muted);font-size:13px}
 <div class="panel"><span class="tag">ప్రాజెక్ట్ ప్రారంభ దశ</span><h2>బీబీపేట్ చరిత్ర పరిశోధన కేంద్రం</h2>
 <p>బీబీపేట్ గ్రామానికి సంబంధించిన పాత రికార్డులు, జనగణన, భూమి-సర్వే పత్రాలు, చెరువులు, దేవాలయాలు, శాసనాలు, మౌఖిక సంప్రదాయాలను సేకరించి ఆధారాలతో పుస్తకంగా రూపొందించేందుకు ఈ పోర్టల్.</p>
 <div class="grid">
-<div class="stat"><strong>16</strong>ప్రతిపాదిత పరిశోధనా విభాగాలు</div>
-<div class="stat"><strong>09</strong>పుస్తక అధ్యాయాల ప్రణాళిక</div>
-<div class="stat"><strong>0</strong>ప్రస్తుతం కనెక్ట్ చేసిన ఆటోమేటిక్ బాట్‌లు</div>
+<div class="stat"><strong id="botCount">16</strong>నమోదైన పరిశోధనా బాట్‌లు</div>
+<div class="stat"><strong id="chapterCount">09</strong>పుస్తక అధ్యాయాల ప్రణాళిక</div>
+<div class="stat"><strong id="taskCount">0</strong>నమోదైన పరిశోధన పనులు</div>
 </div></div>
 <div class="panel"><h2>పరిశోధన నియమం</h2><p>ప్రతి చారిత్రక వాదనకు మూలాధారం, తేదీ/పేజీ వివరాలు, విశ్వసనీయత స్థాయి ఉండాలి. నిర్ధారణ కాని స్థానిక కథనాలను జానపద సంప్రదాయాలుగా మాత్రమే గుర్తించాలి. ఆధారం లేని విషయాలను నిజాలుగా ప్రచురించకూడదు.</p></div>
 </section>
@@ -55,7 +55,7 @@ footer{text-align:center;padding:25px;color:var(--muted);font-size:13px}
 <div class="chapter"><b>9. ఆధారాల సూచిక & తదుపరి పరిశోధన</b><p class="muted">గ్రంథసూచి, పత్రాల జాబితా, పరిశోధన లోటులు.</p></div>
 </div></section>
 <section id="bots" hidden>
-<div class="panel"><h2>16 పరిశోధనా బాట్‌ల విభాగాలు</h2><p class="muted">ఇవి ప్రస్తుతం పాత్రల జాబితా మాత్రమే. Backend, AI API, ఆటోమేటిక్ షెడ్యూలింగ్ కనెక్ట్ అయ్యే వరకు ఇవి నిజంగా పనిచేస్తున్నాయని భావించకండి.</p>
+<div class="panel"><h2>16 పరిశోధనా బాట్‌ల విభాగాలు</h2><p class="muted">ఈ 16 పరిశోధనా బాట్‌ల తాజా Backend స్థితి ఇక్కడ కనిపిస్తుంది. AI పరిశోధన పనులు, ఆధారాల పరిశీలన, మానవ ధృవీకరణ స్థితులను వేరుగా చూపిస్తాం.</p><p id="botUpdated" class="muted" aria-live="polite">స్థితి కోసం వేచి ఉంది…</p>
 <div class="grid" id="botgrid"></div></div>
 </section>
 <section id="research" hidden>
@@ -67,8 +67,13 @@ footer{text-align:center;padding:25px;color:var(--muted);font-size:13px}
 </main>
 <footer>ఈ ఫైల్ GitHubలో ప్రారంభ వెర్షన్‌గా ఉపయోగించవచ్చు. నిజమైన AI పరిశోధన, డేటాబేస్ నిల్వ, 24/7 షెడ్యూలింగ్ ఇంకా backend అమలు అవసరం.</footer>
 <script>
-const names=["జనగణన & గ్రామ రికార్డులు","రెవెన్యూ & భూమి పత్రాలు","పాత మ్యాపులు & సరిహద్దులు","శాసనాల పరిశోధన","చెరువులు & నీటి వ్యవస్థలు","దేవాలయాలు & వారసత్వం","మౌఖిక చరిత్రలు","కుటుంబ & సమాజ రికార్డులు","చారిత్రక భౌగోళిక పరిశోధన","జిల్లా & రాష్ట్ర ఆర్కైవ్స్","మూలాధార ధృవీకరణ","Citation & Metadata","విషయాల క్రాస్-చెక్","పుస్తక అధ్యాయాల రచన","తెలుగు భాషా సంపాదకత్వం","గ్రంథసూచి & నాణ్యత తనిఖీ"];
-document.getElementById("botgrid").innerHTML=names.map((n,i)=>`<div class="stat"><strong>${String(i+1).padStart(2,"0")}</strong>${n}<p class="muted">Backend కనెక్షన్ పెండింగ్</p></div>`).join("");
-document.querySelectorAll("nav button").forEach(b=>b.addEventListener("click",()=>{document.querySelectorAll("nav button").forEach(x=>x.classList.remove("active"));b.classList.add("active");document.querySelectorAll("main section").forEach(s=>s.hidden=s.id!==b.dataset.tab)}));
+const names=[["census-revenue","జనగణన & గ్రామ రికార్డులు"],["revenue-records","రెవెన్యూ & భూమి పత్రాలు"],["maps-boundaries","పాత మ్యాపులు & సరిహద్దులు"],["inscriptions","శాసనాల పరిశోధన"],["tanks-water","చెరువులు & నీటి వ్యవస్థలు"],["temples-heritage","దేవాలయాలు & వారసత్వం"],["oral-history","మౌఖిక చరిత్రలు"],["family-records","కుటుంబ & సమాజ రికార్డులు"],["historical-geography","చారిత్రక భౌగోళిక పరిశోధన"],["gazetteer-archives","జిల్లా & రాష్ట్ర ఆర్కైవ్స్"],["source-verification","మూలాధార ధృవీకరణ"],["citation-extraction","Citation & Metadata"],["cross-checking","విషయాల క్రాస్-చెక్"],["chapter-drafting","పుస్తక అధ్యాయాల రచన"],["telugu-editor","తెలుగు భాషా సంపాదకత్వం"],["quality-auditor","గ్రంథసూచి & నాణ్యత తనిఖీ"]];
+const api="https://aqvnqdziuojbsczthtnn.supabase.co/functions/v1/bibipet-public-dashboard";
+const statusText=s=>({working:"పని చేస్తోంది",idle:"విశ్రాంతి",waiting_approval:"అనుమతి కోసం వేచి ఉంది",error:"లోపం",paused:"నిలిపివేశారు"}[s]||s||"స్థితి లేదు");
+const esc=s=>String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+function renderBots(bots){const byId=new Map((bots||[]).map(b=>[b.id,b]));document.getElementById("botgrid").innerHTML=names.map(([id,label],i)=>{const b=byId.get(id);const state=b?.status||"idle";const task=b?.current_task?'<p class="muted">'+esc(b.current_task)+'</p>':"";return '<div class="stat"><strong>'+String(i+1).padStart(2,"0")+'</strong>'+label+'<p class="muted">'+(b?statusText(state):"Backendలో రిజిస్టర్ వివరాలు లేవు")+'</p>'+task+'</div>';}).join("");}
+async function loadDashboard(){const status=document.getElementById("liveStatus");status.textContent="లైవ్ Backend డేటా తనిఖీ అవుతోంది…";try{const response=await fetch(api,{cache:"no-store"});if(!response.ok)throw new Error("HTTP "+response.status);const data=await response.json();if(!data.ok)throw new Error("Dashboard data unavailable");renderBots(data.bots||[]);document.getElementById("botCount").textContent=String((data.bots||[]).length);document.getElementById("taskCount").textContent=String(data.task_total??0);document.getElementById("chapterCount").textContent=String(data.chapter_total??9);const bc=data.bot_counts||{},tc=data.task_counts||{};status.textContent="లైవ్ కనెక్షన్ పనిచేస్తోంది · బాట్‌లు: "+(data.bots||[]).length+" · పని చేస్తున్నవి: "+(bc.working||0)+" · Queue: "+(tc.queued||0)+" · పూర్తయిన పనులు: "+(tc.succeeded||0)+" · విఫలమైనవి: "+(tc.failed||0)+" · ఆధారాలు: "+(data.source_total??0)+" · సమీక్షలో క్లెయిమ్‌లు: "+((data.claim_counts||{}).needs_review||0);document.getElementById("botUpdated").textContent="చివరి డేటా నవీకరణ: "+new Date(data.generated_at).toLocaleString("te-IN");}catch(error){status.textContent="లైవ్ Backend కనెక్షన్ అందుబాటులో లేదు. తర్వాత మళ్లీ ప్రయత్నించండి.";document.getElementById("botUpdated").textContent="స్థితి పొందలేకపోయాం.";}}
+document.querySelectorAll("nav button").forEach(b=>b.addEventListener("click",()=>{document.querySelectorAll("nav button").forEach(x=>x.classList.remove("active"));b.classList.add("active");document.querySelectorAll("main section").forEach(s=>s.hidden=s.id!==b.dataset.tab);}));
+loadDashboard();setInterval(loadDashboard,60000);
 </script>
 </body></html>
