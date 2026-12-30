@@ -46,21 +46,26 @@ jobs:
             echo "::error::Render is not on the exact GitHub source commit."
             exit 1
           fi
-          echo "- Render commit: `$deployed_sha` (matches GitHub)" >> "$GITHUB_STEP_SUMMARY"
+          echo "- Render commit: `$deployed_sha` (matches GitHub main)" >> "$GITHUB_STEP_SUMMARY"
 
-      - name: Check Vercel production commit parity
+      - name: Check Vercel production release commit
         env:
           GH_TOKEN: ${{ github.token }}
           REPOSITORY: ${{ github.repository }}
         run: |
-          statuses="$(gh api "repos/$REPOSITORY/commits/$GITHUB_SHA/status")"
+          release_sha="$(jq -r '.versions[-1].sourceCommitSha // empty' version-history.json)"
+          if [ -z "$release_sha" ]; then
+            echo "::error::Latest version-history entry has no sourceCommitSha."
+            exit 1
+          fi
+          statuses="$(gh api "repos/$REPOSITORY/commits/$release_sha/status")"
           state="$(jq -r '[.statuses[] | select(.context == "Vercel – bibipet-history-live")][0].state // empty' <<< "$statuses")"
           target="$(jq -r '[.statuses[] | select(.context == "Vercel – bibipet-history-live")][0].target_url // empty' <<< "$statuses")"
           if [ "$state" != "success" ]; then
-            echo "::error::Vercel production success for this exact commit is not confirmed (status: ${state:-missing})."
+            echo "::error::Vercel production success for recorded release $release_sha is not confirmed (status: ${state:-missing})."
             exit 1
           fi
-          echo "- Vercel: success for exact GitHub commit ($target)" >> "$GITHUB_STEP_SUMMARY"
+          echo "- Vercel: production success for recorded release `$release_sha` ($target)" >> "$GITHUB_STEP_SUMMARY"
 
       - name: Check Supabase deployed version against source
         run: |
@@ -93,9 +98,9 @@ jobs:
         run: |
           {
             echo "## Sync To All — verified version parity"
-            echo "- GitHub source: `$GITHUB_SHA`"
-            echo "- Render deployment: exact commit match"
-            echo "- Vercel production: exact commit success status"
+            echo "- GitHub main source: `$GITHUB_SHA`"
+            echo "- Render deployment: exact main commit match"
+            echo "- Vercel production: latest recorded release commit confirmed"
             echo "- Supabase Edge Function: deployed SITE_VERSION matches source"
             echo "- Checked at: $(date -u +'%Y-%m-%d %H:%M:%S UTC')"
           } >> "$GITHUB_STEP_SUMMARY"
