@@ -30,6 +30,15 @@ jobs:
           script: |
             const fs = require('fs');
             const sha = context.sha;
+            const commitResult = await github.rest.repos.getCommit({...context.repo, ref: sha});
+            const commit = commitResult.data;
+            const changedFiles = (commit.files || []).map(f => f.filename);
+
+            if (changedFiles.length > 0 && changedFiles.every(path => path.startsWith('.github/workflows/'))) {
+              core.info('Skipping website version history: this commit changes GitHub Actions workflows only, not the public website.');
+              return;
+            }
+
             let successfulStatus = null;
             for (let attempt = 0; attempt < 60; attempt++) {
               const result = await github.rest.repos.getCombinedStatusForRef({
@@ -51,8 +60,6 @@ jobs:
               throw new Error('Vercel production success was not confirmed within 10 minutes; no LIVE version was created.');
             }
 
-            const commitResult = await github.rest.repos.getCommit({...context.repo, ref: sha});
-            const commit = commitResult.data;
             const lines = (commit.commit.message || 'Website production update').split('\n');
             const subject = lines[0];
             const readField = (label, fallback) => {
@@ -76,9 +83,8 @@ jobs:
               hour: '2-digit', minute: '2-digit', hour12: true
             }).format(date) + ' IST';
 
-            const changedFiles = (commit.files || []).map(f => f.filename).slice(0, 20);
             const fileSummary = changedFiles.length
-              ? 'మారిన ఫైళ్లు: ' + changedFiles.join(', ')
+              ? 'మారిన ఫైళ్లు: ' + changedFiles.slice(0, 20).join(', ')
               : 'ఈ విడుదలలోని కోడ్ మార్పులు GitHub commit ఆధారంగా నమోదు చేయబడ్డాయి.';
             history.versions.push({
               version: nextVersion,
