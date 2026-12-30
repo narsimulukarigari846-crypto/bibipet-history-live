@@ -1,7 +1,7 @@
 {
-  "version": "50",
+  "version": "51",
   "label": "LIVE",
-  "updatedAt": "2026-12-30T09:02:00.000Z",
-  "summary": "Add TV-style live Telugu news ticker",
+  "updatedAt": "2026-12-30T09:18:13.000Z",
+  "summary": "Simplify bilingual website policies for visitors",
   "refreshIntervalSeconds": 10
 }
