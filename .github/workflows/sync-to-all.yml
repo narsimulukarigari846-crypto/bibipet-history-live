@@ -46,7 +46,7 @@ jobs:
             echo "::error::Render is not on the exact GitHub source commit."
             exit 1
           fi
-          echo "- Render commit: `$deployed_sha` (matches GitHub main)" >> "$GITHUB_STEP_SUMMARY"
+          echo "- Render commit: $deployed_sha (matches GitHub main)" >> "$GITHUB_STEP_SUMMARY"
 
       - name: Check live website version parity (Vercel and Render)
         run: |
@@ -74,8 +74,8 @@ jobs:
             echo "::error::Render live version does not match GitHub source version $expected."
             exit 1
           fi
-          echo "- Vercel live version: `$vercel_version` (matches GitHub)" >> "$GITHUB_STEP_SUMMARY"
-          echo "- Render live version: `$render_version` (matches GitHub)" >> "$GITHUB_STEP_SUMMARY"
+          echo "- Vercel live version: $vercel_version (matches GitHub)" >> "$GITHUB_STEP_SUMMARY"
+          echo "- Render live version: $render_version (matches GitHub)" >> "$GITHUB_STEP_SUMMARY"
 
       - name: Check Supabase deployed version against source
         run: |
@@ -102,13 +102,13 @@ jobs:
             echo "::error::Supabase deployed version does not match the checked-out source version."
             exit 1
           fi
-          echo "- Supabase Edge Function version: `$actual` (matches source)" >> "$GITHUB_STEP_SUMMARY"
+          echo "- Supabase Edge Function version: $actual (matches source)" >> "$GITHUB_STEP_SUMMARY"
 
       - name: Summarize verified parity
         run: |
           {
             echo "## Sync To All — verified version parity"
-            echo "- GitHub main source: `$GITHUB_SHA`"
+            echo "- GitHub main source: $GITHUB_SHA"
             echo "- Render deployment: exact main commit match"
             echo "- Vercel and Render public version.json: both match GitHub source"
             echo "- Supabase Edge Function: deployed SITE_VERSION matches source"
