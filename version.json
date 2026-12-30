@@ -1,7 +1,7 @@
 {
-  "version": "52",
+  "version": "53",
   "label": "LIVE",
-  "updatedAt": "2026-12-30T09:33:37.000Z",
-  "summary": "Fix blank space before Bibipet history ticker headlines",
+  "updatedAt": "2026-12-30T10:26:02.000Z",
+  "summary": "Set Google Translate button to exact menu dimensions",
   "refreshIntervalSeconds": 10
 }
