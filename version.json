@@ -1,7 +1,7 @@
 {
-  "version": "41",
+  "version": "42",
   "label": "LIVE",
-  "updatedAt": "2026-12-30T03:33:16.000Z",
-  "summary": "Clarify homepage media player cards",
+  "updatedAt": "2026-12-30T04:27:11.000Z",
+  "summary": "Add PostHog web analytics and browser error tracking",
   "refreshIntervalSeconds": 10
 }

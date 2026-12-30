@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "currentVersion": 41,
+  "currentVersion": 42,
   "versions": [
     {
       "version": 35,
@@ -105,6 +105,20 @@
       "evidence": "Vercel production status: success · https://vercel.com/narsimulukarigari846-6959/bibipet-history-live/CzrbpWJcDAs4J7CPjgTZopiT33SB",
       "sourceCommitSha": "b2731ad83b9a13840c4aca644b4ce3b10c21f26d",
       "commitUrl": "https://github.com/narsimulukarigari846-crypto/bibipet-history-live/commit/b2731ad83b9a13840c4aca644b4ce3b10c21f26d"
+    },
+    {
+      "version": 42,
+      "status": "LIVE",
+      "releaseDate": "2026-12-30T04:27:11.000Z",
+      "releaseDateLabel": "30 డిసెంబర్, 2026 09:57 AMకి IST",
+      "title": "Add PostHog web analytics and browser error tracking",
+      "feature": "Add PostHog web analytics and browser error tracking. మారిన ఫైళ్లు: index.html",
+      "why": "ఈ మార్పును ప్రొడక్షన్ వెబ్‌సైట్‌లో ప్రజలకు అందుబాటులోకి తీసుకురావడానికి.",
+      "how": "GitHub main branch commitను Vercel Production విజయవంతంగా deploy చేసినట్లు నిర్ధారించిన తర్వాత ఈ విడుదల రికార్డును ఆటోమేటిక్‌గా నమోదు చేశాము. మారిన ఫైళ్లు: index.html",
+      "benefit": "ఈ వెర్షన్‌లో విడుదలైన మార్పులు లైవ్ వెబ్‌సైట్‌లో అందుబాటులో ఉంటాయి.",
+      "evidence": "Vercel production status: success · https://vercel.com/narsimulukarigari846-6959/bibipet-history-live/2FXa2dR1THzJpuVR2AYgFDQivvKn",
+      "sourceCommitSha": "0087a79dc8bd621fbdab717b0d2653059509dc95",
+      "commitUrl": "https://github.com/narsimulukarigari846-crypto/bibipet-history-live/commit/0087a79dc8bd621fbdab717b0d2653059509dc95"
     }
   ]
 }
