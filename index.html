@@ -251,36 +251,46 @@ posthog.init('phc_tVkzKjkcgUo8eYKEMq4GPN3JkFdHfSPryKtG65LQKSKZ',{
 }
 @media(prefers-reduced-motion:reduce){.bibipet-version-chip:not(.update-ready)::before{animation:none}}
 </style><style id="bibipet-brand-menu-translate-layout">
-/* Keep the identity bar; place navigation and working language control on their own row. */
-.header .brandrow{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:nowrap;padding:7px 3.5%}
-.header .brandrow .brand{order:0;min-width:0}
-.header .brandrow .bibipet-version-chip{order:0;margin-left:auto;flex:0 0 auto}
-.header .navrow{max-width:1400px;margin:0 auto;position:relative;display:flex;align-items:center;gap:10px;padding:0 3.5% 7px;min-height:42px}
-.header .navrow .nav{order:1;flex:1;justify-content:flex-end;gap:clamp(10px,1.5vw,22px);flex-wrap:wrap}
-.header .navrow .bibipet-language-tool{order:2;position:relative;left:auto;right:auto;top:auto;z-index:100;display:flex;align-items:center;gap:4px;flex:0 0 auto;margin:0}
-.header .navrow .bibipet-language-panel{top:calc(100% + 7px);left:auto;right:0;z-index:100001}
-.header .navrow .navbtn{display:none}
+/* Single heritage identity and navigation bar; all original controls remain functional. */
+.header{position:sticky;top:0;z-index:50;overflow:visible;background:radial-gradient(ellipse at 12% 0%,#55705b66,transparent 42%),radial-gradient(ellipse at 88% 100%,#a9824533,transparent 38%),linear-gradient(115deg,#1c3027 0%,#263b30 48%,#1d2d25 100%);border-bottom:2px solid #a98245;box-shadow:0 8px 24px #17251e26}
+.header:before{content:"";position:absolute;inset:0;pointer-events:none;opacity:.15;background-image:repeating-linear-gradient(135deg,transparent 0 17px,#d6bd8b 18px,transparent 19px 36px),radial-gradient(circle at 50% 50%,transparent 0 34px,#e2c98d 35px,transparent 36px);background-size:72px 72px,144px 144px}
+.header .brandrow{position:relative;z-index:1;max-width:1500px;min-height:76px;margin:auto;padding:10px 3%;display:flex;align-items:center;gap:clamp(8px,1.2vw,18px);flex-wrap:nowrap}
+.header .brand{flex:0 0 auto;display:flex;align-items:center;gap:10px;min-width:0}
+.header .seal{width:43px;height:43px;flex:0 0 43px;border:1px solid #d7b976;color:#f3d99f;background:linear-gradient(145deg,#ffffff18,#00000018);box-shadow:inset 0 0 0 3px #e8d5a51a,0 3px 12px #0003}
+.header .brand h1{font:700 clamp(14px,1.45vw,20px)/1.35 var(--tel);color:#f3dfb6;margin:0;text-shadow:0 2px 12px #0005;white-space:nowrap}
+.header .brand p{font:10px var(--serif);letter-spacing:.1em;color:#d6c5a2;margin:3px 0 0;white-space:nowrap}
+.header .bibipet-version-chip{flex:0 0 auto;margin:0 0 0 auto;color:#e6d8bd;background:#ffffff0d;border:1px solid #c5a66c66}
+.header .navbtn{display:none;flex:0 0 auto;border:1px solid #d1b478;border-radius:7px;background:#ffffff12;color:#f4dfb5;padding:8px 10px;min-height:38px}
+.header .bibipet-language-tool{position:relative;z-index:5;display:flex;align-items:center;gap:5px;flex:0 0 auto;margin:0}
+.header .bibipet-language-trigger{width:36px;height:36px;border:1px solid #d7b976;border-radius:8px;background:linear-gradient(145deg,#f1dfba,#c8a56a);color:#26372f;font-weight:800;box-shadow:0 3px 10px #0003}
+.header .bibipet-language-hint{color:#e5d5b6;font-size:8px;max-width:80px;line-height:1.3}
+.header .bibipet-language-panel{top:calc(100% + 10px);left:auto;right:0;z-index:100001}
+.header .nav{display:flex;align-items:center;justify-content:flex-end;gap:clamp(7px,.9vw,14px);flex:1 1 auto;min-width:0;flex-wrap:wrap;color:#f0e5d1;font-size:clamp(9px,.78vw,11px)}
+.header .nav a{color:#f0e5d1;padding:6px 0;white-space:nowrap}
+.header .nav a:after{background:#e4c17e}
+.header .nav .author-nav-link{color:#f2d28e!important}
+@media(max-width:1100px) and (min-width:801px){.header .brandrow{gap:8px;padding-left:2%;padding-right:2%}.header .brand h1{font-size:14px}.header .brand p{font-size:8px}.header .seal{width:36px;height:36px;flex-basis:36px}.header .nav{gap:7px;font-size:9px}.header .nav a{padding:5px 0}.header .bibipet-version-chip{font-size:7px;padding:3px 5px}.header .bibipet-language-hint{display:none}}
 @media(max-width:800px){
- .header .brandrow{padding:6px 3%;gap:8px;flex-wrap:wrap}
- .header .brandrow .brand{flex:1 1 auto}
- .header .brandrow .bibipet-version-chip{margin-left:auto}
- .header .navrow{padding:5px 3%;min-height:42px;justify-content:flex-end;gap:9px}
- .header .navrow .navbtn{display:block;order:1;flex:0 0 auto}
- .header .navrow .bibipet-language-tool{order:2;flex:0 0 auto}
- .header .navrow .bibipet-language-trigger{width:32px;height:32px}
- .header .navrow .bibipet-language-hint{display:none}
- .header .navrow .nav{display:none;position:absolute;top:100%;left:0;right:0;z-index:100000;order:3;flex:none;background:#f7f2e9;flex-direction:column;align-items:stretch;gap:0;padding:10px 6%;border-bottom:1px solid var(--line);box-shadow:0 10px 20px #0001}
- .header .navrow .nav.open{display:flex}
- .header .navrow .nav a{padding:12px 0;border-bottom:1px solid var(--line)}
+ .header .brandrow{min-height:60px;padding:7px 3%;gap:7px;flex-wrap:nowrap}
+ .header .brand{flex:1 1 auto;min-width:0;gap:7px}
+ .header .seal{width:34px;height:34px;flex-basis:34px;font-size:16px}
+ .header .brand h1{font-size:clamp(11px,3.3vw,15px);white-space:normal;line-height:1.3}
+ .header .brand p{font-size:clamp(6px,1.8vw,8px);letter-spacing:.06em}
+ .header .bibipet-version-chip{display:none}
+ .header .navbtn{display:block;order:2}
+ .header .bibipet-language-tool{order:3}
+ .header .bibipet-language-trigger{width:35px;height:35px}
+ .header .bibipet-language-hint{display:none}
+ .header .nav{display:none;position:absolute;top:calc(100% + 1px);left:0;right:0;z-index:100000;max-height:72vh;overflow:auto;overscroll-behavior:contain;flex:none;flex-direction:column;align-items:stretch;gap:0;padding:10px 6% 14px;background:linear-gradient(145deg,#263b30,#1c2c24);border:1px solid #a98245;border-top:0;box-shadow:0 14px 24px #0004;font-size:12px}
+ .header .nav.open{display:flex}
+ .header .nav a{padding:11px 0;border-bottom:1px solid #e0c78c33;white-space:normal}
+ .header .nav a:last-child{border-bottom:0}
 }
-@media(max-width:360px){
- .header .brandrow .brand h1{font-size:12px}
- .header .brandrow .brand p{font-size:7px}
- .header .brandrow .bibipet-version-chip{font-size:7px}
-}
+@media(max-width:360px){.header .brand h1{font-size:11px}.header .brand p{font-size:6px}.header .navbtn{padding:6px 8px;min-height:34px}.header .bibipet-language-trigger{width:33px;height:33px}}
+@media(prefers-reduced-motion:reduce){.header *{animation:none!important;transition:none!important}}
 </style></head><body class="site-motion"><div id="bibipet-welcome-loader" role="status" aria-live="polite"><div class="bwl-card"><div class="bwl-kicker">WELCOME TO BIBIPET HERITAGE</div><h1 class="bwl-title">బీబీపేట్ మహోన్నత చరిత్ర</h1><p class="bwl-note">తెలంగాణ నేల సంస్కృతి, సంప్రదాయాలు, వీరగాథలు, వారసత్వ సంపదను అన్వేషించేందుకు విచ్చేసిన మీకు హృదయపూర్వక స్వాగతం!</p><div class="bwl-runway"><img class="bwl-horse" src="https://aqvnqdziuojbsczthtnn.supabase.co/storage/v1/object/public/bibipet-loader-assets/black-horse-rider-buffering-oneway.gif" alt="నల్ల గుర్రంపై స్వారీ చేస్తున్న వ్యక్తి యానిమేషన్"></div><div class="bwl-track"><div class="bwl-fill" id="bwl-fill"></div></div><div class="bwl-pct" id="bwl-pct">0%</div><div class="bwl-wait">మన గతాన్ని తెలుసుకుందాం… మన వారసత్వాన్ని భావితరాలకు అందిద్దాం.</div></div></div><audio id="bibipet-hoofbeat-audio" preload="auto" src="https://aqvnqdziuojbsczthtnn.supabase.co/storage/v1/object/public/bibipet-loader-assets/bibipet-horse-hooves.mp3"></audio><div class="progress" id="progress"></div>
 <div class="topline"><span>BIBIPET · KAMAREDDY · TELANGANA</span><span>మన ఊరు · మన వారసత్వం · మన చరిత్ర</span></div>
-<header class="header"><div class="brandrow"><a class="brand" href="#home"><div class="seal">B</div><div><h1>బీబీపేట్ మహోన్నత చరిత్ర</h1><p>BIBIPET · A GLORIOUS HISTORY</p></div></a><div class="bibipet-version-chip" id="bibipet-version-status" role="status" aria-live="polite">LIVE · v2026.12.30.02</div></div><div class="navrow"><button class="navbtn" id="navbtn" aria-label="Open menu">☰</button><div class="bibipet-language-tool" id="bibipetLanguageTool"><button type="button" class="bibipet-language-trigger" id="bibipetLanguageToggle" aria-label="భాష మార్చండి" aria-expanded="false" title="Google Translate">文A</button><span class="bibipet-language-hint">మీ భాషలో చదవడానికి నొక్కండి</span><div class="bibipet-language-panel" id="bibipetLanguagePanel"><div class="gtranslate_wrapper"></div></div></div><nav class="nav" id="nav"><a href="/book.html">పుస్తకం చదవండి</a><a href="#home">Home</a><a href="#about">గ్రామ పరిచయం</a><a href="#heritage">వారసత్వం</a><a href="#gallery">Gallery</a><a href="#timeline">కాలక్రమం</a><a href="#music-player">Music Player</a><a href="#video-music-player">Video Music Player</a><a href="#video-player">Video Player</a><a href="#remote-control">Remote Control</a><a href="#bookshelf">పుస్తకం</a><a href="#vision-2028">మన విజన్</a><a class="author-nav-link" href="/author-login.html">✥ రచయిత Login</a></nav></div></header>
+<header class="header"><div class="brandrow"><a class="brand" href="#home"><div class="seal">B</div><div><h1>బీబీపేట్ మహోన్నత చరిత్ర</h1><p>BIBIPET · A GLORIOUS HISTORY</p></div></a><div class="bibipet-version-chip" id="bibipet-version-status" role="status" aria-live="polite">LIVE · v2026.12.30.02</div><button class="navbtn" id="navbtn" aria-label="Open menu" aria-controls="nav" aria-expanded="false">☰</button><div class="bibipet-language-tool" id="bibipetLanguageTool"><button type="button" class="bibipet-language-trigger" id="bibipetLanguageToggle" aria-label="భాష మార్చండి" aria-expanded="false" title="Google Translate">文A</button><span class="bibipet-language-hint">మీ భాషలో చదవడానికి నొక్కండి</span><div class="bibipet-language-panel" id="bibipetLanguagePanel"><div class="gtranslate_wrapper"></div></div></div><nav class="nav" id="nav"><a href="/book.html">పుస్తకం చదవండి</a><a href="#home">Home</a><a href="#about">గ్రామ పరిచయం</a><a href="#heritage">వారసత్వం</a><a href="#gallery">Gallery</a><a href="#timeline">కాలక్రమం</a><a href="#music-player">Music Player</a><a href="#video-music-player">Video Music Player</a><a href="#video-player">Video Player</a><a href="#remote-control">Remote Control</a><a href="#bookshelf">పుస్తకం</a><a href="#vision-2028">మన విజన్</a><a class="author-nav-link" href="/author-login.html">✥ రచయిత Login</a></nav></div></header>
 <section id="bibipet-player-intros" aria-label="మూడు ప్రత్యేక మీడియా ప్లేయర్లు">
 <a class="bpi-card" href="#music-player" aria-label="Music Player — తెలుగు సంగీతం వినండి"><span class="bpi-icon" aria-hidden="true">🎧</span><span class="bpi-copy"><span class="bpi-title">మీ ఉల్లాసం కోసం సంగీతం</span><span class="bpi-desc">మీరు ఎంచుకున్న భాషలో పాటలు వినండి</span><span class="bpi-action">మీకు అందుబాటులో ఇక్కడ క్లిక్ చేయండి →</span></span></a>
 <a class="bpi-card" href="#video-music-player" aria-label="Video Music Player — పాటల వీడియోలు చూడండి"><span class="bpi-icon" aria-hidden="true">🎵</span><span class="bpi-copy"><span class="bpi-title">మీ ఉల్లాసం కోసం పాటల వీడియోలు</span><span class="bpi-desc">మీరు ఎంచుకున్న భాషలో పాటల వీడియోలు చూడండి</span><span class="bpi-action">మీకు అందుబాటులో ఇక్కడ క్లిక్ చేయండి →</span></span></a>
