@@ -15,7 +15,7 @@ concurrency:
 
 jobs:
   record-production-release:
-    if: "!startsWith(github.event.head_commit.message, 'chore(history): auto-record deployed version')"
+    if: "!startsWith(github.event.head_commit.message, 'chore(history): auto-record deployed version') && !startsWith(github.event.head_commit.message, 'chore(history): refine existing release')"
     runs-on: ubuntu-latest
     steps:
       - name: Checkout main

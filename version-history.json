@@ -27,12 +27,12 @@
       "status": "LIVE",
       "releaseDate": "2026-12-30T02:37:55.000Z",
       "releaseDateLabel": "30 డిసెంబర్, 2026 08:07 AMకి IST",
-      "title": "Automate version history after verified Vercel production success",
-      "feature": "Wait for the exact Vercel production commit status and automatically append a new version entry.",
-      "why": "Prevent unreleased or failed builds from being labelled LIVE.",
-      "how": "GitHub Actions polls the Vercel production commit status, then appends dated release notes and updates version.json only after success.",
-      "benefit": "Version 36, 37, 38 and later releases are recorded without manual editing, with the actual deployment confirmation.",
-      "evidence": "Vercel production status: success · https://vercel.com/narsimulukarigari846-6959/bibipet-history-live/F2nwNy5pUkVLAJUiu7ybJKNWVdL3",
+      "title": "Bibipet Heritage — Media Experience & Welcome Upgrade",
+      "feature": "మూడు ప్లేయర్లకు ప్రత్యేక Full Player Interface; Music Playerలో స్థానిక ఆడియో ఫైళ్లను జోడించి ప్లే చేసే సదుపాయం; Video Music Playerలో YouTube మ్యూజిక్ వీడియో శోధన; Standalone Video Playerలో పాటలు లేని వీడియోల శోధన; 6 సెకండ్ల గుర్రపు స్వాగత యానిమేషన్, hoofbeat sound, synthesized typing sound మరియు చిన్న original welcome theme.",
+      "why": "మూడు మీడియా విభాగాలను కలపకుండా స్వతంత్రంగా ఉపయోగించేందుకు, సందర్శకులకు స్వాగత అనుభూతి ఇవ్వడానికి, అందుబాటులో ఉన్న ఆడియోను సులభంగా వినేందుకు, వీడియోలను సైట్‌లోనే కనుగొనేందుకు.",
+      "how": "చిన్న ప్లేయర్ కార్డుల నుంచి dedicated full-screen interface తెరుచుకునేలా అసలు player sections‌ను తరలించి తిరిగి restore చేసే విధానం అమర్చాం; YouTube శోధనను Supabase Edge Function ద్వారా server-side API keyతో అనుసంధానించాం; స్థానిక audio importను Music Player controlsతో కలిపాం; 6 సెకండ్ల loader, hoofbeat asset, Web Audio typing/theme sounds జోడించాం. Version history ఇప్పుడు Vercel production success status నిర్ధారించిన తర్వాత GitHub Actions ద్వారా నమోదు అవుతుంది.",
+      "benefit": "ప్రజలు మూడు media players‌ను ప్రత్యేక screen‌లో ఉపయోగించగలరు; తమ పరికరంలోని పాటలను Music Playerలో వినగలరు; మ్యూజిక్ వీడియోలు మరియు non-music వీడియోలను వెబ్‌సైట్‌లోనే శోధించి embed చేయగలరు; ప్రతి విజయవంతమైన production release‌కు తేదీతో Version History ఆటోమేటిక్‌గా పెరుగుతుంది.",
+      "evidence": "Vercel Production READY · source commit 215f476d4f163fe731dae4fdaadbdfd9c1a8733c; GitHub Actions run 52664380886 completed successfully.",
       "sourceCommitSha": "215f476d4f163fe731dae4fdaadbdfd9c1a8733c",
       "commitUrl": "https://github.com/narsimulukarigari846-crypto/bibipet-history-live/commit/215f476d4f163fe731dae4fdaadbdfd9c1a8733c"
     }
