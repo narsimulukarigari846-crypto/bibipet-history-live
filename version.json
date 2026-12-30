@@ -1,7 +1,7 @@
 {
-  "version": "56",
+  "version": "57",
   "label": "LIVE",
-  "updatedAt": "2026-12-30T13:00:18.000Z",
-  "summary": "ci: verify production version parity across services",
+  "updatedAt": "2026-12-30T17:35:13.000Z",
+  "summary": "Support origin-scoped Android remote bridge",
   "refreshIntervalSeconds": 10
 }

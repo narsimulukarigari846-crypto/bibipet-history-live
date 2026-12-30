@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "currentVersion": 56,
+  "currentVersion": 57,
   "versions": [
     {
       "version": 35,
@@ -315,6 +315,20 @@
       "evidence": "Vercel production status: success · https://vercel.com/narsimulukarigari846-6959/bibipet-history-live/CxrjkPLMeDYC4B8ZFXpUoarNyAop",
       "sourceCommitSha": "7519c1ba47c2ff2c4ae1c49a089601bf01d857d5",
       "commitUrl": "https://github.com/narsimulukarigari846-crypto/bibipet-history-live/commit/7519c1ba47c2ff2c4ae1c49a089601bf01d857d5"
+    },
+    {
+      "version": 57,
+      "status": "LIVE",
+      "releaseDate": "2026-12-30T17:35:13.000Z",
+      "releaseDateLabel": "30 డిసెంబర్, 2026 11:05 PMకి IST",
+      "title": "Support origin-scoped Android remote bridge",
+      "feature": "Support origin-scoped Android remote bridge. మారిన ఫైళ్లు: index.html",
+      "why": "ఈ మార్పును ప్రొడక్షన్ వెబ్‌సైట్‌లో ప్రజలకు అందుబాటులోకి తీసుకురావడానికి.",
+      "how": "GitHub main branch commitను Vercel Production విజయవంతంగా deploy చేసినట్లు నిర్ధారించిన తర్వాత ఈ విడుదల రికార్డును ఆటోమేటిక్‌గా నమోదు చేశాము. మారిన ఫైళ్లు: index.html",
+      "benefit": "ఈ వెర్షన్‌లో విడుదలైన మార్పులు లైవ్ వెబ్‌సైట్‌లో అందుబాటులో ఉంటాయి.",
+      "evidence": "Vercel production status: success · https://vercel.com/narsimulukarigari846-6959/bibipet-history-live/Hyhepj8EyYhzKQWuiz5u9e3eA8Hb",
+      "sourceCommitSha": "384e609cf267130719be87b944d6fb35e2faf66f",
+      "commitUrl": "https://github.com/narsimulukarigari846-crypto/bibipet-history-live/commit/384e609cf267130719be87b944d6fb35e2faf66f"
     }
   ]
 }
