@@ -3,7 +3,7 @@ import { createClient } from "npm:@supabase/supabase-js@2";
 const SUPABASE_URL = Deno.env.get("SUPABASE_URL")!;
 const SERVICE_ROLE_KEY = Deno.env.get("SUPABASE_SERVICE_ROLE_KEY")!;
 const AUTHOR_EMAIL = "karigariprashanthkumar@gmail.com";
-const SITE_VERSION = "20261230-youtube-player-library-v3";
+const SITE_VERSION = "20261230-video-songs-only-v2";
 const BUCKET = "bibipet-visitor-photos-private";
 const SOURCE_URL = "https://bibipet-history-live-mhj027xfi-narsimulukarigari846-6959.vercel.app/index-content.html.gz";
 const admin = createClient(SUPABASE_URL, SERVICE_ROLE_KEY, { auth: { persistSession: false, autoRefreshToken: false } });
@@ -579,7 +579,51 @@ Deno.serve(async (req: Request) => {
       return json({items,language:lang.name,category});
     }
 
-    if (action === "youtube-search") { const apiKey = Deno.env.get("YOUTUBE_API_KEY"); if (!apiKey) return json({ error: "YouTube API Key Supabase‌లో configure కాలేదు." }, 503); const query = String(payload.query || "").trim().slice(0, 100); if (!query) return json({ error: "పాట పేరు నమోదు చేయండి." }, 400); const allowed=new Set(["te","hi","ta","kn","ml","bn","mr","gu","pa","or","as","ur","en","ne","fr","de","es","ar","zh-CN","ja","ko","ru"]); const chosen=String(payload.language||"te"); const relevance=chosen==="zh-CN"?"zh-Hans":(allowed.has(chosen)?chosen:"te"); const params = new URLSearchParams({ part:"snippet", type:"video", videoEmbeddable:"true", q:query, maxResults:"10", regionCode:"IN", relevanceLanguage:relevance, safeSearch:"moderate", key:apiKey }); const ytResponse = await fetch("https://www.googleapis.com/youtube/v3/search?" + params.toString()); const ytData = await ytResponse.json(); if (!ytResponse.ok) { const reason = ytData?.error?.errors?.[0]?.reason || ""; console.error("YouTube search API error:", ytResponse.status, reason); if (reason === "quotaExceeded") return json({ error: "YouTube API యొక్క రోజువారీ Search quota పూర్తయింది. రేపు మళ్లీ ప్రయత్నించండి." }, 429); return json({ error: "YouTube Search పనిచేయలేదు. API Key restriction / API Enable స్థితిని తనిఖీ చేయండి." }, 502); } const items = (ytData.items || []).filter((item: any) => item?.id?.videoId).map((item: any) => ({ videoId:item.id.videoId, title:String(item.snippet?.title || "తెలుగు పాట").slice(0,180), channel:String(item.snippet?.channelTitle || "YouTube").slice(0,100), thumbnail:item.snippet?.thumbnails?.medium?.url || item.snippet?.thumbnails?.default?.url || "" })); return json({ items }); }
+    if (action === "youtube-search") {
+      const apiKey = Deno.env.get("YOUTUBE_API_KEY");
+      if (!apiKey) return json({ error: "YouTube API Key Supabase‌లో configure కాలేదు." }, 503);
+      const query = String(payload.query || "").trim().slice(0, 100);
+      if (!query) return json({ error: "పాట పేరు నమోదు చేయండి." }, 400);
+      const allowed = new Set(["te","hi","ta","kn","ml","bn","mr","gu","pa","or","as","ur","en","ne","fr","de","es","ar","zh-CN","ja","ko","ru"]);
+      const chosen = String(payload.language || "te");
+      const relevance = chosen === "zh-CN" ? "zh-Hans" : (allowed.has(chosen) ? chosen : "te");
+      const params = new URLSearchParams({
+        part: "snippet", type: "video", videoEmbeddable: "true",
+        q: query + " official music video song",
+        maxResults: "25", regionCode: "IN", relevanceLanguage: relevance,
+        safeSearch: "moderate", key: apiKey
+      });
+      const ytResponse = await fetch("https://www.googleapis.com/youtube/v3/search?" + params.toString());
+      const ytData = await ytResponse.json();
+      if (!ytResponse.ok) {
+        const reason = ytData?.error?.errors?.[0]?.reason || "";
+        console.error("YouTube music video search error:", ytResponse.status, reason);
+        if (reason === "quotaExceeded") return json({ error: "YouTube API యొక్క రోజువారీ Search quota పూర్తయింది. రేపు మళ్లీ ప్రయత్నించండి." }, 429);
+        return json({ error: "మ్యూజిక్ వీడియో సెర్చ్ పనిచేయలేదు. API Key / YouTube Data API స్థితిని తనిఖీ చేయండి." }, 502);
+      }
+      const positiveMusicTerms = ["song","songs","music video","video song","lyrical video","lyric video","official video","full video","jukebox","audio song","video album","single"];
+      const rejectMusicTerms = ["full movie","movie scenes","trailer","teaser","review","reaction","making","interview","comedy","short film","web series","episode","news","live stream","status video","whatsapp status","dance cover","karaoke","instrumental","background score","bgm","jukebox","nonstop hits","best of","hit songs","full album","compilation","playlist"];
+      const items = (ytData.items || [])
+        .filter((item: any) => !!item?.id?.videoId)
+        .map((item: any) => {
+          const title = String(item.snippet?.title || "");
+          const channel = String(item.snippet?.channelTitle || "");
+          const description = String(item.snippet?.description || "");
+          const text = (title + " " + channel + " " + description).toLowerCase();
+          return { item, title, channel, text };
+        })
+        .filter((x: any) => positiveMusicTerms.some(term => x.text.includes(term)))
+        .filter((x: any) => !rejectMusicTerms.some(term => x.text.includes(term)))
+        .filter((x: any) => !/\\b(audio only|only audio|full album|movie clip|scene compilation)\\b/i.test(x.title))
+        .slice(0, 12)
+        .map((x: any) => ({
+          videoId: x.item.id.videoId,
+          title: x.title.slice(0, 180),
+          channel: x.channel.slice(0, 100),
+          thumbnail: x.item.snippet?.thumbnails?.medium?.url || x.item.snippet?.thumbnails?.default?.url || ""
+        }));
+      return json({ items, type: "music-videos-only", language: chosen });
+    }
 
     if (action === "visit") {
       if (!validId(visitorId)) return json({ error: "సందర్శకుల ID సరైనది కాదు." }, 400);
