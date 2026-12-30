@@ -1,7 +1,7 @@
 {
-  "version": "48",
+  "version": "49",
   "label": "LIVE",
-  "updatedAt": "2026-12-30T07:44:04.000Z",
-  "summary": "Align header update indicator with version 46",
+  "updatedAt": "2026-12-30T13:30:00+05:30",
+  "summary": "Add live version indicator and animated update ticker",
   "refreshIntervalSeconds": 10
 }
