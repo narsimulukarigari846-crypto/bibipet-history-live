@@ -1,7 +1,7 @@
 {
-  "version": "39",
+  "version": "40",
   "label": "LIVE",
-  "updatedAt": "2026-12-30T03:31:29.000Z",
-  "summary": "Add default category query for standalone video auto-discovery",
+  "updatedAt": "2026-12-30T03:32:29.000Z",
+  "summary": "Load published media catalogue and isolate player language filters",
   "refreshIntervalSeconds": 10
 }

@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "currentVersion": 39,
+  "currentVersion": 40,
   "versions": [
     {
       "version": 35,
@@ -77,6 +77,20 @@
       "evidence": "Vercel production status: success · https://vercel.com/narsimulukarigari846-6959/bibipet-history-live/GgoGE8fjexXSGtgQisciLeTYrSvW",
       "sourceCommitSha": "3c360cbc4b43dd603457c359d3a3e6b35b6e21e1",
       "commitUrl": "https://github.com/narsimulukarigari846-crypto/bibipet-history-live/commit/3c360cbc4b43dd603457c359d3a3e6b35b6e21e1"
+    },
+    {
+      "version": 40,
+      "status": "LIVE",
+      "releaseDate": "2026-12-30T03:32:29.000Z",
+      "releaseDateLabel": "30 డిసెంబర్, 2026 09:02 AMకి IST",
+      "title": "Load published media catalogue and isolate player language filters",
+      "feature": "Load published media catalogue and isolate player language filters. మారిన ఫైళ్లు: index.html",
+      "why": "ఈ మార్పును ప్రొడక్షన్ వెబ్‌సైట్‌లో ప్రజలకు అందుబాటులోకి తీసుకురావడానికి.",
+      "how": "GitHub main branch commitను Vercel Production విజయవంతంగా deploy చేసినట్లు నిర్ధారించిన తర్వాత ఈ విడుదల రికార్డును ఆటోమేటిక్‌గా నమోదు చేశాము. మారిన ఫైళ్లు: index.html",
+      "benefit": "ఈ వెర్షన్‌లో విడుదలైన మార్పులు లైవ్ వెబ్‌సైట్‌లో అందుబాటులో ఉంటాయి.",
+      "evidence": "Vercel production status: success · https://vercel.com/narsimulukarigari846-6959/bibipet-history-live/BsY1RNwcwvrEthUe1ns3Gc9T8eDa",
+      "sourceCommitSha": "a295b64819fa29e3d0be4b4778b3bff969aefae4",
+      "commitUrl": "https://github.com/narsimulukarigari846-crypto/bibipet-history-live/commit/a295b64819fa29e3d0be4b4778b3bff969aefae4"
     }
   ]
 }
