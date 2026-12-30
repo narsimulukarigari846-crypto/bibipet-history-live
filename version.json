@@ -1,7 +1,7 @@
 {
-  "version": "49",
+  "version": "50",
   "label": "LIVE",
-  "updatedAt": "2026-12-30T08:28:54.000Z",
-  "summary": "Publish Bibipet live version 49",
+  "updatedAt": "2026-12-30T09:02:00.000Z",
+  "summary": "Add TV-style live Telugu news ticker",
   "refreshIntervalSeconds": 10
 }

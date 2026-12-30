@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "currentVersion": 49,
+  "currentVersion": 50,
   "versions": [
     {
       "version": 35,
@@ -217,6 +217,20 @@
       "evidence": "Vercel production status: success · https://vercel.com/narsimulukarigari846-6959/bibipet-history-live/2baWuCxU1WgSegm49gY5E5iV1s6R",
       "sourceCommitSha": "880d966fc32346348804731cf29521a52206fba2",
       "commitUrl": "https://github.com/narsimulukarigari846-crypto/bibipet-history-live/commit/880d966fc32346348804731cf29521a52206fba2"
+    },
+    {
+      "version": 50,
+      "status": "LIVE",
+      "releaseDate": "2026-12-30T09:02:00.000Z",
+      "releaseDateLabel": "30 డిసెంబర్, 2026 02:32 PMకి IST",
+      "title": "Add TV-style live Telugu news ticker",
+      "feature": "Add TV-style live Telugu news ticker. మారిన ఫైళ్లు: index.html",
+      "why": "ఈ మార్పును ప్రొడక్షన్ వెబ్‌సైట్‌లో ప్రజలకు అందుబాటులోకి తీసుకురావడానికి.",
+      "how": "GitHub main branch commitను Vercel Production విజయవంతంగా deploy చేసినట్లు నిర్ధారించిన తర్వాత ఈ విడుదల రికార్డును ఆటోమేటిక్‌గా నమోదు చేశాము. మారిన ఫైళ్లు: index.html",
+      "benefit": "ఈ వెర్షన్‌లో విడుదలైన మార్పులు లైవ్ వెబ్‌సైట్‌లో అందుబాటులో ఉంటాయి.",
+      "evidence": "Vercel production status: success · https://vercel.com/narsimulukarigari846-6959/bibipet-history-live/FeDauuSB9Xu5iZtne1YXuB8Uxe1E",
+      "sourceCommitSha": "f44f998f0be7769530d25deff69ced8ab2a38ec0",
+      "commitUrl": "https://github.com/narsimulukarigari846-crypto/bibipet-history-live/commit/f44f998f0be7769530d25deff69ced8ab2a38ec0"
     }
   ]
 }
