@@ -369,6 +369,30 @@ posthog.init('phc_tVkzKjkcgUo8eYKEMq4GPN3JkFdHfSPryKtG65LQKSKZ',{
  .header .bibipet-version-chip{max-width:42px;font-size:5.8px}
 }
 @media(prefers-reduced-motion:reduce){.header .bibipet-version-chip:not(.update-ready)::before{animation:none!important}}
+</style><style id="bibipet-header-motion-v1">
+/* Subtle, premium motion for the five requested header elements. */
+@keyframes bpLogoDrift{0%,100%{transform:translateY(0) rotate(-1deg);filter:drop-shadow(0 2px 4px #0005)}50%{transform:translateY(-3px) rotate(1deg);filter:drop-shadow(0 5px 8px #d6bd8855)}}
+@keyframes bpLogoRing{to{stroke-dashoffset:-24}}
+@keyframes bpTitleGlow{0%,100%{text-shadow:0 1px 3px #0005}50%{text-shadow:0 0 13px #e8d5a566,0 1px 3px #0005}}
+@keyframes bpLivePulse{0%,100%{opacity:1;box-shadow:0 0 0 2px #35c66a22,0 0 5px #35c66a55}50%{opacity:.72;box-shadow:0 0 0 4px #35c66a18,0 0 9px #35c66a88}}
+@keyframes bpTranslateFloat{0%,100%{transform:translateY(0)}50%{transform:translateY(-2px)}}
+@keyframes bpMenuShine{0%{background-position:150% 0}100%{background-position:-150% 0}}
+.header .brand .seal{animation:bpLogoDrift 5.8s ease-in-out infinite}
+.header .brand .seal circle:nth-of-type(2){animation:bpLogoRing 14s linear infinite}
+.header .brand .brand-copy h1{animation:bpTitleGlow 4.8s ease-in-out infinite}
+.header .bibipet-version-chip:not(.update-ready)::before{animation:bpLivePulse 1.8s ease-in-out infinite}
+.header .bibipet-language-trigger{animation:bpTranslateFloat 4.2s ease-in-out infinite;transition:transform .22s ease,box-shadow .22s ease,filter .22s ease}
+.header .bibipet-language-trigger:hover,.header .bibipet-language-trigger:focus-visible{transform:translateY(-2px) scale(1.06);box-shadow:0 0 0 3px #e8d5a533,0 5px 13px #0004;filter:brightness(1.06)}
+.header .navbtn{transition:transform .22s ease,box-shadow .22s ease,background .22s ease}
+.header .navbtn:hover,.header .navbtn:focus-visible{transform:translateY(-1px);box-shadow:0 0 0 3px #e8d5a522;background:#ffffff22}
+.header .nav a[href="/book.html"]{position:relative;transition:color .22s ease,text-shadow .22s ease}
+.header .nav a[href="/book.html"]:hover,.header .nav a[href="/book.html"]:focus-visible{color:#ffe3a5;text-shadow:0 0 9px #e8d5a566}
+.header .nav a[href="/book.html"]::after{transform-origin:left center;transition:transform .25s ease}
+.header .nav a[href="/book.html"]:hover::after,.header .nav a[href="/book.html"]:focus-visible::after{transform:scaleX(1)}
+@media(prefers-reduced-motion:reduce){
+ .header .brand .seal,.header .brand .seal circle:nth-of-type(2),.header .brand .brand-copy h1,.header .bibipet-version-chip:not(.update-ready)::before,.header .bibipet-language-trigger{animation:none!important}
+ .header .navbtn,.header .bibipet-language-trigger,.header .nav a[href="/book.html"]{transition:none!important}
+}
 </style></head><body class="site-motion"><div id="bibipet-welcome-loader" role="status" aria-live="polite"><div class="bwl-card"><div class="bwl-kicker">WELCOME TO BIBIPET HERITAGE</div><h1 class="bwl-title">బీబీపేట్ మహోన్నత చరిత్ర</h1><p class="bwl-note">తెలంగాణ నేల సంస్కృతి, సంప్రదాయాలు, వీరగాథలు, వారసత్వ సంపదను అన్వేషించేందుకు విచ్చేసిన మీకు హృదయపూర్వక స్వాగతం!</p><div class="bwl-runway"><img class="bwl-horse" src="https://aqvnqdziuojbsczthtnn.supabase.co/storage/v1/object/public/bibipet-loader-assets/black-horse-rider-buffering-oneway.gif" alt="నల్ల గుర్రంపై స్వారీ చేస్తున్న వ్యక్తి యానిమేషన్"></div><div class="bwl-track"><div class="bwl-fill" id="bwl-fill"></div></div><div class="bwl-pct" id="bwl-pct">0%</div><div class="bwl-wait">మన గతాన్ని తెలుసుకుందాం… మన వారసత్వాన్ని భావితరాలకు అందిద్దాం.</div></div></div><audio id="bibipet-hoofbeat-audio" preload="auto" src="https://aqvnqdziuojbsczthtnn.supabase.co/storage/v1/object/public/bibipet-loader-assets/bibipet-horse-hooves.mp3"></audio><div class="progress" id="progress"></div>
 <div class="topline"><span>BIBIPET · KAMAREDDY · TELANGANA</span><span>మన ఊరు · మన వారసత్వం · మన చరిత్ర</span></div>
 <header class="header"><div class="brandrow"><a class="brand" href="#home" aria-label="Bibipet — A Glorious History home">
