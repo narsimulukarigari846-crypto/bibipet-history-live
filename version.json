@@ -1,7 +1,7 @@
 {
-  "version": "2026.12.30.02",
+  "version": "35",
   "label": "LIVE",
   "updatedAt": "2026-12-30T02:30:00+05:30",
-  "summary": "Vision 2028 public update history and homepage cleanup",
+  "summary": "Website Version History card layout and public release journal",
   "refreshIntervalSeconds": 10
 }
