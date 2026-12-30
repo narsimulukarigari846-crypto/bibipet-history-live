@@ -1,7 +1,7 @@
 {
-  "version": "44",
+  "version": "45",
   "label": "LIVE",
-  "updatedAt": "2026-12-30T05:43:31.000Z",
-  "summary": "Compact header, add live indicator, and shrink player cards",
+  "updatedAt": "2026-12-30T06:04:33.000Z",
+  "summary": "Unify heritage header and navigation in one premium bar",
   "refreshIntervalSeconds": 10
 }

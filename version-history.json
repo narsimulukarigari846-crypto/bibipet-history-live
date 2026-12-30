@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "currentVersion": 44,
+  "currentVersion": 45,
   "versions": [
     {
       "version": 35,
@@ -147,6 +147,20 @@
       "evidence": "Vercel production status: success · https://vercel.com/narsimulukarigari846-6959/bibipet-history-live/ADQTSryBKagagniyTnVX5PDUGvEk",
       "sourceCommitSha": "125fd06d8663ed622c4b56c155fa99af6ffaea13",
       "commitUrl": "https://github.com/narsimulukarigari846-crypto/bibipet-history-live/commit/125fd06d8663ed622c4b56c155fa99af6ffaea13"
+    },
+    {
+      "version": 45,
+      "status": "LIVE",
+      "releaseDate": "2026-12-30T06:04:33.000Z",
+      "releaseDateLabel": "30 డిసెంబర్, 2026 11:34 AMకి IST",
+      "title": "Unify heritage header and navigation in one premium bar",
+      "feature": "Unify heritage header and navigation in one premium bar. మారిన ఫైళ్లు: index.html",
+      "why": "ఈ మార్పును ప్రొడక్షన్ వెబ్‌సైట్‌లో ప్రజలకు అందుబాటులోకి తీసుకురావడానికి.",
+      "how": "GitHub main branch commitను Vercel Production విజయవంతంగా deploy చేసినట్లు నిర్ధారించిన తర్వాత ఈ విడుదల రికార్డును ఆటోమేటిక్‌గా నమోదు చేశాము. మారిన ఫైళ్లు: index.html",
+      "benefit": "ఈ వెర్షన్‌లో విడుదలైన మార్పులు లైవ్ వెబ్‌సైట్‌లో అందుబాటులో ఉంటాయి.",
+      "evidence": "Vercel production status: success · https://vercel.com/narsimulukarigari846-6959/bibipet-history-live/Ft4D4HiW2gS9A9uNbiQVfBhXQKtR",
+      "sourceCommitSha": "779fcea3e0f6dc8ed2723c5f707271dad337e734",
+      "commitUrl": "https://github.com/narsimulukarigari846-crypto/bibipet-history-live/commit/779fcea3e0f6dc8ed2723c5f707271dad337e734"
     }
   ]
 }
