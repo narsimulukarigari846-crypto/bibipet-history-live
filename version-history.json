@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "currentVersion": 40,
+  "currentVersion": 41,
   "versions": [
     {
       "version": 35,
@@ -91,6 +91,20 @@
       "evidence": "Vercel production status: success · https://vercel.com/narsimulukarigari846-6959/bibipet-history-live/BsY1RNwcwvrEthUe1ns3Gc9T8eDa",
       "sourceCommitSha": "a295b64819fa29e3d0be4b4778b3bff969aefae4",
       "commitUrl": "https://github.com/narsimulukarigari846-crypto/bibipet-history-live/commit/a295b64819fa29e3d0be4b4778b3bff969aefae4"
+    },
+    {
+      "version": 41,
+      "status": "LIVE",
+      "releaseDate": "2026-12-30T03:33:16.000Z",
+      "releaseDateLabel": "30 డిసెంబర్, 2026 09:03 AMకి IST",
+      "title": "Clarify homepage media player cards",
+      "feature": "Clarify homepage media player cards. మారిన ఫైళ్లు: index.html",
+      "why": "ఈ మార్పును ప్రొడక్షన్ వెబ్‌సైట్‌లో ప్రజలకు అందుబాటులోకి తీసుకురావడానికి.",
+      "how": "GitHub main branch commitను Vercel Production విజయవంతంగా deploy చేసినట్లు నిర్ధారించిన తర్వాత ఈ విడుదల రికార్డును ఆటోమేటిక్‌గా నమోదు చేశాము. మారిన ఫైళ్లు: index.html",
+      "benefit": "ఈ వెర్షన్‌లో విడుదలైన మార్పులు లైవ్ వెబ్‌సైట్‌లో అందుబాటులో ఉంటాయి.",
+      "evidence": "Vercel production status: success · https://vercel.com/narsimulukarigari846-6959/bibipet-history-live/CzrbpWJcDAs4J7CPjgTZopiT33SB",
+      "sourceCommitSha": "b2731ad83b9a13840c4aca644b4ce3b10c21f26d",
+      "commitUrl": "https://github.com/narsimulukarigari846-crypto/bibipet-history-live/commit/b2731ad83b9a13840c4aca644b4ce3b10c21f26d"
     }
   ]
 }

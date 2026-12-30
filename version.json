@@ -1,7 +1,7 @@
 {
-  "version": "40",
+  "version": "41",
   "label": "LIVE",
-  "updatedAt": "2026-12-30T03:32:29.000Z",
-  "summary": "Load published media catalogue and isolate player language filters",
+  "updatedAt": "2026-12-30T03:33:16.000Z",
+  "summary": "Clarify homepage media player cards",
   "refreshIntervalSeconds": 10
 }
