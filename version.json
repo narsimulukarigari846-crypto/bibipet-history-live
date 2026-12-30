@@ -1,7 +1,7 @@
 {
-  "version": "55",
+  "version": "56",
   "label": "LIVE",
-  "updatedAt": "2026-12-30T11:54:45.000Z",
-  "summary": "feat(remote): connect Android native IR bridge and brand-first input",
+  "updatedAt": "2026-12-30T13:00:18.000Z",
+  "summary": "ci: verify production version parity across services",
   "refreshIntervalSeconds": 10
 }
