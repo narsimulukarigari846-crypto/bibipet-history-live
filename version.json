@@ -1,7 +1,7 @@
 {
-  "version": "46",
+  "version": "47",
   "label": "LIVE",
-  "updatedAt": "2026-12-30T06:39:05.000Z",
-  "summary": "Refine Bibipet heritage emblem and English header title",
+  "updatedAt": "2026-12-30T07:43:54.000Z",
+  "summary": "Refine Bibipet header logo title live and translate controls",
   "refreshIntervalSeconds": 10
 }
