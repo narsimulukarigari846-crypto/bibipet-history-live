@@ -1,11 +1,13 @@
 name: Auto record production website versions
 
 "on":
-  deployment_status:
-    types: [success]
+  push:
+    branches:
+      - main
 
 permissions:
   contents: write
+  statuses: read
 
 concurrency:
   group: bibipet-production-version-history
@@ -13,10 +15,7 @@ concurrency:
 
 jobs:
   record-production-release:
-    if: >-
-      github.event.deployment_status.state == 'success' &&
-      (github.event.deployment.ref == 'main' || github.event.deployment.ref == github.event.deployment.sha) &&
-      (github.event.deployment.environment == 'Production' || github.event.deployment.environment == 'production')
+    if: "!startsWith(github.event.head_commit.message, 'chore(history): auto-record deployed version')"
     runs-on: ubuntu-latest
     steps:
       - name: Checkout main
@@ -25,25 +24,41 @@ jobs:
           ref: main
           fetch-depth: 0
 
-      - name: Build release entry from deployed commit
+      - name: Wait for successful Vercel production deployment and prepare release record
         uses: actions/github-script@v7
         with:
           script: |
             const fs = require('fs');
-            const sha = context.payload.deployment.sha;
+            const sha = context.sha;
+            let successfulStatus = null;
+            for (let attempt = 0; attempt < 60; attempt++) {
+              const result = await github.rest.repos.getCombinedStatusForRef({
+                ...context.repo,
+                ref: sha
+              });
+              const vercel = (result.data.statuses || []).filter(s =>
+                s.context === 'Vercel – bibipet-history-live'
+              );
+              if (vercel.some(s => s.state === 'failure' || s.state === 'error')) {
+                throw new Error('Vercel production deployment failed; release history was not changed.');
+              }
+              successfulStatus = vercel.find(s => s.state === 'success');
+              if (successfulStatus) break;
+              core.info('Waiting for Vercel production status. Attempt ' + (attempt + 1) + '/60');
+              await new Promise(resolve => setTimeout(resolve, 10000));
+            }
+            if (!successfulStatus) {
+              throw new Error('Vercel production success was not confirmed within 10 minutes; no LIVE version was created.');
+            }
+
             const commitResult = await github.rest.repos.getCommit({...context.repo, ref: sha});
             const commit = commitResult.data;
-            const fullMessage = commit.commit.message || 'Website production update';
-            const lines = fullMessage.split('\n');
+            const lines = (commit.commit.message || 'Website production update').split('\n');
             const subject = lines[0];
             const readField = (label, fallback) => {
               const line = lines.find(value => value.trim().toLowerCase().startsWith(label.toLowerCase() + ':'));
               return line ? line.slice(line.indexOf(':') + 1).trim() : fallback;
-            }
-            if (subject.startsWith('chore(history): auto-record deployed version')) {
-              core.info('Skipping the history bot commit to prevent a deployment loop.');
-              return;
-            }
+            };
 
             const history = JSON.parse(fs.readFileSync('version-history.json', 'utf8'));
             const versions = Array.isArray(history.versions) ? history.versions : [];
@@ -53,8 +68,8 @@ jobs:
             }
 
             const nextVersion = Math.max(34, ...versions.map(v => Number(v.version) || 0)) + 1;
-            const statusDate = context.payload.deployment_status.created_at || new Date().toISOString();
-            const date = new Date(statusDate);
+            const releaseDate = successfulStatus.updated_at || new Date().toISOString();
+            const date = new Date(releaseDate);
             const dateLabel = new Intl.DateTimeFormat('te-IN', {
               timeZone: 'Asia/Kolkata',
               day: '2-digit', month: 'long', year: 'numeric',
@@ -64,36 +79,34 @@ jobs:
             const changedFiles = (commit.files || []).map(f => f.filename).slice(0, 20);
             const fileSummary = changedFiles.length
               ? 'మారిన ఫైళ్లు: ' + changedFiles.join(', ')
-              : 'ఈ commitలోని కోడ్ మార్పులు GitHub commit వివరాల నుంచి నమోదు చేయబడ్డాయి.';
-            const release = {
+              : 'ఈ విడుదలలోని కోడ్ మార్పులు GitHub commit ఆధారంగా నమోదు చేయబడ్డాయి.';
+            history.versions.push({
               version: nextVersion,
               status: 'LIVE',
               releaseDate: date.toISOString(),
               releaseDateLabel: dateLabel,
               title: subject,
-              feature: subject + '. ' + fileSummary,
-              why: 'ఈ commitలో పేర్కొన్న మార్పును ప్రొడక్షన్ వెబ్‌సైట్‌లో ప్రజలకు అందుబాటులోకి తీసుకురావడానికి.',
-              how: 'GitHub main branch commitను Vercel Productionలో విజయవంతంగా deploy చేసిన తర్వాత ఈ రికార్డును GitHub Actions ఆటోమేటిక్‌గా జోడించింది. ' + fileSummary,
-              benefit: 'ఈ వెర్షన్‌లో విడుదలైన మార్పులు లైవ్ వెబ్‌సైట్‌లో అందుబాటులో ఉంటాయి. ఖచ్చితమైన ఫీచర్ వివరణ commit మరియు మారిన ఫైళ్ల ఆధారంగా నమోదు చేయబడింది.',
-              evidence: 'Vercel Production deployment success · commit ' + sha,
+              feature: readField('Feature', subject + '. ' + fileSummary),
+              why: readField('Why', 'ఈ మార్పును ప్రొడక్షన్ వెబ్‌సైట్‌లో ప్రజలకు అందుబాటులోకి తీసుకురావడానికి.'),
+              how: readField('How', 'GitHub main branch commitను Vercel Production విజయవంతంగా deploy చేసినట్లు నిర్ధారించిన తర్వాత ఈ విడుదల రికార్డును ఆటోమేటిక్‌గా నమోదు చేశాము. ' + fileSummary),
+              benefit: readField('Benefit', 'ఈ వెర్షన్‌లో విడుదలైన మార్పులు లైవ్ వెబ్‌సైట్‌లో అందుబాటులో ఉంటాయి.'),
+              evidence: 'Vercel production status: success · ' + successfulStatus.target_url,
               sourceCommitSha: sha,
               commitUrl: commit.html_url
-            };
-            history.versions.push(release);
+            });
             history.currentVersion = nextVersion;
             fs.writeFileSync('version-history.json', JSON.stringify(history, null, 2) + '\n');
 
-            const version = {
+            fs.writeFileSync('version.json', JSON.stringify({
               version: String(nextVersion),
               label: 'LIVE',
               updatedAt: date.toISOString(),
               summary: subject,
               refreshIntervalSeconds: 10
-            };
-            fs.writeFileSync('version.json', JSON.stringify(version, null, 2) + '\n');
-            core.info('Prepared public version ' + nextVersion + ' for ' + sha);
+            }, null, 2) + '\n');
+            core.info('Prepared LIVE Version ' + nextVersion + ' after Vercel success.');
 
-      - name: Commit and push the public release record
+      - name: Commit and push release history
         run: |
           if git diff --quiet -- version-history.json version.json; then
             echo "No new production release record to write."
