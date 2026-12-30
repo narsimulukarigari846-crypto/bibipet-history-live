@@ -1,7 +1,7 @@
 {
-  "version": "51",
+  "version": "52",
   "label": "LIVE",
-  "updatedAt": "2026-12-30T09:18:13.000Z",
-  "summary": "Simplify bilingual website policies for visitors",
+  "updatedAt": "2026-12-30T09:33:37.000Z",
+  "summary": "Fix blank space before Bibipet history ticker headlines",
   "refreshIntervalSeconds": 10
 }
