@@ -1,4 +1,4 @@
-name: Sync To All - deployment health
+name: Sync To All - version parity
 on:
   push:
     branches: [main]
@@ -7,37 +7,95 @@ on:
   workflow_dispatch:
 permissions:
   contents: read
+  statuses: read
 concurrency:
-  group: bibipet-sync-to-all-health
+  group: bibipet-sync-to-all-version-parity
   cancel-in-progress: false
 jobs:
   verify-live-services:
     runs-on: ubuntu-latest
-    timeout-minutes: 10
+    timeout-minutes: 15
     steps:
-      - name: Check Render production
-        run: curl --fail --silent --show-error --location --retry 8 --retry-delay 15 --retry-all-errors --output /dev/null --write-out "Render HTTP %{http_code}\n" https://bibipet-history-live-free.onrender.com
-      - name: Check Vercel production alias
-        run: curl --fail --silent --show-error --location --retry 8 --retry-delay 15 --retry-all-errors --output /dev/null --write-out "Vercel HTTP %{http_code}\n" https://bibipet-history-live.vercel.app
-      - name: Check Supabase Edge Function health
+      - name: Checkout exact source commit
+        uses: actions/checkout@v4
+        with:
+          ref: ${{ github.sha }}
+          fetch-depth: 1
+
+      - name: Check Render deployment commit parity
+        env:
+          RENDER_API_KEY: ${{ secrets.RENDER_API_KEY }}
+          RENDER_SERVICE_ID: srv-dcq7shg473hc73a67e30
         run: |
-          response="$(curl --fail --silent --show-error --location --retry 5 --retry-delay 10 --retry-all-errors "https://aqvnqdziuojbsczthtnn.supabase.co/functions/v1/bibipet-visitor-api?mode=version")"
-          VERSION="$(python3 -c 'import json,sys; d=json.load(sys.stdin); print(d.get("version",""))' <<< "$response")"
-          if [ -z "$VERSION" ]; then
-            echo "::error::Supabase Edge Function did not return a version."
+          if [ -z "$RENDER_API_KEY" ]; then
+            echo "::error::RENDER_API_KEY is missing. Add it under repository Actions secrets."
             exit 1
           fi
-          echo "Supabase Edge Function version: $VERSION" >> "$GITHUB_STEP_SUMMARY"
-          echo "Supabase HTTP 200; version endpoint returned a valid version."
-      - name: Record verified source commit
+          response="$(curl --fail --silent --show-error --location --retry 3 --retry-all-errors \
+            -H "Authorization: Bearer $RENDER_API_KEY" \
+            -H "Accept: application/json" \
+            "https://api.render.com/v1/services/$RENDER_SERVICE_ID/deploys?limit=1")"
+          deployed_sha="$(jq -r 'if type == "array" then (.[0].deploy.commit.id // .[0].commit.id // empty) else (.deploy.commit.id // .commit.id // empty) end' <<< "$response")"
+          if [ -z "$deployed_sha" ]; then
+            echo "::error::Render API did not return the latest deployment commit SHA."
+            exit 1
+          fi
+          echo "Render deployment commit: $deployed_sha"
+          echo "GitHub source commit: $GITHUB_SHA"
+          if [ "$deployed_sha" != "$GITHUB_SHA" ]; then
+            echo "::error::Render is not on the exact GitHub source commit."
+            exit 1
+          fi
+          echo "- Render commit: `$deployed_sha` (matches GitHub)" >> "$GITHUB_STEP_SUMMARY"
+
+      - name: Check Vercel production commit parity
+        env:
+          GH_TOKEN: ${{ github.token }}
+          REPOSITORY: ${{ github.repository }}
+        run: |
+          statuses="$(gh api "repos/$REPOSITORY/commits/$GITHUB_SHA/status")"
+          state="$(jq -r '[.statuses[] | select(.context == "Vercel – bibipet-history-live")][0].state // empty' <<< "$statuses")"
+          target="$(jq -r '[.statuses[] | select(.context == "Vercel – bibipet-history-live")][0].target_url // empty' <<< "$statuses")"
+          if [ "$state" != "success" ]; then
+            echo "::error::Vercel production success for this exact commit is not confirmed (status: ${state:-missing})."
+            exit 1
+          fi
+          echo "- Vercel: success for exact GitHub commit ($target)" >> "$GITHUB_STEP_SUMMARY"
+
+      - name: Check Supabase deployed version against source
+        run: |
+          expected="$(python3 - <<'PY'
+          import re
+          from pathlib import Path
+          source = Path("supabase/functions/bibipet-visitor-api/index.ts").read_text()
+          match = re.search(r'const SITE_VERSION = "([^"]+)"', source)
+          if not match:
+              raise SystemExit("SITE_VERSION was not found in the checked-out source.")
+          print(match.group(1))
+          PY
+          )"
+          response="$(curl --fail --silent --show-error --location --retry 3 --retry-delay 5 --retry-all-errors \
+            "https://aqvnqdziuojbsczthtnn.supabase.co/functions/v1/bibipet-visitor-api?mode=version&ts=$(date +%s)")"
+          actual="$(jq -r '.version // empty' <<< "$response")"
+          if [ -z "$actual" ]; then
+            echo "::error::Supabase version endpoint did not return a version."
+            exit 1
+          fi
+          echo "Supabase deployed version: $actual"
+          echo "Supabase source version: $expected"
+          if [ "$actual" != "$expected" ]; then
+            echo "::error::Supabase deployed version does not match the checked-out source version."
+            exit 1
+          fi
+          echo "- Supabase Edge Function version: `$actual` (matches source)" >> "$GITHUB_STEP_SUMMARY"
+
+      - name: Summarize verified parity
         run: |
           {
-            echo "## SYNC TO ALL health check"
-            echo "- Source commit: \`$GITHUB_SHA\`"
-            echo "- Render: reachable (HTTP 200)"
-            echo "- Vercel: reachable (HTTP 200)"
-            echo "- Supabase: version endpoint reachable"
+            echo "## Sync To All — verified version parity"
+            echo "- GitHub source: `$GITHUB_SHA`"
+            echo "- Render deployment: exact commit match"
+            echo "- Vercel production: exact commit success status"
+            echo "- Supabase Edge Function: deployed SITE_VERSION matches source"
             echo "- Checked at: $(date -u +'%Y-%m-%d %H:%M:%S UTC')"
-            echo ""
-            echo "Provider reachability is verified here; deployment commit parity is checked against provider deployment metadata."
           } >> "$GITHUB_STEP_SUMMARY"
