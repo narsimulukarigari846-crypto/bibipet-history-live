@@ -1,7 +1,7 @@
 {
-  "version": "36",
+  "version": "37",
   "label": "LIVE",
-  "updatedAt": "2026-12-30T02:37:55.000Z",
-  "summary": "Automate version history after verified Vercel production success",
+  "updatedAt": "2026-12-30T03:28:49.000Z",
+  "summary": "Repair translation widget and restore player navigation/layout",
   "refreshIntervalSeconds": 10
 }

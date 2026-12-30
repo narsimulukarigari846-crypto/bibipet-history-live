@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "currentVersion": 36,
+  "currentVersion": 37,
   "versions": [
     {
       "version": 35,
@@ -35,6 +35,20 @@
       "evidence": "Vercel Production READY · source commit 215f476d4f163fe731dae4fdaadbdfd9c1a8733c; GitHub Actions run 52664380886 completed successfully.",
       "sourceCommitSha": "215f476d4f163fe731dae4fdaadbdfd9c1a8733c",
       "commitUrl": "https://github.com/narsimulukarigari846-crypto/bibipet-history-live/commit/215f476d4f163fe731dae4fdaadbdfd9c1a8733c"
+    },
+    {
+      "version": 37,
+      "status": "LIVE",
+      "releaseDate": "2026-12-30T03:28:49.000Z",
+      "releaseDateLabel": "30 డిసెంబర్, 2026 08:58 AMకి IST",
+      "title": "Repair translation widget and restore player navigation/layout",
+      "feature": "Repair translation widget and restore player navigation/layout. మారిన ఫైళ్లు: index.html",
+      "why": "ఈ మార్పును ప్రొడక్షన్ వెబ్‌సైట్‌లో ప్రజలకు అందుబాటులోకి తీసుకురావడానికి.",
+      "how": "GitHub main branch commitను Vercel Production విజయవంతంగా deploy చేసినట్లు నిర్ధారించిన తర్వాత ఈ విడుదల రికార్డును ఆటోమేటిక్‌గా నమోదు చేశాము. మారిన ఫైళ్లు: index.html",
+      "benefit": "ఈ వెర్షన్‌లో విడుదలైన మార్పులు లైవ్ వెబ్‌సైట్‌లో అందుబాటులో ఉంటాయి.",
+      "evidence": "Vercel production status: success · https://vercel.com/narsimulukarigari846-6959/bibipet-history-live/FzGU7BmWz1VZ7ZfpgxAHfGrJaPUX",
+      "sourceCommitSha": "26bb7c2cf5f7e3c65dfea487df58b22c0fce989c",
+      "commitUrl": "https://github.com/narsimulukarigari846-crypto/bibipet-history-live/commit/26bb7c2cf5f7e3c65dfea487df58b22c0fce989c"
     }
   ]
 }
