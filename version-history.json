@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "currentVersion": 43,
+  "currentVersion": 44,
   "versions": [
     {
       "version": 35,
@@ -133,6 +133,20 @@
       "evidence": "Vercel production status: success · https://vercel.com/narsimulukarigari846-6959/bibipet-history-live/8i1TFEbubpJyuRRivgFoyxJgwR6G",
       "sourceCommitSha": "fbfaa8bdda8a00198264c280594fec06b8348e8a",
       "commitUrl": "https://github.com/narsimulukarigari846-crypto/bibipet-history-live/commit/fbfaa8bdda8a00198264c280594fec06b8348e8a"
+    },
+    {
+      "version": 44,
+      "status": "LIVE",
+      "releaseDate": "2026-12-30T05:43:31.000Z",
+      "releaseDateLabel": "30 డిసెంబర్, 2026 11:13 AMకి IST",
+      "title": "Compact header, add live indicator, and shrink player cards",
+      "feature": "Compact header, add live indicator, and shrink player cards. మారిన ఫైళ్లు: index.html",
+      "why": "ఈ మార్పును ప్రొడక్షన్ వెబ్‌సైట్‌లో ప్రజలకు అందుబాటులోకి తీసుకురావడానికి.",
+      "how": "GitHub main branch commitను Vercel Production విజయవంతంగా deploy చేసినట్లు నిర్ధారించిన తర్వాత ఈ విడుదల రికార్డును ఆటోమేటిక్‌గా నమోదు చేశాము. మారిన ఫైళ్లు: index.html",
+      "benefit": "ఈ వెర్షన్‌లో విడుదలైన మార్పులు లైవ్ వెబ్‌సైట్‌లో అందుబాటులో ఉంటాయి.",
+      "evidence": "Vercel production status: success · https://vercel.com/narsimulukarigari846-6959/bibipet-history-live/ADQTSryBKagagniyTnVX5PDUGvEk",
+      "sourceCommitSha": "125fd06d8663ed622c4b56c155fa99af6ffaea13",
+      "commitUrl": "https://github.com/narsimulukarigari846-crypto/bibipet-history-live/commit/125fd06d8663ed622c4b56c155fa99af6ffaea13"
     }
   ]
 }

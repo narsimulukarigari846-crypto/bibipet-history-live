@@ -1,7 +1,7 @@
 {
-  "version": "43",
+  "version": "44",
   "label": "LIVE",
-  "updatedAt": "2026-12-30T05:29:01.000Z",
-  "summary": "Make the existing top bar more compact on desktop and mobile",
+  "updatedAt": "2026-12-30T05:43:31.000Z",
+  "summary": "Compact header, add live indicator, and shrink player cards",
   "refreshIntervalSeconds": 10
 }
