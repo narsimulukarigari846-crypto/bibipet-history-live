@@ -26,20 +26,11 @@ footer{text-align:center;padding:25px;color:var(--muted);font-size:13px}
 <p>Bibipet History Research Portal · ఆధారాల ఆధారంగా గ్రామ చరిత్ర</p>
 </header>
 <nav>
-<button class="active" data-tab="home">ముఖపుట</button>
-<button data-tab="book">చరిత్ర పుస్తకం</button>
+<button class="active" data-tab="book">చరిత్ర పుస్తకం</button>
 <button data-tab="research">పరిశోధన & ఆధారాలు</button>
 </nav>
 <main>
-<section id="home">
-<div class="panel"><span class="tag">ప్రాజెక్ట్ ప్రారంభ దశ</span><h2>బీబీపేట్ చరిత్ర పరిశోధన కేంద్రం</h2>
-<p>బీబీపేట్ గ్రామానికి సంబంధించిన పాత రికార్డులు, జనగణన, భూమి-సర్వే పత్రాలు, చెరువులు, దేవాలయాలు, శాసనాలు, మౌఖిక సంప్రదాయాలను సేకరించి ఆధారాలతో పుస్తకంగా రూపొందించేందుకు ఈ పోర్టల్.</p>
-<div class="grid">
-<div class="stat"><strong id="chapterCount">09</strong>పుస్తక అధ్యాయాల ప్రణాళిక</div>
-</div></div>
-<div class="panel"><h2>పరిశోధన నియమం</h2><p>ప్రతి చారిత్రక వాదనకు మూలాధారం, తేదీ/పేజీ వివరాలు, విశ్వసనీయత స్థాయి ఉండాలి. నిర్ధారణ కాని స్థానిక కథనాలను జానపద సంప్రదాయాలుగా మాత్రమే గుర్తించాలి. ఆధారం లేని విషయాలను నిజాలుగా ప్రచురించకూడదు.</p></div>
-</section>
-<section id="book" hidden>
+<section id="book">
 <div class="panel"><h2>బీబీపేట్ మహోన్నత చరిత్ర — పుస్తక నిర్మాణం</h2>
 <div class="chapter"><b>1. ముందుమాట</b><p class="muted">పరిశోధన లక్ష్యం, పరిధి, ఆధారాల విధానం.</p></div>
 <div class="chapter"><b>2. భౌగోళిక నేపథ్యం</b><p class="muted">గ్రామ స్థానం, పాత జిల్లా/తాలూకా పరిపాలనా సందర్భం.</p></div>
@@ -59,7 +50,6 @@ footer{text-align:center;padding:25px;color:var(--muted);font-size:13px}
 <div class="chapter"><b>స్థానిక పేర్ల సంప్రదాయాలు</b><p class="muted">“Chevuru”, “Thamalapākula Peta”, Chandbibi కథనం — ఇవి ప్రస్తుతం ధృవీకరించని స్థానిక సంప్రదాయాలుగా మాత్రమే నమోదు చేయాలి.</p></div>
 </div></section>
 </main>
-<footer>పరిశోధన ఆటోమేషన్ బ్యాక్‌ఎండ్‌లో షెడ్యూల్ ప్రకారం నడుస్తుంది. బాట్‌ల నిర్వహణ తెరను పబ్లిక్ వెబ్‌సైట్‌లో చూపించము.</footer>
 <script>
 document.querySelectorAll("nav button").forEach(b=>b.addEventListener("click",()=>{document.querySelectorAll("nav button").forEach(x=>x.classList.remove("active"));b.classList.add("active");document.querySelectorAll("main section").forEach(s=>s.hidden=s.id!==b.dataset.tab);}));
 </script>
