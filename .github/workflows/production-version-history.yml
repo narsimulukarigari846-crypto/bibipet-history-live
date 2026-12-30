@@ -14,7 +14,7 @@ jobs:
   record-production-release:
     if: >-
       github.event.deployment_status.state == 'success' &&
-      github.event.deployment.ref == 'main' &&
+      (github.event.deployment.ref == 'main' || github.event.deployment.ref == github.event.deployment.sha) &&
       (github.event.deployment.environment == 'Production' || github.event.deployment.environment == 'production')
     runs-on: ubuntu-latest
     steps:
@@ -32,7 +32,13 @@ jobs:
             const sha = context.payload.deployment.sha;
             const commitResult = await github.rest.repos.getCommit({...context.repo, ref: sha});
             const commit = commitResult.data;
-            const subject = (commit.commit.message || 'Website production update').split('\n')[0];
+            const fullMessage = commit.commit.message || 'Website production update';
+            const lines = fullMessage.split('\n');
+            const subject = lines[0];
+            const readField = (label, fallback) => {
+              const line = lines.find(value => value.trim().toLowerCase().startsWith(label.toLowerCase() + ':'));
+              return line ? line.slice(line.indexOf(':') + 1).trim() : fallback;
+            }
             if (subject.startsWith('chore(history): auto-record deployed version')) {
               core.info('Skipping the history bot commit to prevent a deployment loop.');
               return;
