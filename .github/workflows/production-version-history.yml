@@ -15,7 +15,7 @@ jobs:
     if: >-
       github.event.deployment_status.state == 'success' &&
       github.event.deployment.ref == 'main' &&
-      contains(toLower(github.event.deployment.environment), 'production')
+      (github.event.deployment.environment == 'Production' || github.event.deployment.environment == 'production')
     runs-on: ubuntu-latest
     steps:
       - name: Checkout main
