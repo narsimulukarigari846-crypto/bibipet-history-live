@@ -1,0 +1,2 @@
+[functions.bibipet-visitor-api]
+verify_jwt = false
