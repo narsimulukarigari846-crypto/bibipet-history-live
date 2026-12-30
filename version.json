@@ -1,7 +1,7 @@
 {
-  "version": "38",
+  "version": "39",
   "label": "LIVE",
-  "updatedAt": "2026-12-30T03:30:35.000Z",
-  "summary": "Connect player language filters and YouTube libraries",
+  "updatedAt": "2026-12-30T03:31:29.000Z",
+  "summary": "Add default category query for standalone video auto-discovery",
   "refreshIntervalSeconds": 10
 }
