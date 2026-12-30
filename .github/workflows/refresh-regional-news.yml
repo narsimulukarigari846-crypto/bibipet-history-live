@@ -52,6 +52,15 @@ jobs:
                   pub = (item.findtext("pubDate") or "").strip()
                   if not title or not link or any(x in (title + " " + source).lower() for x in blocked):
                       continue
+                  lower_title = title.lower()
+                  if region == "బీబీపేట్" and not any(x in lower_title for x in ("bibipet", "బీబీపేట్", "బిబిపేట")):
+                      continue
+                  if region == "కామారెడ్డి" and not any(x in lower_title for x in ("kamareddy", "కామారెడ్డి", "బీబీపేట్", "బిబిపేట")):
+                      continue
+                  if region == "తెలంగాణ" and not any(x in lower_title for x in ("telangana", "తెలంగాణ")):
+                      continue
+                  if any(x in lower_title for x in ("latest telugu news", "తెలుగు వార్తలు |", "online telugu news")):
+                      continue
                   key = re.sub(r"[^\w]", "", title.lower())
                   if key in seen:
                       continue
