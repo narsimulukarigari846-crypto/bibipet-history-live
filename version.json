@@ -1,7 +1,7 @@
 {
-  "version": "54",
+  "version": "55",
   "label": "LIVE",
-  "updatedAt": "2026-12-30T11:01:34.000Z",
-  "summary": "Add SYNC TO ALL automation and track Supabase Edge Function source",
+  "updatedAt": "2026-12-30T11:54:45.000Z",
+  "summary": "feat(remote): connect Android native IR bridge and brand-first input",
   "refreshIntervalSeconds": 10
 }
