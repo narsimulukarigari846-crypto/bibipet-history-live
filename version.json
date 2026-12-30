@@ -1,7 +1,7 @@
 {
-  "version": "42",
+  "version": "43",
   "label": "LIVE",
-  "updatedAt": "2026-12-30T04:27:11.000Z",
-  "summary": "Add PostHog web analytics and browser error tracking",
+  "updatedAt": "2026-12-30T05:29:01.000Z",
+  "summary": "Make the existing top bar more compact on desktop and mobile",
   "refreshIntervalSeconds": 10
 }
