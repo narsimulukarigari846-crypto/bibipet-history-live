@@ -48,24 +48,34 @@ jobs:
           fi
           echo "- Render commit: `$deployed_sha` (matches GitHub main)" >> "$GITHUB_STEP_SUMMARY"
 
-      - name: Check Vercel production release commit
-        env:
-          GH_TOKEN: ${{ github.token }}
-          REPOSITORY: ${{ github.repository }}
+      - name: Check live website version parity (Vercel and Render)
         run: |
-          release_sha="$(jq -r '.versions[-1].sourceCommitSha // empty' version-history.json)"
-          if [ -z "$release_sha" ]; then
-            echo "::error::Latest version-history entry has no sourceCommitSha."
+          expected="$(jq -r '.version // empty' version.json)"
+          if [ -z "$expected" ]; then
+            echo "::error::GitHub version.json does not contain a version."
             exit 1
           fi
-          statuses="$(gh api "repos/$REPOSITORY/commits/$release_sha/status")"
-          state="$(jq -r '[.statuses[] | select(.context == "Vercel – bibipet-history-live")][0].state // empty' <<< "$statuses")"
-          target="$(jq -r '[.statuses[] | select(.context == "Vercel – bibipet-history-live")][0].target_url // empty' <<< "$statuses")"
-          if [ "$state" != "success" ]; then
-            echo "::error::Vercel production success for recorded release $release_sha is not confirmed (status: ${state:-missing})."
+          vercel_response="$(curl --fail --silent --show-error --location --retry 3 --retry-all-errors \
+            -H "Cache-Control: no-cache" \
+            "https://bibipet-history-live.vercel.app/version.json?sync_check=$GITHUB_RUN_ID")"
+          render_response="$(curl --fail --silent --show-error --location --retry 3 --retry-all-errors \
+            -H "Cache-Control: no-cache" \
+            "https://bibipet-history-live-free.onrender.com/version.json?sync_check=$GITHUB_RUN_ID")"
+          vercel_version="$(jq -r '.version // empty' <<< "$vercel_response")"
+          render_version="$(jq -r '.version // empty' <<< "$render_response")"
+          echo "GitHub source version: $expected"
+          echo "Vercel live version: ${vercel_version:-missing}"
+          echo "Render live version: ${render_version:-missing}"
+          if [ "$vercel_version" != "$expected" ]; then
+            echo "::error::Vercel live version does not match GitHub source version $expected."
             exit 1
           fi
-          echo "- Vercel: production success for recorded release `$release_sha` ($target)" >> "$GITHUB_STEP_SUMMARY"
+          if [ "$render_version" != "$expected" ]; then
+            echo "::error::Render live version does not match GitHub source version $expected."
+            exit 1
+          fi
+          echo "- Vercel live version: `$vercel_version` (matches GitHub)" >> "$GITHUB_STEP_SUMMARY"
+          echo "- Render live version: `$render_version` (matches GitHub)" >> "$GITHUB_STEP_SUMMARY"
 
       - name: Check Supabase deployed version against source
         run: |
@@ -100,7 +110,7 @@ jobs:
             echo "## Sync To All — verified version parity"
             echo "- GitHub main source: `$GITHUB_SHA`"
             echo "- Render deployment: exact main commit match"
-            echo "- Vercel production: latest recorded release commit confirmed"
+            echo "- Vercel and Render public version.json: both match GitHub source"
             echo "- Supabase Edge Function: deployed SITE_VERSION matches source"
             echo "- Checked at: $(date -u +'%Y-%m-%d %H:%M:%S UTC')"
           } >> "$GITHUB_STEP_SUMMARY"
