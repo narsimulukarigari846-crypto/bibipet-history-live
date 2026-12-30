@@ -1,7 +1,8 @@
 name: Auto record production website versions
 
-on:
+"on":
   deployment_status:
+    types: [success]
 
 permissions:
   contents: write
