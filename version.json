@@ -1,7 +1,7 @@
 {
-  "version": "53",
+  "version": "54",
   "label": "LIVE",
-  "updatedAt": "2026-12-30T10:26:02.000Z",
-  "summary": "Set Google Translate button to exact menu dimensions",
+  "updatedAt": "2026-12-30T11:01:34.000Z",
+  "summary": "Add SYNC TO ALL automation and track Supabase Edge Function source",
   "refreshIntervalSeconds": 10
 }

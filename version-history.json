@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "currentVersion": 53,
+  "currentVersion": 54,
   "versions": [
     {
       "version": 35,
@@ -273,6 +273,20 @@
       "evidence": "Vercel production status: success · https://vercel.com/narsimulukarigari846-6959/bibipet-history-live/DKC5n4oJNJoTRHw1TtmXzb8QopKD",
       "sourceCommitSha": "258432f444e1092245f46b45ebd4eedd85fb1b94",
       "commitUrl": "https://github.com/narsimulukarigari846-crypto/bibipet-history-live/commit/258432f444e1092245f46b45ebd4eedd85fb1b94"
+    },
+    {
+      "version": 54,
+      "status": "LIVE",
+      "releaseDate": "2026-12-30T11:01:34.000Z",
+      "releaseDateLabel": "30 డిసెంబర్, 2026 04:31 PMకి IST",
+      "title": "Add SYNC TO ALL automation and track Supabase Edge Function source",
+      "feature": "Add SYNC TO ALL automation and track Supabase Edge Function source. మారిన ఫైళ్లు: .github/workflows/deploy-supabase-edge.yml, .github/workflows/sync-to-all.yml, docs/SYNC-TO-ALL.md, supabase/config.toml, supabase/functions/bibipet-visitor-api/index.ts",
+      "why": "ఈ మార్పును ప్రొడక్షన్ వెబ్‌సైట్‌లో ప్రజలకు అందుబాటులోకి తీసుకురావడానికి.",
+      "how": "GitHub main branch commitను Vercel Production విజయవంతంగా deploy చేసినట్లు నిర్ధారించిన తర్వాత ఈ విడుదల రికార్డును ఆటోమేటిక్‌గా నమోదు చేశాము. మారిన ఫైళ్లు: .github/workflows/deploy-supabase-edge.yml, .github/workflows/sync-to-all.yml, docs/SYNC-TO-ALL.md, supabase/config.toml, supabase/functions/bibipet-visitor-api/index.ts",
+      "benefit": "ఈ వెర్షన్‌లో విడుదలైన మార్పులు లైవ్ వెబ్‌సైట్‌లో అందుబాటులో ఉంటాయి.",
+      "evidence": "Vercel production status: success · https://vercel.com/narsimulukarigari846-6959/bibipet-history-live/DnLh6n6HvuP7yLTDbxfiYb2nJvVW",
+      "sourceCommitSha": "28a29155c445a7634d08c50e736f04809be147f4",
+      "commitUrl": "https://github.com/narsimulukarigari846-crypto/bibipet-history-live/commit/28a29155c445a7634d08c50e736f04809be147f4"
     }
   ]
 }
