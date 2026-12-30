@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "currentVersion": 48,
+  "currentVersion": 49,
   "versions": [
     {
       "version": 35,
@@ -203,6 +203,20 @@
       "evidence": "Vercel production status: success · https://vercel.com/narsimulukarigari846-6959/bibipet-history-live/cCHgtokUipyo2vFr81zt55vFuxtS",
       "sourceCommitSha": "535a6989ddf57c63c6ff0b453e4d13524c35d749",
       "commitUrl": "https://github.com/narsimulukarigari846-crypto/bibipet-history-live/commit/535a6989ddf57c63c6ff0b453e4d13524c35d749"
+    },
+    {
+      "version": 49,
+      "status": "LIVE",
+      "releaseDate": "2026-12-30T08:28:54.000Z",
+      "releaseDateLabel": "30 డిసెంబర్, 2026 01:58 PMకి IST",
+      "title": "Publish Bibipet live version 49",
+      "feature": "Publish Bibipet live version 49. మారిన ఫైళ్లు: version.json",
+      "why": "ఈ మార్పును ప్రొడక్షన్ వెబ్‌సైట్‌లో ప్రజలకు అందుబాటులోకి తీసుకురావడానికి.",
+      "how": "GitHub main branch commitను Vercel Production విజయవంతంగా deploy చేసినట్లు నిర్ధారించిన తర్వాత ఈ విడుదల రికార్డును ఆటోమేటిక్‌గా నమోదు చేశాము. మారిన ఫైళ్లు: version.json",
+      "benefit": "ఈ వెర్షన్‌లో విడుదలైన మార్పులు లైవ్ వెబ్‌సైట్‌లో అందుబాటులో ఉంటాయి.",
+      "evidence": "Vercel production status: success · https://vercel.com/narsimulukarigari846-6959/bibipet-history-live/2baWuCxU1WgSegm49gY5E5iV1s6R",
+      "sourceCommitSha": "880d966fc32346348804731cf29521a52206fba2",
+      "commitUrl": "https://github.com/narsimulukarigari846-crypto/bibipet-history-live/commit/880d966fc32346348804731cf29521a52206fba2"
     }
   ]
 }
