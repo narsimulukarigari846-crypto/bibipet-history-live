@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "currentVersion": 35,
+  "currentVersion": 36,
   "versions": [
     {
       "version": 35,
@@ -21,6 +21,20 @@
         "5f76018",
         "2213ad7"
       ]
+    },
+    {
+      "version": 36,
+      "status": "LIVE",
+      "releaseDate": "2026-12-30T02:37:55.000Z",
+      "releaseDateLabel": "30 డిసెంబర్, 2026 08:07 AMకి IST",
+      "title": "Automate version history after verified Vercel production success",
+      "feature": "Wait for the exact Vercel production commit status and automatically append a new version entry.",
+      "why": "Prevent unreleased or failed builds from being labelled LIVE.",
+      "how": "GitHub Actions polls the Vercel production commit status, then appends dated release notes and updates version.json only after success.",
+      "benefit": "Version 36, 37, 38 and later releases are recorded without manual editing, with the actual deployment confirmation.",
+      "evidence": "Vercel production status: success · https://vercel.com/narsimulukarigari846-6959/bibipet-history-live/F2nwNy5pUkVLAJUiu7ybJKNWVdL3",
+      "sourceCommitSha": "215f476d4f163fe731dae4fdaadbdfd9c1a8733c",
+      "commitUrl": "https://github.com/narsimulukarigari846-crypto/bibipet-history-live/commit/215f476d4f163fe731dae4fdaadbdfd9c1a8733c"
     }
   ]
 }
