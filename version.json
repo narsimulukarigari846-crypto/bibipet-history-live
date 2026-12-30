@@ -1,7 +1,7 @@
 {
-  "version": "37",
+  "version": "38",
   "label": "LIVE",
-  "updatedAt": "2026-12-30T03:28:49.000Z",
-  "summary": "Repair translation widget and restore player navigation/layout",
+  "updatedAt": "2026-12-30T03:30:35.000Z",
+  "summary": "Connect player language filters and YouTube libraries",
   "refreshIntervalSeconds": 10
 }
