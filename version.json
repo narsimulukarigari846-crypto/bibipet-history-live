@@ -1,7 +1,7 @@
 {
-  "version": "60",
+  "version": "61",
   "label": "LIVE",
-  "updatedAt": "2026-12-31T01:39:09.000Z",
-  "summary": "feat(author): add secure file uploads for books apps and media",
+  "updatedAt": "2026-12-31T01:55:41.000Z",
+  "summary": "fix(responsive): render desktop-site mode correctly on touch phones",
   "refreshIntervalSeconds": 10
 }
