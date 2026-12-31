@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="te"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no"><meta name="theme-color" content="#f4efe5"><title>బీబీపేట్ మహోన్నత చరిత్ర | Bibipet Heritage</title>
+<html lang="te"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="theme-color" content="#f4efe5"><title>బీబీపేట్ మహోన్నత చరిత్ర | Bibipet Heritage</title>
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@500;600;700&family=Noto+Serif+Telugu:wght@400;500;600;700&display=swap" rel="stylesheet">
 <style>
 :root{--ink:#24231f;--muted:#716d63;--paper:#f4efe5;--cream:#e9dfce;--wine:#652b2c;--gold:#a98245;--line:#d8cdbb;--green:#34483d;--serif:'Playfair Display',Georgia,serif;--tel:'Noto Serif Telugu',serif}
@@ -564,7 +564,66 @@ body{background:var(--bh-paper);color:#29362e}
  .header .nav.open a{min-height:36px!important;padding:7px 8px!important;font-size:11px!important}
 }
 </style>
-</head><body class="site-motion"><div id="bibipet-welcome-loader" role="status" aria-live="polite"><div class="bwl-card"><div class="bwl-kicker">WELCOME TO BIBIPET HERITAGE</div><h1 class="bwl-title">బీబీపేట్ మహోన్నత చరిత్ర</h1><p class="bwl-note">తెలంగాణ నేల సంస్కృతి, సంప్రదాయాలు, వీరగాథలు, వారసత్వ సంపదను అన్వేషించేందుకు విచ్చేసిన మీకు హృదయపూర్వక స్వాగతం!</p><div class="bwl-runway"><img class="bwl-horse" src="https://aqvnqdziuojbsczthtnn.supabase.co/storage/v1/object/public/bibipet-loader-assets/black-horse-rider-buffering-oneway.gif" alt="నల్ల గుర్రంపై స్వారీ చేస్తున్న వ్యక్తి యానిమేషన్"></div><div class="bwl-track"><div class="bwl-fill" id="bwl-fill"></div></div><div class="bwl-pct" id="bwl-pct">0%</div><div class="bwl-wait">మన గతాన్ని తెలుసుకుందాం… మన వారసత్వాన్ని భావితరాలకు అందిద్దాం.</div></div></div><audio id="bibipet-hoofbeat-audio" preload="auto" src="https://aqvnqdziuojbsczthtnn.supabase.co/storage/v1/object/public/bibipet-loader-assets/bibipet-horse-hooves.mp3"></audio><div class="progress" id="progress"></div>
+
+<style id="bibipet-desktop-mode-touch-responsive">
+/* Treat phone/tablet browsers requesting Desktop site as touch-first small screens. */
+@media (pointer:coarse) and (max-width:1100px){
+ html,body{width:100%!important;min-width:0!important;max-width:100%!important;overflow-x:hidden!important}
+ body{font-size:16px;-webkit-text-size-adjust:100%;text-size-adjust:100%}
+ .topline{height:auto;min-height:25px;padding:5px 4%;font-size:10px;gap:8px;flex-wrap:wrap}
+ .brandrow{width:100%;padding:10px 4%;gap:9px;flex-wrap:wrap}
+ .brand{min-width:0;gap:8px;flex:1 1 auto}
+ .seal{width:42px;height:42px;flex:0 0 42px;font-size:20px}
+ .brand h1{font-size:clamp(15px,2.2vw,20px);line-height:1.35;overflow-wrap:anywhere}
+ .brand p{font-size:10px;line-height:1.4;letter-spacing:.04em}
+ .nav{display:none;position:absolute;top:100%;left:0;right:0;z-index:1000;background:#20382d;flex-direction:column;align-items:stretch;gap:0;width:100%;max-height:72dvh;overflow-y:auto;overflow-x:hidden;padding:8px 5% max(14px,env(safe-area-inset-bottom));border-bottom:1px solid #c7a66e;box-shadow:0 14px 28px #0006}
+ .nav.open{display:flex}
+ .nav a{display:flex;align-items:center;min-height:44px;padding:10px 8px;color:#fff5e4;font-size:14px;line-height:1.55;white-space:normal;overflow-wrap:anywhere;border-bottom:1px solid #ffffff25}
+ .navbtn{display:inline-flex;align-items:center;justify-content:center;min-height:42px;padding:9px 14px;font-size:14px;flex:0 0 auto}
+ .bibipet-language-tool{flex:0 0 auto}
+ .bibipet-language-trigger{width:42px;height:42px;min-width:42px;min-height:42px;font-size:25px}
+ .bibipet-version-chip{font-size:10px;white-space:normal;max-width:120px}
+ .hero{min-height:clamp(440px,68svh,600px)}
+ .heroinner{width:90%;padding:54px 0 105px}
+ .hero h2{font-size:clamp(34px,6vw,52px);line-height:1.2;max-width:100%;overflow-wrap:anywhere}
+ .hero p{font-size:clamp(15px,2.2vw,18px);line-height:1.9;max-width:100%}
+ .herofoot{bottom:28px;font-size:10px;gap:10px;flex-wrap:wrap}
+ .container{width:100%;padding-left:5%;padding-right:5%}
+ .introgrid,.researchgrid{grid-template-columns:minmax(0,1fr);gap:28px}
+ .introgrid>* ,.researchgrid>*{min-width:0}
+ .introimage{width:calc(100% - 18px);height:clamp(230px,48vw,360px);margin:0 0 18px 18px}
+ .featuregrid{grid-template-columns:minmax(0,1fr)}
+ .feature{border-right:0;border-bottom:1px solid #cfc2ae;padding:20px 0}
+ .gallery{grid-template-columns:repeat(2,minmax(0,1fr));grid-template-rows:clamp(190px,38vw,260px) repeat(2,clamp(140px,28vw,190px))}
+ .photo:first-child{grid-column:span 2;grid-row:auto}
+ .section{padding:clamp(42px,7vw,68px) 0}
+ .sectionhead{display:block}
+ .sectionhead p{margin-top:12px;font-size:14px;line-height:1.9}
+ .timeline{grid-template-columns:repeat(2,minmax(0,1fr));row-gap:24px}
+ .bookgrid{grid-template-columns:minmax(0,1fr)}
+ .booktile{grid-template-columns:minmax(0,.82fr) minmax(0,1.18fr);min-height:220px}
+ .bookcover{min-height:190px;margin:12px;padding:16px 10px}
+ .bookmeta{min-width:0;padding:16px 12px 16px 0}
+ .bookmeta h3{font-size:17px;line-height:1.5}
+ .bookmeta p{font-size:13px;line-height:1.8;min-height:0}
+ .bookmeta .btn{font-size:12px;padding:10px}
+ .bookcta{display:block}
+ .copyright{display:block}
+ .copyright span{display:block;margin-top:8px}
+ img,video,iframe,canvas,svg{max-width:100%;height:auto}
+ .heroactions{gap:10px}
+ .btn{font-size:13px;min-height:42px;white-space:normal}
+}
+@media (pointer:coarse) and (max-width:420px){
+ .brandrow{padding:8px 3%;gap:7px}
+ .seal{width:36px;height:36px;flex-basis:36px}
+ .brand h1{font-size:14px}
+ .navbtn{padding:7px 10px;font-size:12px}
+ .hero{min-height:480px}
+ .gallery{grid-template-rows:210px 150px 150px}
+ .timeline{grid-template-columns:repeat(2,minmax(0,1fr))}
+}
+</style></head><body class="site-motion"><div id="bibipet-welcome-loader" role="status" aria-live="polite"><div class="bwl-card"><div class="bwl-kicker">WELCOME TO BIBIPET HERITAGE</div><h1 class="bwl-title">బీబీపేట్ మహోన్నత చరిత్ర</h1><p class="bwl-note">తెలంగాణ నేల సంస్కృతి, సంప్రదాయాలు, వీరగాథలు, వారసత్వ సంపదను అన్వేషించేందుకు విచ్చేసిన మీకు హృదయపూర్వక స్వాగతం!</p><div class="bwl-runway"><img class="bwl-horse" src="https://aqvnqdziuojbsczthtnn.supabase.co/storage/v1/object/public/bibipet-loader-assets/black-horse-rider-buffering-oneway.gif" alt="నల్ల గుర్రంపై స్వారీ చేస్తున్న వ్యక్తి యానిమేషన్"></div><div class="bwl-track"><div class="bwl-fill" id="bwl-fill"></div></div><div class="bwl-pct" id="bwl-pct">0%</div><div class="bwl-wait">మన గతాన్ని తెలుసుకుందాం… మన వారసత్వాన్ని భావితరాలకు అందిద్దాం.</div></div></div><audio id="bibipet-hoofbeat-audio" preload="auto" src="https://aqvnqdziuojbsczthtnn.supabase.co/storage/v1/object/public/bibipet-loader-assets/bibipet-horse-hooves.mp3"></audio><div class="progress" id="progress"></div>
 <div class="topline"><span>BIBIPET · KAMAREDDY · TELANGANA</span><span>మన ఊరు · మన వారసత్వం · మన చరిత్ర</span></div>
 <header class="header"><div class="brandrow"><a class="brand" href="#home" aria-label="Bibipet — A Glorious History home">
 <img class="seal" src="/bibipet-history-logo.png" alt="Bibipet History + AI Bot Factory logo" width="120" height="120" decoding="async" fetchpriority="high" style="display:block;object-fit:contain;border-radius:50%">
