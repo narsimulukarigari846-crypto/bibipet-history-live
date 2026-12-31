@@ -36,7 +36,7 @@ jobs:
           from html.parser import HTMLParser
           from pathlib import Path
           import re, subprocess, tempfile
-          files=["index.html","author-login.html","author-dashboard.html","author-book-reader.html","public-book.html"]
+          files=["index.html","author-login.html","author-dashboard.html","author-book-reader.html","public-book.html","explore.html","vision.html","support.html"]
           class Scripts(HTMLParser):
               def __init__(self):
                   super().__init__(); self.active=False; self.skip=False; self.parts=[]; self.items=[]
@@ -77,6 +77,20 @@ jobs:
           assert '/public-book.html?book=indur' in home
           assert '/public-book.html?book=koduru' in home
           assert 'rights / distribution' in dashboard or 'ప్రచురణ హక్కులు' in dashboard
+          assert '/explore.html' in home
+          assert '/vision.html' in home
+          assert '/support.html' in home
+          assert 'bibipet-ai-help' in home
+          vision=Path("vision.html").read_text()
+          support=Path("support.html").read_text()
+          explore=Path("explore.html").read_text()
+          for token in ['NO FIXED END DATE','2028 ఒక దిశ','నిరంతర ప్రయాణం']:
+              assert token in vision, f"Vision page missing: {token}"
+          for token in ['AI సహాయం','/author-login.html','/public-book.html?book=bibipet']:
+              assert token in support, f"Support page missing: {token}"
+          for token in ['DISCOVER','గ్రామ పరిచయం','ఫోటో గ్యాలరీ','మూడు చరిత్ర గ్రంథాలు']:
+              assert token in explore, f"Explore hub missing: {token}"
+
           assert 'private' in dashboard.lower()
           print("Public book routing and publish gate checks OK")
           PY
