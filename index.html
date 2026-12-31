@@ -764,43 +764,7 @@ mo.observe(document.body,{childList:true,subtree:true});
 window.addEventListener('pageshow',()=>watch(),{passive:true});
 })();
 </script>
-<div id="author-login-success" role="status" aria-live="polite" hidden style="margin:0 auto 18px;padding:14px 18px;max-width:1440px;background:#e7f1e8;border:1px solid #9cbea0;color:#245b32;font:600 14px/1.7 Arial;display:none"><span style="font-size:18px;margin-right:8px">✓</span>రచయిత Login విజయవంతంగా పూర్తయింది. మీ వ్యక్తిగత కార్యాలయంలోకి స్వాగతం.</div>\n<section id="author-control" hidden style="background:#f2ede3;padding:clamp(18px,4vw,48px);border-top:3px solid #b18b50">
- <div style="max-width:1440px;margin:auto">
-  <div style="background:#26372e;color:#f7edda;padding:22px 26px;display:flex;justify-content:space-between;align-items:center;gap:16px;flex-wrap:wrap">
-   <div><small style="font:10px Arial;letter-spacing:.2em;color:#d9bc83">PRIVATE AUTHOR CONTROL ROOM</small><h2 style="font-size:clamp(21px,3vw,30px);font-weight:500;margin:9px 0 0">రచయిత వ్యక్తిగత కార్యాలయం</h2><p style="font-size:12px;color:#e2ddcf;margin:8px 0 0">ఈ విభాగం అనుమతించిన రచయిత ఖాతాకు మాత్రమే కనిపిస్తుంది.</p></div>
-   <button id="author-room-signout" style="padding:10px 16px;border:1px solid #b18b50;background:transparent;color:#f7edda;cursor:pointer">Sign out ↗</button>
-  </div>
-  <iframe id="author-room-frame" title="Private Author Control Room" src="/author-dashboard.html" loading="lazy" style="display:block;width:100%;height:1250px;border:1px solid #d9cbb4;border-top:0;background:#f2ede3"></iframe>
- </div>
-</section>
-<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
-<script>
-(function(){
- const allowed='karigariprashanthkumar@gmail.com';
- const section=document.getElementById('author-control');
- const client=supabase.createClient('https://aqvnqdziuojbsczthtnn.supabase.co','sb_publishable_PTJx0a4tRfnzoAHdJieaGw_UNw2aQvj');
- let shown=false;
- async function reveal(session){
-   if(session && session.user && (session.user.email||'').toLowerCase()===allowed){
-     section.hidden=false; shown=true;
-     const success=document.getElementById('author-login-success');
-     if(sessionStorage.getItem('author_login_pending')==='1'){
-       sessionStorage.removeItem('author_login_pending');
-       success.hidden=false;success.style.display='block';
-     }
-     setTimeout(()=>section.scrollIntoView({behavior:'smooth',block:'start'}),350);
-   } else {
-     section.hidden=true; shown=false;
-   }
- }
- client.auth.getSession().then(({data})=>reveal(data.session));
- client.auth.onAuthStateChange((_event,session)=>reveal(session));
- document.getElementById('author-room-signout').addEventListener('click',async()=>{
-   await client.auth.signOut();section.hidden=true;location.hash='';
-   window.scrollTo({top:0,behavior:'smooth'});
- });
-})();
-</script><script id="restored-media-runtime">(()=>{const audioItems=window.__bibipetAudioItems||(window.__bibipetAudioItems=[]),musicVideos=window.__bibipetMusicVideos||(window.__bibipetMusicVideos=[]),nonMusicVideos=window.__bibipetNonMusicVideos||(window.__bibipetNonMusicVideos=[]),$=id=>document.getElementById(id),st={ai:-1,mi:-1,vi:-1,shuffle:false,repeat:false,favs:new Set(),genre:"all",favOnly:false,mvList:"trending",category:"all",lang:"te",mvLang:"te",videoLang:"te"},audio=$("bibipetAudio"),mv=$("bibipetMusicVideo"),video=$("bibipetVideo"),stopOthers=active=>{document.querySelectorAll("audio,video").forEach(m=>{if(m!==active)m.pause()});document.querySelectorAll("iframe.bibipet-youtube-frame").forEach(f=>{try{f.contentWindow?.postMessage(JSON.stringify({event:"command",func:"pauseVideo",args:[]}),"https://www.youtube-nocookie.com")}catch(e){}})},play=el=>{if(!el||!el.src)return;stopOthers(el);const p=el.play();if(p&&p.catch)p.catch(()=>{if(el===audio)$("bh-audio-state").textContent="బ్రౌజర్ ఆటోప్లేను నిరోధించింది. Play నొక్కండి."})};
+<script id="restored-media-runtime">(()=>{const audioItems=window.__bibipetAudioItems||(window.__bibipetAudioItems=[]),musicVideos=window.__bibipetMusicVideos||(window.__bibipetMusicVideos=[]),nonMusicVideos=window.__bibipetNonMusicVideos||(window.__bibipetNonMusicVideos=[]),$=id=>document.getElementById(id),st={ai:-1,mi:-1,vi:-1,shuffle:false,repeat:false,favs:new Set(),genre:"all",favOnly:false,mvList:"trending",category:"all",lang:"te",mvLang:"te",videoLang:"te"},audio=$("bibipetAudio"),mv=$("bibipetMusicVideo"),video=$("bibipetVideo"),stopOthers=active=>{document.querySelectorAll("audio,video").forEach(m=>{if(m!==active)m.pause()});document.querySelectorAll("iframe.bibipet-youtube-frame").forEach(f=>{try{f.contentWindow?.postMessage(JSON.stringify({event:"command",func:"pauseVideo",args:[]}),"https://www.youtube-nocookie.com")}catch(e){}})},play=el=>{if(!el||!el.src)return;stopOthers(el);const p=el.play();if(p&&p.catch)p.catch(()=>{if(el===audio)$("bh-audio-state").textContent="బ్రౌజర్ ఆటోప్లేను నిరోధించింది. Play నొక్కండి."})};
 function row(item,index,kind){const r=document.createElement("div");r.className="bh-track";const info=document.createElement("div"),title=document.createElement("strong"),meta=document.createElement("small"),actions=document.createElement("div"),go=document.createElement("button");title.textContent=item.title;meta.textContent=item.artist||item.category||"";info.append(title,meta);go.type="button";go.textContent="Play";go.onclick=()=>kind==="a"?playAudio(index):playMv(index);actions.append(go);if(kind==="a"){const fav=document.createElement("button");fav.textContent=st.favs.has(item.id)?"♥":"♡";fav.onclick=()=>{st.favs.has(item.id)?st.favs.delete(item.id):st.favs.add(item.id);renderA()};actions.append(fav)}r.append(info,actions);return r}
 function renderA(){const box=$("audioList");box.replaceChildren();const q=$("audioSearch").value.toLowerCase(),items=audioItems.filter(x=>(st.genre==="all"||x.genre===st.genre)&&(!st.favOnly||st.favs.has(x.id))&&(x.language||"te")===st.lang&&(x.title+" "+x.artist).toLowerCase().includes(q));if(!items.length){box.innerHTML='<div class="bh-empty">ఈ ప్లేలిస్ట్‌లో పాటలు ఇంకా జోడించలేదు.</div>';return}items.forEach(x=>box.append(row(x,audioItems.indexOf(x),"a")))}
 function renderM(){const box=$("musicVideoList");box.replaceChildren();const q=$("musicVideoSearch").value.toLowerCase(),items=musicVideos.filter(x=>(x.language||"te")===st.mvLang&&(st.mvList==="trending"||x.playlist===st.mvList)&&(x.title+" "+x.artist).toLowerCase().includes(q));if(!items.length){box.innerHTML='<div class="bh-empty">ఈ ప్లేలిస్ట్‌లో మ్యూజిక్ వీడియోలు ఇంకా లేవు.</div>';return}items.forEach(x=>box.append(row(x,musicVideos.indexOf(x),"m")))}
