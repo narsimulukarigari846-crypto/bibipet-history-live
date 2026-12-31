@@ -84,7 +84,7 @@ jobs:
           vision=Path("vision.html").read_text()
           support=Path("support.html").read_text()
           explore=Path("explore.html").read_text()
-          for token in ['NO FIXED END DATE','2028 ఒక దిశ','నిరంతర ప్రయాణం']:
+          for token in ['NO FIXED END DATE','2028 అనేది ప్రాజెక్టుకు ఒక దిశ','నిరంతర ప్రయాణం']:
               assert token in vision, f"Vision page missing: {token}"
           for token in ['AI సహాయం','/author-login.html','/public-book.html?book=bibipet']:
               assert token in support, f"Support page missing: {token}"
