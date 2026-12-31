@@ -528,7 +528,7 @@ Deno.serve(async (req: Request) => {
       if (!book || !book.file_path) return json({ published: false, volume, message: "ఈ పుస్తకం ఇంకా అధికారికంగా ప్రచురించబడలేదు." });
       const { data: signed, error: signedError } = await admin.storage
         .from("bibipet-books-private")
-        .createSignedUrl(book.file_path, 900, { download: false });
+        .createSignedUrl(book.file_path, 3600, { download: false });
       if (signedError || !signed?.signedUrl) {
         console.error("Published book URL signing failed", { bookId: book.id });
         return json({ error: "పుస్తక PDFను ప్రస్తుతం తెరవలేకపోయాం." }, 503);
@@ -546,7 +546,7 @@ Deno.serve(async (req: Request) => {
           published_at: book.published_at
         },
         pdf_url: signed.signedUrl,
-        url_expires_in_seconds: 900
+        url_expires_in_seconds: 3600
       });
     }
     if (req.method === "GET" && new URL(req.url).searchParams.get("mode") === "page") {
