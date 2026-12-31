@@ -1,7 +1,7 @@
 {
-  "version": "62",
+  "version": "63",
   "label": "LIVE",
-  "updatedAt": "2026-12-31T07:59:17.000Z",
-  "summary": "Make website version checker read dynamic version.json",
+  "updatedAt": "2026-12-31T11:11:01.000Z",
+  "summary": "Delete bibipet-history-logo.png",
   "refreshIntervalSeconds": 10
 }
