@@ -1,7 +1,7 @@
 {
-  "version": "58",
+  "version": "59",
   "label": "LIVE",
-  "updatedAt": "2026-12-31T01:22:43.000Z",
-  "summary": "Fix mobile menu touch handling and welcome horse alignment",
+  "updatedAt": "2026-12-31T01:24:36.000Z",
+  "summary": "Fix visitor modal dismissal and polish mobile welcome animation",
   "refreshIntervalSeconds": 10
 }
