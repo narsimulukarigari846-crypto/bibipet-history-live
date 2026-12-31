@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "currentVersion": 59,
+  "currentVersion": 60,
   "versions": [
     {
       "version": 35,
@@ -357,6 +357,20 @@
       "evidence": "Vercel production status: success · https://vercel.com/narsimulukarigari846-6959/bibipet-history-live/CTykN8caZfWo2EsXuWisTTmdy7Dc",
       "sourceCommitSha": "4466565fec8cd8eb43c4904a46be69aa54e94f1b",
       "commitUrl": "https://github.com/narsimulukarigari846-crypto/bibipet-history-live/commit/4466565fec8cd8eb43c4904a46be69aa54e94f1b"
+    },
+    {
+      "version": 60,
+      "status": "LIVE",
+      "releaseDate": "2026-12-31T01:39:09.000Z",
+      "releaseDateLabel": "31 డిసెంబర్, 2026 07:09 AMకి IST",
+      "title": "feat(author): add secure file uploads for books apps and media",
+      "feature": "feat(author): add secure file uploads for books apps and media. మారిన ఫైళ్లు: author-dashboard.html",
+      "why": "ఈ మార్పును ప్రొడక్షన్ వెబ్‌సైట్‌లో ప్రజలకు అందుబాటులోకి తీసుకురావడానికి.",
+      "how": "GitHub main branch commitను Vercel Production విజయవంతంగా deploy చేసినట్లు నిర్ధారించిన తర్వాత ఈ విడుదల రికార్డును ఆటోమేటిక్‌గా నమోదు చేశాము. మారిన ఫైళ్లు: author-dashboard.html",
+      "benefit": "ఈ వెర్షన్‌లో విడుదలైన మార్పులు లైవ్ వెబ్‌సైట్‌లో అందుబాటులో ఉంటాయి.",
+      "evidence": "Vercel production status: success · https://vercel.com/narsimulukarigari846-6959/bibipet-history-live/4TQBRbttntb2s6o4h45i6ZZ8XxwM",
+      "sourceCommitSha": "ace409f3248f7d97c20112130c5f4818bfbaea7a",
+      "commitUrl": "https://github.com/narsimulukarigari846-crypto/bibipet-history-live/commit/ace409f3248f7d97c20112130c5f4818bfbaea7a"
     }
   ]
 }

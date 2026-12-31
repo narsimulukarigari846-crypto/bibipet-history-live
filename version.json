@@ -1,7 +1,7 @@
 {
-  "version": "59",
+  "version": "60",
   "label": "LIVE",
-  "updatedAt": "2026-12-31T01:24:36.000Z",
-  "summary": "Fix visitor modal dismissal and polish mobile welcome animation",
+  "updatedAt": "2026-12-31T01:39:09.000Z",
+  "summary": "feat(author): add secure file uploads for books apps and media",
   "refreshIntervalSeconds": 10
 }
