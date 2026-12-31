@@ -63,7 +63,15 @@ canvas{display:block;max-width:100%;height:auto}
      catch(second){throw new Error((second&&second.message)||((first&&first.message)||"PDF load failed"))}
    }
  }
- async function buildToc(){\n   const host=$("toc-list");host.innerHTML="";\n   try{const outline=await pdf.getOutline();if(outline&&outline.length){\n     const list=document.createElement("ol");\n     async function add(items,parent){for(const item of items){const li=document.createElement("li"),button=document.createElement("button");button.type="button";button.className="btn secondary";button.style.margin="4px";button.style.maxWidth="100%";button.style.whiteSpace="normal";button.textContent=item.title||"అధ్యాయం";let target=null;try{const dest=typeof item.dest==="string"?await pdf.getDestination(item.dest):item.dest;if(dest&&dest[0])target=(await pdf.getPageIndex(dest[0]))+1}catch(e){}if(target){button.textContent+=" · పేజీ "+target;button.onclick=()=>{page=target;draw();$("toc-panel").open=false}}else{button.disabled=true;button.title="ఈ PDF bookmark‌కు page destination లేదు"}li.appendChild(button);if(item.items&&item.items.length){const nested=document.createElement("ol");await add(item.items,nested);li.appendChild(nested)}parent.appendChild(li)}}\n     await add(outline,list);host.appendChild(list);\n   }else{host.textContent="ఈ PDFలో embedded chapter bookmarks / విషయ సూచిక లేదు. పేజీల సంఖ్య మాత్రం నిజమైన PDF ఆధారంగా చూపబడుతుంది. పై “పేజీకి వెళ్లండి” ద్వారా ఏ పేజీకైనా వెళ్లవచ్చు.";}}catch(e){host.textContent="PDF విషయ సూచిక చదవలేకపోయాం: "+e.message}\n }\n async function load(){
+ async function buildToc(){
+   const host=$("toc-list");host.innerHTML="";
+   try{const outline=await pdf.getOutline();if(outline&&outline.length){
+     const list=document.createElement("ol");
+     async function add(items,parent){for(const item of items){const li=document.createElement("li"),button=document.createElement("button");button.type="button";button.className="btn secondary";button.style.margin="4px";button.style.maxWidth="100%";button.style.whiteSpace="normal";button.textContent=item.title||"అధ్యాయం";let target=null;try{const dest=typeof item.dest==="string"?await pdf.getDestination(item.dest):item.dest;if(dest&&dest[0])target=(await pdf.getPageIndex(dest[0]))+1}catch(e){}if(target){button.textContent+=" · పేజీ "+target;button.onclick=()=>{page=target;draw();$("toc-panel").open=false}}else{button.disabled=true;button.title="ఈ PDF bookmark‌కు page destination లేదు"}li.appendChild(button);if(item.items&&item.items.length){const nested=document.createElement("ol");await add(item.items,nested);li.appendChild(nested)}parent.appendChild(li)}}
+     await add(outline,list);host.appendChild(list);
+   }else{host.textContent="ఈ PDFలో embedded chapter bookmarks / విషయ సూచిక లేదు. పేజీల సంఖ్య మాత్రం నిజమైన PDF ఆధారంగా చూపబడుతుంది. పై “పేజీకి వెళ్లండి” ద్వారా ఏ పేజీకైనా వెళ్లవచ్చు.";}}catch(e){host.textContent="PDF విషయ సూచిక చదవలేకపోయాం: "+e.message}
+ }
+ async function load(){
    if(!src){pageInfo("PDF లింక్ లేదు");status("PDF URL లేదు. Dashboard‌లో నిజమైన PDF upload చేసి మళ్లీ తెరవండి.",true);return}
    if(!/^https:\/\//i.test(src)){pageInfo("సురక్షితం కాని PDF లింక్");status("HTTPS PDF URL మాత్రమే అనుమతించబడుతుంది.",true);return}
    $("open-pdf").href=src;$("open-pdf").classList.remove("hidden");$("retry").classList.remove("hidden");

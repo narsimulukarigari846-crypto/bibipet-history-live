@@ -3,7 +3,7 @@ import { createClient } from "npm:@supabase/supabase-js@2";
 const SUPABASE_URL = Deno.env.get("SUPABASE_URL")!;
 const SERVICE_ROLE_KEY = Deno.env.get("SUPABASE_SERVICE_ROLE_KEY")!;
 const AUTHOR_EMAIL = "karigariprashanthkumar@gmail.com";
-const SITE_VERSION = "20261230-video-songs-only-v2";
+const SITE_VERSION = "20261231-complete-audit-rc1";
 const BUCKET = "bibipet-visitor-photos-private";
 const SOURCE_URL = "https://bibipet-history-live-mhj027xfi-narsimulukarigari846-6959.vercel.app/index-content.html.gz";
 const admin = createClient(SUPABASE_URL, SERVICE_ROLE_KEY, { auth: { persistSession: false, autoRefreshToken: false } });
@@ -509,6 +509,46 @@ Deno.serve(async (req: Request) => {
   try {
 
     if (req.method === "GET" && new URL(req.url).searchParams.get("mode") === "version") return json({ version: SITE_VERSION });
+    if (req.method === "GET" && new URL(req.url).searchParams.get("mode") === "book") {
+      // Public readers can resolve only explicitly published book records.
+      // The underlying Storage bucket stays private; issue a short-lived URL after checking publication status.
+      const params = new URL(req.url).searchParams;
+      const volume = Number(params.get("volume"));
+      if (!Number.isInteger(volume) || volume < 1 || volume > 3) return json({ error: "చెల్లని పుస్తక సంపుటి." }, 400);
+      const { data: book, error: bookError } = await admin
+        .from("bibipet_books")
+        .select("id,title,subtitle,description,original_file_name,file_size_bytes,volume_number,published_at,file_path")
+        .eq("volume_number", volume)
+        .eq("status", "published")
+        .maybeSingle();
+      if (bookError) {
+        console.error("Published book lookup failed", { volume, code: (bookError as { code?: string }).code });
+        return json({ error: "పుస్తక వివరాలు ప్రస్తుతం అందుబాటులో లేవు." }, 503);
+      }
+      if (!book || !book.file_path) return json({ published: false, volume, message: "ఈ పుస్తకం ఇంకా అధికారికంగా ప్రచురించబడలేదు." });
+      const { data: signed, error: signedError } = await admin.storage
+        .from("bibipet-books-private")
+        .createSignedUrl(book.file_path, 3600, { download: false });
+      if (signedError || !signed?.signedUrl) {
+        console.error("Published book URL signing failed", { bookId: book.id });
+        return json({ error: "పుస్తక PDFను ప్రస్తుతం తెరవలేకపోయాం." }, 503);
+      }
+      return json({
+        published: true,
+        book: {
+          id: book.id,
+          title: book.title,
+          subtitle: book.subtitle,
+          description: book.description,
+          original_file_name: book.original_file_name,
+          file_size_bytes: book.file_size_bytes,
+          volume_number: book.volume_number,
+          published_at: book.published_at
+        },
+        pdf_url: signed.signedUrl,
+        url_expires_in_seconds: 3600
+      });
+    }
     if (req.method === "GET" && new URL(req.url).searchParams.get("mode") === "page") {
       const page = new URL(req.url).searchParams.get("page") || "home";
       if (page !== "home" && !routes[page]) return new Response("Not found", { status: 404, headers: { ...cors, "Content-Type": "text/plain" } });

@@ -1,34 +1,110 @@
 <!doctype html>
-<html lang="te"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="theme-color" content="#20382d"><title>Bibipet History · Public Book</title>
+<html lang="te">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#20382d"><meta name="description" content="Bibipet History public digital book reader">
+<title>Bibipet History · Digital Library</title>
 <style>
-:root{--forest:#20382d;--gold:#c6a66b;--paper:#f7f1e5;--ink:#27372e;--line:#d2c39f}
-*{box-sizing:border-box}body{margin:0;background:var(--paper);color:var(--ink);font-family:system-ui,"Noto Sans Telugu",sans-serif}.top{background:var(--forest);color:white;padding:13px max(16px,calc((100% - 1100px)/2));display:flex;gap:12px;align-items:center;justify-content:space-between}.top a,.btn{background:#f4e5bd;color:#20382d;border:1px solid var(--gold);border-radius:9px;padding:10px 14px;text-decoration:none;font-weight:700;cursor:pointer}.wrap{max-width:1100px;margin:22px auto;padding:0 14px}.intro,.reader,.translate{background:#fff;border:1px solid #e2d6bc;border-radius:14px;padding:18px;margin-bottom:16px}.eyebrow{color:#987642;font-size:12px;letter-spacing:.12em}.intro h1{color:#682d2e;line-height:1.6}.intro p{line-height:2}.toolbar{display:flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:9px;margin:12px 0}.pageinfo{font-weight:700;min-width:140px;text-align:center}.stage{perspective:1600px;min-height:55vh;display:flex;justify-content:center;align-items:center;padding:12px;background:#eee5d6;border:1px solid var(--line);border-radius:14px}.sheet{background:white;box-shadow:0 10px 30px #0002;overflow:hidden;transition:transform .3s;transform-origin:left center}.sheet.turn{transform:rotateY(-8deg)}canvas{display:block;max-width:100%;height:auto}.note{padding:14px;border-radius:10px;background:#fff6df;line-height:1.8}.error{color:#8c2b24}.page-text{max-height:230px;overflow:auto;white-space:pre-wrap;line-height:1.9;background:#faf8f2;padding:12px;border-radius:8px;margin-top:12px}.translate select{padding:10px;border:1px solid var(--line);border-radius:8px;max-width:100%}.muted{color:#68736b;font-size:13px;line-height:1.8}
-@media(max-width:600px){.wrap{margin:10px auto}.stage{min-height:45vh;padding:5px}.top{padding:10px}.intro h1{font-size:21px}.btn{padding:9px 11px;font-size:13px}}
-</style></head><body>
-<header class="top"><a href="/">← ప్రధాన వెబ్‌సైట్</a><strong>📖 Bibipet History · Digital Library</strong></header>
+:root{--forest:#20382d;--gold:#c6a66b;--paper:#f7f1e5;--ink:#27372e;--line:#d2c39f;--wine:#682d2e}
+*{box-sizing:border-box}body{margin:0;background:var(--paper);color:var(--ink);font-family:system-ui,"Noto Sans Telugu",sans-serif}
+.top{position:sticky;top:0;z-index:5;background:linear-gradient(110deg,#1b3026,#294334);color:white;padding:12px max(14px,calc((100% - 1120px)/2));display:flex;gap:12px;align-items:center;justify-content:space-between;box-shadow:0 4px 18px #0002}
+.top a,.btn{background:#f4e5bd;color:#20382d;border:1px solid var(--gold);border-radius:9px;padding:10px 14px;text-decoration:none;font-weight:700;cursor:pointer;display:inline-flex;align-items:center;justify-content:center;min-height:40px}
+.btn:disabled{opacity:.45;cursor:not-allowed}.wrap{max-width:1120px;margin:22px auto;padding:0 14px}
+.intro,.reader,.translate,.toc{background:#fff;border:1px solid #e2d6bc;border-radius:16px;padding:clamp(14px,3vw,24px);margin-bottom:16px;box-shadow:0 8px 26px #3327190a}
+.eyebrow{color:#987642;font-size:11px;letter-spacing:.14em}.intro h1{color:var(--wine);line-height:1.55;font-size:clamp(22px,4vw,34px);margin:8px 0}.intro p{line-height:2;margin:7px 0}
+.meta{display:flex;flex-wrap:wrap;gap:8px;margin-top:14px}.chip{background:#f6f0e4;border:1px solid #e4d7bd;border-radius:99px;padding:6px 10px;font-size:12px}
+.toolbar{display:flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:8px;margin:12px 0}.pageinfo{font-weight:800;min-width:130px;text-align:center}.stage{perspective:1600px;min-height:54vh;display:flex;justify-content:center;align-items:center;padding:12px;background:linear-gradient(140deg,#e9dfcf,#f9f5ec);border:1px solid var(--line);border-radius:14px;overflow:hidden}
+.sheet{background:#fff;box-shadow:0 12px 36px #0002;overflow:hidden;transition:transform .32s ease;transform-origin:left center;max-width:100%}.sheet.turn-next{transform:rotateY(-8deg)}.sheet.turn-prev{transform:rotateY(8deg)}
+canvas{display:block;max-width:100%;height:auto}.notice{padding:16px;border-radius:12px;background:#fff7e5;border:1px solid #e5d2a7;line-height:1.9}.notice strong{color:#704b20}.error{background:#fff0ed;border-color:#e4b5ab;color:#8c2b24}
+.page-text{max-height:270px;overflow:auto;white-space:pre-wrap;line-height:2;background:#faf8f2;border:1px solid #eee5d4;padding:14px;border-radius:10px;margin-top:12px;font-size:15px}
+.toc summary{font-weight:800;cursor:pointer}.toc-list{padding:8px 0 0 22px;line-height:1.8}.toc-list button{margin:4px 0;white-space:normal;text-align:left}
+.translate select,.page-jump{padding:10px;border:1px solid var(--line);border-radius:8px;background:white;max-width:100%;min-height:40px}
+.muted{color:#68736b;font-size:13px;line-height:1.9}.status{min-height:30px;text-align:center;color:#68736b;font-size:13px;line-height:1.8}
+.audio{padding:14px;border-radius:12px;background:#f8f5ee;border:1px solid #e8ddca;margin-top:14px}.audio p{margin:5px 0 10px}
+.footer{text-align:center;color:#69756b;font-size:12px;padding:10px 0 24px}
+@media(max-width:600px){.wrap{margin:10px auto;padding:0 9px}.stage{min-height:43vh;padding:5px}.top{padding:9px}.top strong{font-size:13px}.btn{padding:8px 10px;font-size:13px}.intro h1{font-size:21px}.pageinfo{min-width:100px;font-size:13px}}
+@media(prefers-reduced-motion:reduce){.sheet{transition:none}}
+</style>
+<script>window.pdfjsLibReady=(()=>new Promise((resolve,reject)=>{const urls=["https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.min.js","https://cdn.jsdelivr.net/npm/pdfjs-dist@3.11.174/build/pdf.min.js"];let i=0;function next(){if(window.pdfjsLib){resolve();return}if(i>=urls.length){reject(new Error("PDF reader library download failed"));return}const s=document.createElement("script");s.src=urls[i++];s.onload=()=>window.pdfjsLib?resolve():next();s.onerror=next;document.head.appendChild(s)}next()}))();</script>
+</head>
+<body>
+<header class="top"><a href="/#bookshelf">← ప్రధాన వెబ్‌సైట్</a><strong>📖 Bibipet History · Digital Library</strong></header>
 <main class="wrap">
-<section class="intro"><div class="eyebrow">PUBLIC DIGITAL BOOK · TELUGU EDITION</div><h1 id="title">పుస్తకం</h1><p id="description"></p><p class="muted" id="publication"></p></section>
-<section class="reader"><div class="toolbar"><button class="btn" id="prev" disabled>← మునుపటి పేజీ</button><span class="pageinfo" id="pageinfo">PDF కోసం వేచి ఉంది</span><button class="btn" id="next" disabled>తర్వాతి పేజీ →</button></div>
-<div class="stage"><div class="sheet" id="sheet"><canvas id="page"></canvas><div id="placeholder" class="note">ఈ పుస్తకానికి ధృవీకరించిన, ప్రచురణ హక్కులు ఉన్న PDF ఇంకా Libraryలో జోడించబడలేదు.</div></div></div>
-<div class="toolbar"><button class="btn" id="zoomout">−</button><span id="zoomlabel">100%</span><button class="btn" id="zoomin">+</button><button class="btn" id="fit">Fit page</button></div>
-<div class="page-text" id="page-text">PDF పేజీలోని ఎంపిక చేయగల తెలుగు అక్షరాలు ఇక్కడ కనిపిస్తాయి. స్కాన్ చేసిన పేజీలకు OCR చేసిన పాఠ్యం అవసరం.</div></section>
-<section class="translate"><h2>🌐 ఈ పేజీని Google Translateలో చదవండి</h2><p class="muted">ఈ అనువాదం ప్రస్తుత పుస్తక పేజీ పాఠ్యానికే వర్తిస్తుంది; మొత్తం వెబ్‌సైట్‌ను అనువదించదు. PDFలోని అక్షరాలు అందుబాటులో ఉన్నప్పుడు మాత్రమే పేజీ పాఠ్యాన్ని పంపగలుగుతుంది.</p><div class="toolbar"><label for="lang">చదవాలనుకునే భాష</label><select id="lang"><option value="en">English</option><option value="hi">हिन्दी</option><option value="ur">اردو</option><option value="ta">தமிழ்</option><option value="kn">ಕನ್ನಡ</option><option value="mr">मराठी</option><option value="ar">العربية</option><option value="fr">Français</option><option value="de">Deutsch</option><option value="es">Español</option></select><button class="btn" id="translate" disabled>ఈ పేజీని అనువదించు ↗</button></div><div id="translation-status" class="muted">మొదట PDF పేజీ లోడ్ కావాలి.</div></section>
+<section class="intro">
+<div class="eyebrow">PUBLIC DIGITAL LIBRARY · TELUGU HERITAGE EDITION</div>
+<h1 id="title">పుస్తకం లోడ్ అవుతోంది…</h1><p id="description">గ్రంథ వివరాలను సిద్ధం చేస్తున్నాం.</p>
+<div class="meta"><span class="chip" id="volume">సంపుటి —</span><span class="chip" id="edition">తెలుగు సంచిక</span><span class="chip" id="publication">ప్రచురణ స్థితి తనిఖీ</span></div>
+</section>
+<section class="reader">
+<div class="toolbar"><button class="btn" id="prev" disabled>← మునుపటి పేజీ</button><span class="pageinfo" id="pageinfo">PDF కోసం వేచి ఉంది</span><button class="btn" id="next" disabled>తర్వాతి పేజీ →</button></div>
+<div class="stage"><div class="sheet" id="sheet"><canvas id="page"></canvas><div id="placeholder" class="notice"><strong>పుస్తకాన్ని సిద్ధం చేస్తున్నాం</strong><br>అధికారికంగా ప్రచురించిన PDF అందుబాటులో ఉంటే అసలు పేజీలు ఇక్కడ తెరుచుకుంటాయి.</div></div></div>
+<div class="toolbar"><button class="btn" id="zoomout" disabled>− Zoom</button><span id="zoomlabel">100%</span><button class="btn" id="zoomin" disabled>+ Zoom</button><button class="btn" id="fit" disabled>Fit page</button><label>పేజీ <input class="page-jump" id="jump" type="number" min="1" value="1" style="width:78px" disabled></label><button class="btn" id="go" disabled>వెళ్ళు</button></div>
+<div class="status" id="reader-status" role="status" aria-live="polite">PDF ప్రచురణ స్థితిని తనిఖీ చేస్తున్నాం…</div>
+<div class="page-text" id="page-text">PDF పేజీలోని తెలుగు అక్షరాలు ఇక్కడ కూడా చదవడానికి, ఎంపిక చేసుకోవడానికి కనిపిస్తాయి. Scanned image pages కోసం పరిశీలించిన OCR అవసరం.</div>
+<div class="audio"><strong>🔊 ఈ పేజీని వినండి</strong><p class="muted">PDFలో selectable text ఉంటే ఫోన్ Telugu voice ద్వారా చదివిస్తుంది. Scanned page అయితే OCR లేకుండా ఆడియో తయారు చేయదు.</p><div class="toolbar"><button class="btn" id="speak" disabled>▶ Play audio</button><button class="btn" id="pause">Ⅱ Pause / Resume</button><button class="btn" id="stop">■ Stop</button><label><input type="checkbox" id="auto-next"> ఆటో Next Page</label></div></div>
+</section>
+<details class="toc" id="toc"><summary>📚 పుస్తక విషయ సూచిక / అధ్యాయాల పేజీ స్థానాలు</summary><div class="toc-list" id="toc-list">PDF bookmarks లోడ్ అయిన తర్వాత ఇక్కడ కనిపిస్తాయి.</div></details>
+<section class="translate">
+<h2>🌐 Google Translate · ప్రస్తుత పుస్తక పేజీ మాత్రమే</h2>
+<p class="muted">మీరు ఎంచుకున్న భాషలో ప్రస్తుత PDF పేజీలోని పాఠ్యాన్ని మాత్రమే Google Translateలో తెరుస్తుంది. ప్రధాన వెబ్‌సైట్ లేదా ఇతర పేజీలను అనువదించదు. ఇది Google Translate సేవకు వెళ్ళే బాహ్య లింక్.</p>
+<div class="toolbar"><label for="lang">భాష ఎంచుకోండి</label><select id="lang"><option value="en">English</option><option value="hi">हिन्दी</option><option value="ur">اردو</option><option value="ta">தமிழ்</option><option value="kn">ಕನ್ನಡ</option><option value="mr">मराठी</option><option value="ar">العربية</option><option value="fr">Français</option><option value="de">Deutsch</option><option value="es">Español</option></select><button class="btn" id="translate" disabled>ఈ పేజీని అనువదించు ↗</button></div>
+<div id="translation-status" class="muted" aria-live="polite">PDF పేజీ లోడ్ అయిన తర్వాత అనువాదం అందుబాటులో ఉంటుంది.</div>
+</section>
+<div class="footer">Bibipet History · మూల పుస్తక పేజీలను యథాతథంగా చూపిస్తాం. ధృవీకరించని లేదా లేని పేజీలను సృష్టించము.</div>
 </main>
 <script>
-(()=>{const books={
-bibipet:{title:"బీబీపేట్ – చరిత్ర వైభవ ప్రస్థానం",description:"బీబీపేట్ గ్రామ భౌగోళికం, చారిత్రక ప్రదేశాలు, బురుజు, చెరువులు, దేవాలయాలు, వ్యవసాయం, విద్య, సంప్రదాయాలు మరియు ప్రజల జ్ఞాపకాలపై ఆధారాలతో రూపొందుతున్న ప్రత్యేక గ్రంథం.",publication:"గ్రంథ స్థితి: పరిశోధన / సంపాదకీయం కొనసాగుతోంది. ప్రచురిత PDF ఇంకా జోడించబడలేదు."},
-indur:{title:"ఇందూరాంధ్ర – చరిత్ర చారిత్రక వైభవం",description:"పూర్వపు ఇందూరు జిల్లా, పరిపాలనా పేర్లు, రాజవంశాలు, సంస్థానాలు, కోటలు, శాసనాలు మరియు ప్రజా–సాంస్కృతిక చరిత్రపై ప్రాంతీయ గ్రంథం.",publication:"గ్రంథ స్థితి: పరిశోధన / సంపాదకీయం కొనసాగుతోంది. ప్రచురిత PDF ఇంకా జోడించబడలేదు."},
-koduru:{title:"కోడూరు – కామారెడ్డి చరిత్ర కిరీటం",description:"కోడూరు మరియు కామారెడ్డి ప్రాంత చరిత్ర, స్థానిక జ్ఞాపకాలు, భౌగోళిక మరియు పరిపాలనా ఆధారాలను సేకరించి ధృవీకరించే ప్రత్యేక గ్రంథం.",publication:"గ్రంథ స్థితి: పరిశోధన / సంపాదకీయం కొనసాగుతోంది. ప్రచురిత PDF ఇంకా జోడించబడలేదు."}};
-const q=new URLSearchParams(location.search),book=books[q.get("book")]||books.bibipet;
-document.title=book.title+" · Bibipet History";document.getElementById("title").textContent=book.title;document.getElementById("description").textContent=book.description;document.getElementById("publication").textContent=book.publication;
-const src=q.get("pdf"),$=id=>document.getElementById(id);let pdf=null,n=1,scale=1,text="";
-function status(s,err=false){$("placeholder").textContent=s;$("placeholder").classList.toggle("error",err)}
-function controls(){$("prev").disabled=!pdf||n<=1;$("next").disabled=!pdf||n>=pdf.numPages;$("translate").disabled=!text}
-async function draw(){if(!pdf)return;const p=await pdf.getPage(n),base=p.getViewport({scale:1}),fit=Math.min(1.5,(innerWidth-50)/base.width),v=p.getViewport({scale:fit*scale}),dpr=Math.min(devicePixelRatio||1,2),cv=$("page"),ctx=cv.getContext("2d");cv.width=v.width*dpr;cv.height=v.height*dpr;cv.style.width=v.width+"px";cv.style.height=v.height+"px";await p.render({canvasContext:ctx,viewport:v,transform:dpr===1?null:[dpr,0,0,dpr,0,0]}).promise;const tc=await p.getTextContent();text=tc.items.map(x=>x.str).join(" ").replace(/\s+/g," ").trim();$("page-text").textContent=text||"ఈ పేజీలో selectable text లేదు. OCR అవసరం."; $("pageinfo").textContent="పేజీ "+n+" / "+pdf.numPages;$("placeholder").classList.add("hidden");controls()}
-async function init(){if(!src){$("pageinfo").textContent="PDF అందుబాటులో లేదు";status("ఈ గ్రంథానికి నిజమైన ప్రచురిత PDF ఫైల్ ఇంకా జోడించబడలేదు. రచయిత అధికారికంగా PDF మరియు ప్రచురణ / పంపిణీ హక్కులను జోడించిన తర్వాత అన్ని అసలు పేజీలు ఇక్కడ కనిపిస్తాయి.");return}if(!/^https:\/\//i.test(src)){status("సురక్షిత HTTPS PDF లింక్ మాత్రమే అనుమతించబడుతుంది.",true);return}try{await new Promise((res,rej)=>{const s=document.createElement("script");s.src="https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.min.js";s.onload=res;s.onerror=rej;document.head.appendChild(s)});pdf=await pdfjsLib.getDocument({url:src}).promise;n=1;await draw()}catch(e){status("PDF తెరవలేకపోయాం: "+e.message,true)}}
-$("prev").onclick=async()=>{if(n>1){n--;await draw()}};$("next").onclick=async()=>{if(n<pdf.numPages){$("sheet").classList.add("turn");n++;await draw();setTimeout(()=>$("sheet").classList.remove("turn"),260)}};
-$("zoomin").onclick=()=>{scale=Math.min(2.2,scale+.1);$("zoomlabel").textContent=Math.round(scale*100)+"%";draw()};$("zoomout").onclick=()=>{scale=Math.max(.6,scale-.1);$("zoomlabel").textContent=Math.round(scale*100)+"%";draw()};$("fit").onclick=()=>{scale=1;$("zoomlabel").textContent="100%";draw()};
-$("translate").onclick=()=>{if(!text)return;const lang=$("lang").value;const url="https://translate.google.com/?sl=auto&tl="+encodeURIComponent(lang)+"&text="+encodeURIComponent(text.slice(0,4500))+"&op=translate";$("translation-status").textContent="ప్రస్తుత పేజీ పాఠ్యాన్ని మాత్రమే Google Translateలో తెరుస్తోంది.";window.open(url,"_blank","noopener")};
-window.addEventListener("resize",()=>{if(pdf)draw()});init();
+(()=> {
+ const API="https://aqvnqdziuojbsczthtnn.supabase.co/functions/v1/bibipet-visitor-api";
+ const KEY="sb_publishable_PTJx0a4tRfnzoAHdJieaGw_UNw2aQvj";
+ const defs={
+  bibipet:{volume:1,title:"బీబీపేట్ – చరిత్ర వైభవ ప్రస్థానం",description:"బీబీపేట్ గ్రామ భౌగోళికం, బురుజు, చెరువులు, దేవాలయాలు, విద్య, వ్యవసాయం, సంప్రదాయాలు, కుటుంబాలు, ప్రజల జ్ఞాపకాలు మరియు పత్రాధారాలపై ప్రత్యేక గ్రంథం."},
+  indur:{volume:2,title:"ఇందూరాంధ్ర – చరిత్ర చారిత్రక వైభవం",description:"పూర్వపు ఇందూరు ప్రాంతం, పరిపాలనా పేర్లు, రాజవంశాలు, సంస్థానాలు, కోటలు, శాసనాలు మరియు ప్రజా–సాంస్కృతిక చరిత్రపై ప్రాంతీయ గ్రంథం."},
+  koduru:{volume:3,title:"కోడూరు – కామారెడ్డి చరిత్ర కిరీటం",description:"కోడూరు మరియు కామారెడ్డి ప్రాంత చరిత్ర, స్థానిక పత్రాలు, భౌగోళిక మార్పులు, నీటి వనరులు, కుటుంబ జ్ఞాపకాలు మరియు సంప్రదాయాలపై పరిశోధనా గ్రంథం."}
+ };
+ const $=id=>document.getElementById(id),key=new URLSearchParams(location.search).get("book")||"bibipet",def=defs[key]||defs.bibipet;
+ let pdf=null,pdfUrl="",page=1,scale=1,pageText="",renderTask=null,renderToken=0,speechToken=0,loading=false;
+ $("title").textContent=def.title;$("description").textContent=def.description;$("volume").textContent="సంపుటి · "+String(def.volume).padStart(2,"0");document.title=def.title+" · Bibipet History";
+ function say(message,error=false){$("reader-status").textContent=message;$("reader-status").classList.toggle("error",error)}
+ function controls(){const ready=!!pdf;$("prev").disabled=!ready||page<=1;$("next").disabled=!ready||page>=pdf.numPages;$("zoomin").disabled=!ready;$("zoomout").disabled=!ready;$("fit").disabled=!ready;$("jump").disabled=!ready;$("go").disabled=!ready;$("speak").disabled=!ready||!pageText;$("translate").disabled=!ready||!pageText;$("jump").max=ready?pdf.numPages:1;if(ready)$("jump").value=page}
+ async function getPublishedBook(){
+  const response=await fetch(API+"?mode=book&volume="+def.volume+"&ts="+Date.now(),{headers:{apikey:KEY,"Cache-Control":"no-cache"},cache:"no-store"});
+  if(!response.ok)throw new Error("పుస్తక ప్రచురణ వివరాలు పొందలేకపోయాం (HTTP "+response.status+").");
+  const data=await response.json();if(!data.published||!data.pdf_url)return null;return data;
+ }
+ async function loadPdf(){
+  if(loading)return;loading=true;$("publication").textContent="ప్రచురణ తనిఖీ జరుగుతోంది";say("ప్రచురిత PDF కోసం తనిఖీ చేస్తున్నాం…");
+  try{
+   await window.pdfjsLibReady;const result=await getPublishedBook();
+   if(!result){$("publication").textContent="ప్రచురణకు సిద్ధమవుతోంది";$("pageinfo").textContent="PDF ఇంకా ప్రచురించలేదు";$("placeholder").innerHTML="<strong>"+def.title+"</strong><br><br>ఈ గ్రంథానికి అధికారికంగా ప్రచురించిన PDF ఇంకా రచయిత Libraryలో Publish చేయలేదు. అందుకే తప్పు పేజీలు లేదా ఖాళీ PDF చూపించడం లేదు. ప్రచురణ పూర్తయిన వెంటనే అసలు పుస్తక పేజీలు, పేజీల సంఖ్య, విషయ సూచిక ఇక్కడ స్వయంగా కనిపిస్తాయి.<br><br><a class='btn' href='/#bookshelf'>మూడు పుస్తకాల విభాగానికి తిరిగి వెళ్ళండి</a>";say("ఈ పుస్తకం ఇంకా ప్రచురించబడలేదు. దయచేసి తర్వాత మళ్లీ చూడండి.");return}
+   pdfUrl=result.pdf_url;if(result.book.title)$("title").textContent=result.book.title;if(result.book.subtitle)$("edition").textContent=result.book.subtitle;if(result.book.description)$("description").textContent=result.book.description;$("publication").textContent="ప్రచురిత PDF · "+new Date(result.book.published_at||Date.now()).toLocaleDateString("te-IN");
+   pdf=await pdfjsLib.getDocument({url:pdfUrl,withCredentials:false}).promise;page=1;await draw();await buildToc();say("అసలు PDF సిద్ధంగా ఉంది. మొత్తం "+pdf.numPages+" పేజీలు.");controls();
+  }catch(e){pdf=null;$("publication").textContent="తాత్కాలిక సమస్య";$("pageinfo").textContent="PDF తెరవలేదు";$("placeholder").classList.remove("hidden");$("placeholder").classList.add("error");$("placeholder").innerHTML="<strong>పుస్తకాన్ని ఇప్పుడే తెరవలేకపోయాం.</strong><br>"+String(e.message||"దయచేసి మళ్లీ ప్రయత్నించండి.");$("placeholder").insertAdjacentHTML("beforeend","<br><br><button class='btn' id='retry'>మళ్లీ ప్రయత్నించండి</button>");$("retry").onclick=()=>{loading=false;loadPdf()};say("PDF లోడ్ కాలేదు. మళ్లీ ప్రయత్నించవచ్చు.",true)}
+  finally{loading=false}
+ }
+ async function draw(){
+  if(!pdf)return;const token=++renderToken;if(renderTask){try{renderTask.cancel()}catch(e){}renderTask=null}
+  try{
+   const p=await pdf.getPage(page);if(token!==renderToken)return;const base=p.getViewport({scale:1}),fit=Math.min(1.7,Math.max(.2,(innerWidth-48)/base.width)),v=p.getViewport({scale:fit*scale}),dpr=Math.min(devicePixelRatio||1,2),cv=$("page"),ctx=cv.getContext("2d");
+   cv.width=Math.floor(v.width*dpr);cv.height=Math.floor(v.height*dpr);cv.style.width=v.width+"px";cv.style.height=v.height+"px";
+   renderTask=p.render({canvasContext:ctx,viewport:v,transform:dpr===1?null:[dpr,0,0,dpr,0,0]});await renderTask.promise;if(token!==renderToken)return;renderTask=null;
+   const tc=await p.getTextContent();if(token!==renderToken)return;pageText=tc.items.map(x=>x.str).join(" ").replace(/\s+/g," ").trim();$("page-text").textContent=pageText||"ఈ పేజీలో selectable text లేదు. ఇది scanned image అయితే పరిశీలించిన OCR పాఠ్యం అవసరం.";$("placeholder").classList.add("hidden");$("pageinfo").textContent="పేజీ "+page+" / "+pdf.numPages;controls();
+  }catch(e){if(e&&e.name==="RenderingCancelledException")return;say("పేజీ చూపించడంలో సమస్య: "+e.message,true)}
+ }
+ async function turn(delta){if(!pdf)return;stopAudio();const target=Math.max(1,Math.min(pdf.numPages,page+delta));if(target===page)return;const sheet=$("sheet");sheet.classList.add(delta>0?"turn-next":"turn-prev");await new Promise(r=>setTimeout(r,120));page=target;await draw();sheet.classList.remove("turn-next","turn-prev")}
+ async function buildToc(){const host=$("toc-list");host.replaceChildren();try{const outline=await pdf.getOutline();if(!outline||!outline.length){host.textContent="ఈ PDFలో Publisher bookmarks లేవు. PDF పేజీలన్నీ చదవవచ్చు; పై పేజీ సంఖ్య ద్వారా ఏ పేజీకైనా వెళ్లవచ్చు.";return}
+  async function add(items,parent){for(const item of items){const li=document.createElement("li"),b=document.createElement("button");b.className="btn";b.type="button";b.textContent=item.title||"అధ్యాయం";try{const dest=typeof item.dest==="string"?await pdf.getDestination(item.dest):item.dest;if(dest&&dest[0]){const target=(await pdf.getPageIndex(dest[0]))+1;b.textContent+=" · పేజీ "+target;b.onclick=()=>{page=target;draw();$("toc").open=false}}else b.disabled=true}catch(e){b.disabled=true}li.appendChild(b);if(item.items?.length){const sub=document.createElement("ol");await add(item.items,sub);li.appendChild(sub)}parent.appendChild(li)}}const list=document.createElement("ol");await add(outline,list);host.appendChild(list)
+ }catch(e){host.textContent="విషయ సూచిక చదవలేకపోయాం: "+e.message}}
+ function stopAudio(){speechToken++;if("speechSynthesis"in window)speechSynthesis.cancel()}
+ $("prev").onclick=()=>turn(-1);$("next").onclick=()=>turn(1);
+ $("go").onclick=()=>{const n=Number($("jump").value);if(Number.isInteger(n)&&pdf&&n>=1&&n<=pdf.numPages){stopAudio();page=n;draw()}else say("1 నుంచి "+(pdf?.numPages||0)+" మధ్య పేజీ సంఖ్య ఇవ్వండి.",true)};
+ $("zoomin").onclick=()=>{scale=Math.min(2.2,scale+.1);$("zoomlabel").textContent=Math.round(scale*100)+"%";draw()};
+ $("zoomout").onclick=()=>{scale=Math.max(.6,scale-.1);$("zoomlabel").textContent=Math.round(scale*100)+"%";draw()};
+ $("fit").onclick=()=>{scale=1;$("zoomlabel").textContent="100%";draw()};
+ $("speak").onclick=()=>{if(!pageText||!("speechSynthesis"in window))return;stopAudio();const token=speechToken,u=new SpeechSynthesisUtterance(pageText);u.lang=/[\u0C00-\u0C7F]/.test(pageText)?"te-IN":"en-IN";u.onend=()=>{if(token!==speechToken)return;if($("auto-next").checked&&page<pdf.numPages)turn(1).then(()=>$("speak").click());else say("ఈ పేజీ ఆడియో పూర్తయింది.")};u.onerror=()=>say("Audio చదవడంలో సమస్య వచ్చింది.",true);speechSynthesis.speak(u);say("పేజీ "+page+" చదువుతోంది…")};
+ $("pause").onclick=()=>{if(!("speechSynthesis"in window))return;if(speechSynthesis.speaking)speechSynthesis.pause();else if(speechSynthesis.paused)speechSynthesis.resume()};
+ $("stop").onclick=()=>{stopAudio();say("Audio ఆపబడింది.")};
+ $("translate").onclick=()=>{if(!pageText)return;const lang=$("lang").value,chunk=pageText.slice(0,4200),url="https://translate.google.com/?sl=auto&tl="+encodeURIComponent(lang)+"&text="+encodeURIComponent(chunk)+"&op=translate";$("translation-status").textContent=pageText.length>4200?"ఈ పేజీ పాఠ్యంలో మొదటి 4,200 అక్షరాలు మాత్రమే Google Translateలో తెరవబడతాయి.":"ప్రస్తుత పేజీ పాఠ్యాన్ని మాత్రమే Google Translateలో తెరుస్తోంది.";window.open(url,"_blank","noopener,noreferrer")};
+ window.addEventListener("resize",()=>{if(pdf)draw()});loadPdf();
 })();
-</script></body></html>
+</script>
+</body></html>
