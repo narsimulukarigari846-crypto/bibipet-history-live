@@ -1,0 +1,70 @@
+<!doctype html>
+<html lang="te">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#20382d">
+<title>రచయిత Login | Bibipet History</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Noto+Serif+Telugu:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+*{box-sizing:border-box}body{margin:0;min-height:100vh;display:grid;place-items:center;padding:22px;background:radial-gradient(circle at 20% 10%,#345341,#1a2b22 65%,#142019);color:#f5ead7;font-family:'DM Sans','Noto Serif Telugu',sans-serif}
+.login{width:min(100%,430px);padding:clamp(24px,6vw,38px);border:1px solid #b9975e;border-radius:18px;background:linear-gradient(145deg,#263e31,#1d3026);box-shadow:0 22px 65px #0006;text-align:center}
+.mark{width:62px;height:62px;margin:0 auto 18px;display:grid;place-items:center;border:1px solid #d4b477;border-radius:50%;background:#f1dfb8;color:#26372e;font-size:29px}
+.kicker{color:#dfbd80;font-size:10px;letter-spacing:.2em}.login h1{font:700 25px/1.5 'Noto Serif Telugu',serif;color:#f3dfb9;margin:10px 0}.login p{font:13px/1.9 'Noto Serif Telugu',serif;color:#e0d6c5;margin:0 0 22px}
+.google{width:100%;min-height:50px;display:flex;align-items:center;justify-content:center;gap:12px;border:1px solid #d7bd8c;border-radius:10px;background:#f8f2e7;color:#25372d;font:700 14px 'DM Sans',sans-serif;cursor:pointer}
+.google:disabled{opacity:.65;cursor:wait}.google svg{width:20px;height:20px}.status{min-height:42px;margin-top:16px;color:#f4d9a6;font:12px/1.8 'Noto Serif Telugu',sans-serif}.back{display:inline-block;margin-top:12px;color:#e5c98f;font-size:12px;text-decoration:none}.back:hover{text-decoration:underline}
+</style>
+</head>
+<body>
+<main class="login">
+<div class="mark" aria-hidden="true">✦</div>
+<div class="kicker">BIBIPET HISTORY · PRIVATE ACCESS</div>
+<h1>రచయిత Login</h1>
+<p>అనుమతించిన రచయిత Google ఖాతాతో మాత్రమే కొనసాగించండి.</p>
+<button class="google" id="google-login" type="button">
+<svg viewBox="0 0 48 48" aria-hidden="true"><path fill="#EA4335" d="M24 9.5c3.54 0 6.71 1.22 9.21 3.6l6.85-6.85C35.9 2.38 30.47 0 24 0 14.62 0 6.51 5.38 2.56 13.22l7.98 6.19C12.43 13.72 17.74 9.5 24 9.5z"/><path fill="#4285F4" d="M46.98 24.55c0-1.57-.15-3.09-.38-4.55H24v9.02h12.94c-.58 2.96-2.26 5.48-4.73 7.18l7.27 5.64c4.25-3.92 7.5-9.7 7.5-17.29z"/><path fill="#FBBC05" d="M10.54 28.59a14.4 14.4 0 0 1 0-9.18l-7.98-6.19a24 24 0 0 0 0 21.56z"/><path fill="#34A853" d="M24 48c6.48 0 11.93-2.14 15.91-5.81l-7.27-5.64c-2.02 1.36-4.6 2.16-8.64 2.16-6.26 0-11.57-4.22-13.46-9.91l-7.98 6.19C6.51 42.62 14.62 48 24 48z"/></svg>
+Google ద్వారా Login
+</button>
+<div class="status" id="status" role="status" aria-live="polite">మీరు అనుమతించిన రచయిత Gmail ఖాతాతోనే లాగిన్ అవ్వాలి.</div>
+<a class="back" href="/">← ప్రధాన వెబ్‌సైట్‌కు తిరిగి వెళ్లండి</a>
+</main>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<script>
+(()=> {
+ const ALLOWED_EMAIL='karigariprashanthkumar@gmail.com';
+ const SUPABASE_URL='https://aqvnqdziuojbsczthtnn.supabase.co';
+ const SUPABASE_ANON_KEY='sb_publishable_PTJx0a4tRfnzoAHdJieaGw_UNw2aQvj';
+ const status=document.getElementById('status');
+ const button=document.getElementById('google-login');
+ const client=window.supabase.createClient(SUPABASE_URL,SUPABASE_ANON_KEY);
+ const say=(message)=>{status.textContent=message};
+ async function checkSession(){
+   const {data,error}=await client.auth.getSession();
+   if(error){say('Login స్థితిని తనిఖీ చేయలేకపోయాం. మళ్లీ ప్రయత్నించండి.');return}
+   const session=data.session;
+   if(!session)return;
+   const email=(session.user?.email||'').trim().toLowerCase();
+   if(email!==ALLOWED_EMAIL){
+     await client.auth.signOut();
+     say('ఈ Google ఖాతాకు రచయిత అనుమతి లేదు. అనుమతించిన Gmail ఖాతాతో ప్రయత్నించండి.');
+     return;
+   }
+   say('రచయిత ఖాతా నిర్ధారించబడింది. ప్రధాన వెబ్‌సైట్‌కు వెళ్తున్నారు…');
+   sessionStorage.setItem('author_login_pending','1');
+   location.replace('/#author-control');
+ }
+ button.addEventListener('click',async()=>{
+   button.disabled=true;say('Google Login తెరుచుకుంటోంది…');
+   const {error}=await client.auth.signInWithOAuth({
+     provider:'google',
+     options:{redirectTo:new URL('/author-login.html',location.origin).toString(),queryParams:{prompt:'select_account'}}
+   });
+   if(error){button.disabled=false;say('Google Login ప్రారంభం కాలేదు. Supabaseలో Google Provider మరియు Redirect URL సెట్టింగ్‌లను తనిఖీ చేయాలి.');}
+ });
+ client.auth.onAuthStateChange((event,session)=>{if(event==='SIGNED_IN'&&session)checkSession()});
+ checkSession();
+})();
+</script>
+</body>
+</html>
