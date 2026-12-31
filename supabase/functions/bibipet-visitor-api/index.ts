@@ -3,7 +3,7 @@ import { createClient } from "npm:@supabase/supabase-js@2";
 const SUPABASE_URL = Deno.env.get("SUPABASE_URL")!;
 const SERVICE_ROLE_KEY = Deno.env.get("SUPABASE_SERVICE_ROLE_KEY")!;
 const AUTHOR_EMAIL = "karigariprashanthkumar@gmail.com";
-const SITE_VERSION = "20261230-video-songs-only-v2";
+const VERSION_SOURCE_URL = "https://bibipet-history-live.vercel.app/version.json";
 const BUCKET = "bibipet-visitor-photos-private";
 const SOURCE_URL = "https://bibipet-history-live-mhj027xfi-narsimulukarigari846-6959.vercel.app/index-content.html.gz";
 const admin = createClient(SUPABASE_URL, SERVICE_ROLE_KEY, { auth: { persistSession: false, autoRefreshToken: false } });
@@ -15,6 +15,30 @@ const cors = {
   "Cache-Control": "no-store",
 };
 const json = (body: unknown, status = 200) => new Response(JSON.stringify(body), { status, headers: cors });
+
+async function getLiveWebsiteVersion(): Promise<Record<string, unknown>> {
+  const response = await fetch(VERSION_SOURCE_URL, {
+    cache: "no-store",
+    headers: { "Cache-Control": "no-cache", "Accept": "application/json" },
+  });
+  if (!response.ok) throw new Error("Live website version request failed: " + response.status);
+  const payload = await response.json();
+  const rawVersion = payload?.version;
+  const version = typeof rawVersion === "number" && Number.isSafeInteger(rawVersion)
+    ? String(rawVersion)
+    : typeof rawVersion === "string" ? rawVersion.trim() : "";
+  if (!/^[1-9]\\d*$/.test(version) || !Number.isSafeInteger(Number(version))) {
+    throw new Error("Live website returned an invalid version");
+  }
+  return {
+    version,
+    label: typeof payload.label === "string" ? payload.label : "LIVE",
+    updatedAt: typeof payload.updatedAt === "string" ? payload.updatedAt : null,
+    summary: typeof payload.summary === "string" ? payload.summary : null,
+    source: "live-website",
+    checkedAt: new Date().toISOString(),
+  };
+}
 const validId = (v: unknown): v is string => typeof v === "string" && /^[0-9a-f]{8}-[0-9a-f]{4}-[1-8][0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}$/i.test(v);
 let sourceCache = "";
 let sourceCachedAt = 0;
@@ -508,7 +532,14 @@ Deno.serve(async (req: Request) => {
   if (req.method === "OPTIONS") return new Response("ok", { headers: cors });
   try {
 
-    if (req.method === "GET" && new URL(req.url).searchParams.get("mode") === "version") return json({ version: SITE_VERSION });
+    if (req.method === "GET" && new URL(req.url).searchParams.get("mode") === "version") {
+      try {
+        return json(await getLiveWebsiteVersion());
+      } catch (error) {
+        console.error("Live website version lookup failed:", error);
+        return json({ error: "Live website version unavailable", source: "live-website" }, 503);
+      }
+    }
     if (req.method === "GET" && new URL(req.url).searchParams.get("mode") === "page") {
       const page = new URL(req.url).searchParams.get("page") || "home";
       if (page !== "home" && !routes[page]) return new Response("Not found", { status: 404, headers: { ...cors, "Content-Type": "text/plain" } });
