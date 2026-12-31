@@ -39,7 +39,7 @@ jobs:
         if: steps.credential.outputs.configured == 'true'
         env:
           SUPABASE_ACCESS_TOKEN: ${{ secrets.SUPABASE_ACCESS_TOKEN }}
-        run: supabase functions deploy bibipet-visitor-api --project-ref aqvnqdziuojbsczthtnn --no-verify-jwt
+        run: supabase functions deploy bibipet-visitor-api --remote=aqvnqdziuojbsczthtnn --no-verify-jwt --yes
       - name: Report credential setup requirement
         if: steps.credential.outputs.configured != 'true'
         run: echo "Supabase auto-deploy is waiting for the SUPABASE_ACCESS_TOKEN repository secret." >> "$GITHUB_STEP_SUMMARY"
