@@ -69,7 +69,7 @@ jobs:
           api=Path("supabase/functions/bibipet-visitor-api/index.ts").read_text()
           home=Path("index.html").read_text()
           dashboard=Path("author-dashboard.html").read_text()
-          for token in ['mode=book&volume=','Previous','Google Translate','speechSynthesis','pdfjsLib']:
+          for token in ['mode=book&volume=','మునుపటి పేజీ','Google Translate','speechSynthesis','pdfjsLib']:
               assert token in html, f"Public reader missing: {token}"
           for token in ['mode") === "book"','eq("status", "published")','createSignedUrl(book.file_path']:
               assert token in api, f"Secure public PDF resolver missing: {token}"
