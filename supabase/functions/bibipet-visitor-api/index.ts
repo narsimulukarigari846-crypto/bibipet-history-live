@@ -4,6 +4,7 @@ const SUPABASE_URL = Deno.env.get("SUPABASE_URL")!;
 const SERVICE_ROLE_KEY = Deno.env.get("SUPABASE_SERVICE_ROLE_KEY")!;
 const AUTHOR_EMAIL = "karigariprashanthkumar@gmail.com";
 const VERSION_SOURCE_URL = "https://bibipet-history-live.vercel.app/version.json";
+// The version endpoint always reads the canonical live website manifest; never pin a build version here.
 const BUCKET = "bibipet-visitor-photos-private";
 const SOURCE_URL = "https://bibipet-history-live-mhj027xfi-narsimulukarigari846-6959.vercel.app/index-content.html.gz";
 const admin = createClient(SUPABASE_URL, SERVICE_ROLE_KEY, { auth: { persistSession: false, autoRefreshToken: false } });
