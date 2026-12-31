@@ -1,7 +1,7 @@
 {
-  "version": "64",
+  "version": "65",
   "label": "LIVE",
-  "updatedAt": "2026-12-31T13:37:08.000Z",
-  "summary": "Add valid XML sitemap for public Bibipet History pages",
+  "updatedAt": "2026-12-31T16:01:57.000Z",
+  "summary": "Fix Bibipet media search, playlists, and live radio",
   "refreshIntervalSeconds": 10
 }

@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "currentVersion": 64,
+  "currentVersion": 65,
   "versions": [
     {
       "version": 35,
@@ -427,6 +427,20 @@
       "evidence": "Vercel production status: success · https://vercel.com/narsimulukarigari846-6959/bibipet-history-live/AMekQks2i1cHa9addKkwUoD23XkA",
       "sourceCommitSha": "050994fd5fbeba1d9a48988e2f923c5ac1c8f36d",
       "commitUrl": "https://github.com/narsimulukarigari846-crypto/bibipet-history-live/commit/050994fd5fbeba1d9a48988e2f923c5ac1c8f36d"
+    },
+    {
+      "version": 65,
+      "status": "LIVE",
+      "releaseDate": "2026-12-31T16:01:57.000Z",
+      "releaseDateLabel": "31 డిసెంబర్, 2026 09:31 PMకి IST",
+      "title": "Fix Bibipet media search, playlists, and live radio",
+      "feature": "Fix Bibipet media search, playlists, and live radio. మారిన ఫైళ్లు: supabase/functions/bibipet-visitor-api/index.ts",
+      "why": "ఈ మార్పును ప్రొడక్షన్ వెబ్‌సైట్‌లో ప్రజలకు అందుబాటులోకి తీసుకురావడానికి.",
+      "how": "GitHub main branch commitను Vercel Production విజయవంతంగా deploy చేసినట్లు నిర్ధారించిన తర్వాత ఈ విడుదల రికార్డును ఆటోమేటిక్‌గా నమోదు చేశాము. మారిన ఫైళ్లు: supabase/functions/bibipet-visitor-api/index.ts",
+      "benefit": "ఈ వెర్షన్‌లో విడుదలైన మార్పులు లైవ్ వెబ్‌సైట్‌లో అందుబాటులో ఉంటాయి.",
+      "evidence": "Vercel production status: success · https://vercel.com/narsimulukarigari846-6959/bibipet-history-live/BXPz4V3vg6t6PssoGKXVeFqAGfpZ",
+      "sourceCommitSha": "7e518862c400855c445121c9f65e811605ae998c",
+      "commitUrl": "https://github.com/narsimulukarigari846-crypto/bibipet-history-live/commit/7e518862c400855c445121c9f65e811605ae998c"
     }
   ]
 }
