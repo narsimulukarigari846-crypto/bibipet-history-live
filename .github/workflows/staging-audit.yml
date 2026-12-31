@@ -1,0 +1,82 @@
+name: Staging audit — Bibipet History
+on:
+  push:
+    branches:
+      - release/bibipet-history-complete-audit
+  pull_request:
+    branches: [main]
+  workflow_dispatch:
+permissions:
+  contents: read
+concurrency:
+  group: bibipet-staging-audit
+  cancel-in-progress: false
+jobs:
+  static-audit:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - name: Checkout staging source
+        uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          ref: ${{ github.sha }}
+      - name: Validate release manifest
+        run: |
+          python - <<'PY'
+          import json
+          from pathlib import Path
+          d=json.loads(Path("version.json").read_text())
+          assert d.get("version") == "62", "Unexpected staging version"
+          assert d.get("label") == "RELEASE CANDIDATE", "Staging must not claim production LIVE"
+          print("Release candidate manifest OK:", d["version"])
+          PY
+      - name: Check inline JavaScript syntax
+        run: |
+          python - <<'PY'
+          from html.parser import HTMLParser
+          from pathlib import Path
+          import re, subprocess, tempfile
+          files=["index.html","author-login.html","author-dashboard.html","author-book-reader.html","public-book.html"]
+          class Scripts(HTMLParser):
+              def __init__(self):
+                  super().__init__(); self.active=False; self.skip=False; self.parts=[]; self.items=[]
+              def handle_starttag(self,tag,attrs):
+                  if tag.lower()=="script":
+                      a=dict(attrs); self.active=True; self.skip=bool(a.get("src")) or a.get("type","").lower() in ("application/ld+json","application/json","importmap")
+                      self.parts=[]
+              def handle_data(self,data):
+                  if self.active and not self.skip:self.parts.append(data)
+              def handle_endtag(self,tag):
+                  if tag.lower()=="script" and self.active:
+                      if not self.skip and "".join(self.parts).strip():self.items.append("".join(self.parts))
+                      self.active=False;self.skip=False;self.parts=[]
+          count=0
+          for name in files:
+              p=Path(name); assert p.exists(), f"Missing required file: {name}"
+              parser=Scripts(); parser.feed(p.read_text(encoding="utf-8"))
+              for script in parser.items:
+                  count+=1
+                  path=Path(tempfile.gettempdir())/f"bibipet-inline-{count}.js"
+                  path.write_text(script,encoding="utf-8")
+                  subprocess.run(["node","--check",str(path)],check=True)
+          print(f"JavaScript syntax OK: {count} inline scripts across {len(files)} pages")
+          PY
+      - name: Check public-book and secure resolver wiring
+        run: |
+          python - <<'PY'
+          from pathlib import Path
+          html=Path("public-book.html").read_text()
+          api=Path("supabase/functions/bibipet-visitor-api/index.ts").read_text()
+          home=Path("index.html").read_text()
+          dashboard=Path("author-dashboard.html").read_text()
+          for token in ['mode=book&volume=','Previous','Google Translate','speechSynthesis','pdfjsLib']:
+              assert token in html, f"Public reader missing: {token}"
+          for token in ['mode") === "book"','eq("status", "published")','createSignedUrl(book.file_path']:
+              assert token in api, f"Secure public PDF resolver missing: {token}"
+          assert '/public-book.html?book=bibipet' in home
+          assert '/public-book.html?book=indur' in home
+          assert '/public-book.html?book=koduru' in home
+          assert 'rights / distribution' in dashboard or 'ప్రచురణ హక్కులు' in dashboard
+          assert 'private' in dashboard.lower()
+          print("Public book routing and publish gate checks OK")
+          PY
