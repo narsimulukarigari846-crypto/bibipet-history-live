@@ -132,3 +132,13 @@ Each homepage book card opens its own dedicated public book page, not an outline
 - The public-book resolver has not been deployed to the Edge Function. Existing bibipet_books RLS is author-only and the bibipet-books-private Storage policy is author-only; this is intentionally retained. Public readers must use the reviewed resolver, not broaden the bucket/table to public.
 
 - Editorial data quality at inspection: no rows in bibipet_chapters; 45 chapter drafts are needs_review; 1,258 historical claims are needs_review; sources are 1 approved and 79 needs_review. This confirms there is not yet a reviewed manuscript suitable for publication. These figures are read-only counts, not publication-ready content.
+
+## Visitor experience expansion — 2026-12-31 staging
+- Main navigation simplified to Home, Explore, Library, Vision, Help, Legal; author login remains a separate small icon. A small floating help icon is placed at the lower-right edge.
+- Added `explore.html` as a discovery hub with dedicated category entry cards for heritage, gallery, timeline, books, music, video, remote control, research, posters, community contributions and help.
+- Added `vision.html` with an explicit no-fixed-end-date statement: "Vision 2028" is a direction/identity, not a promise that the project ends in December 2028. The home page now has a compact, horizontally animated set of small project cards instead of the large monthly roadmap and version-history wall.
+- Added `support.html` as a visitor help centre with guided FAQ routing and quick links. IMPORTANT: this is a guided/keyword-based first-stage help centre, not a connected generative AI service yet. Do not market it as fully AI-powered until a safe backend model/API is configured and tested.
+- Added a small Explore entry card under the hero. The main page remains visually clean while the discovery hub organizes the available features.
+- The individual rich feature sections are not all physically split into independent pages yet: some Explore cards currently deep-link back to the existing homepage section. This is an intentional first phase; each section must be migrated with its existing media/player/form behavior preserved before its homepage section is removed.
+- Third-party AI credits cannot be topped up or replenished by this website or by an automation. When provider quota is exhausted, the system must mark the task as waiting/rate-limited, retain it, back off, retry after provider reset, and notify the author; no paid top-up or fabricated credit balance.
+- Added staging CI assertions for the new pages and homepage entry points. CI syntax/content checks do not prove visual design, accessibility, or physical phone rendering.
