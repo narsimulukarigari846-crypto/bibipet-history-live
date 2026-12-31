@@ -1,7 +1,7 @@
 {
-  "version": "61",
+  "version": "62",
   "label": "LIVE",
-  "updatedAt": "2026-12-31T01:55:41.000Z",
-  "summary": "fix(responsive): render desktop-site mode correctly on touch phones",
+  "updatedAt": "2026-12-31T07:59:17.000Z",
+  "summary": "Make website version checker read dynamic version.json",
   "refreshIntervalSeconds": 10
 }
