@@ -1,22 +1,106 @@
 <!doctype html>
-<html lang="te"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#20382d"><meta name="robots" content="noindex,nofollow,noarchive"><title>Bibipet History · Book Reader</title>
+<html lang="te">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#20382d"><meta name="robots" content="noindex,nofollow,noarchive">
+<title>Bibipet History · Book Reader</title>
 <style>
-:root{color-scheme:light;--forest:#20382d;--gold:#c6a66b;--paper:#f7f1e5;--ink:#27372e}*{box-sizing:border-box}body{margin:0;background:var(--paper);color:var(--ink);font-family:system-ui,"Noto Sans Telugu",sans-serif}.top{position:sticky;top:0;z-index:5;background:var(--forest);color:#fff;padding:12px 16px;display:flex;gap:12px;align-items:center;justify-content:space-between;box-shadow:0 4px 18px #0002}.top a,.btn{border:1px solid var(--gold);background:#f4e5bd;color:#20382d;border-radius:9px;padding:9px 13px;text-decoration:none;font-weight:700}.title{min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.reader{max-width:1100px;margin:18px auto;padding:0 12px}.toolbar{display:flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:8px;margin:12px 0}.toolbar button{cursor:pointer}.toolbar button:disabled{opacity:.45;cursor:not-allowed}.pageinfo{font-weight:700;min-width:100px;text-align:center}.stage{perspective:1800px;display:flex;justify-content:center;align-items:center;min-height:55vh;padding:14px;background:linear-gradient(135deg,#e7ddc9,#f9f5eb);border:1px solid #d2c39f;border-radius:16px;box-shadow:inset 0 1px #fff,0 12px 32px #283a2b16}.sheet{background:#fff;max-width:100%;box-shadow:0 10px 35px #0002;border-radius:3px;transform-origin:left center;transition:transform .28s ease;overflow:hidden}.sheet.turn-next{transform:rotateY(-9deg)}.sheet.turn-prev{transform:rotateY(9deg)}canvas{display:block;max-width:100%;height:auto}.audio{background:#fff;border:1px solid #e2d6bc;border-radius:12px;padding:14px;margin-top:14px}.audio p{margin:6px 0 10px;color:#58635b}.status{padding:12px;text-align:center;color:#58635b}.range{width:min(420px,90%)}@media(max-width:600px){.reader{margin:8px auto}.stage{min-height:48vh;padding:5px}.top{padding:10px}.title{font-size:14px}.toolbar{gap:6px}.btn{padding:8px 10px;font-size:13px}}
-</style></head><body>
+:root{color-scheme:light;--forest:#20382d;--gold:#c6a66b;--paper:#f7f1e5;--ink:#27372e;--muted:#68736b;--line:#d2c39f}
+*{box-sizing:border-box}body{margin:0;background:var(--paper);color:var(--ink);font-family:system-ui,"Noto Sans Telugu",sans-serif}
+.top{position:sticky;top:0;z-index:5;background:var(--forest);color:#fff;padding:12px 16px;display:flex;gap:12px;align-items:center;justify-content:space-between;box-shadow:0 4px 18px #0002}
+.top a,.btn{border:1px solid var(--gold);background:#f4e5bd;color:#20382d;border-radius:9px;padding:9px 13px;text-decoration:none;font-weight:700}
+.title{min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.reader{max-width:1100px;margin:18px auto;padding:0 12px}
+.toolbar{display:flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:8px;margin:12px 0}
+.toolbar button{cursor:pointer}.toolbar button:disabled{opacity:.45;cursor:not-allowed}
+.pageinfo{font-weight:700;min-width:150px;text-align:center}
+.stage{perspective:1800px;display:flex;justify-content:center;align-items:center;min-height:58vh;padding:14px;background:linear-gradient(135deg,#e7ddc9,#f9f5eb);border:1px solid var(--line);border-radius:16px;box-shadow:inset 0 1px #fff,0 12px 32px #283a2b16}
+.sheet{background:#fff;max-width:100%;min-height:180px;box-shadow:0 10px 35px #0002;border-radius:3px;transform-origin:left center;transition:transform .28s ease;overflow:hidden}
+.sheet.turn-next{transform:rotateY(-9deg)}.sheet.turn-prev{transform:rotateY(9deg)}
+canvas{display:block;max-width:100%;height:auto}
+.audio,.help{background:#fff;border:1px solid #e2d6bc;border-radius:12px;padding:14px;margin-top:14px}
+.audio p,.help p{margin:6px 0 10px;color:var(--muted);line-height:1.8}
+.status{padding:12px;text-align:center;color:var(--muted);line-height:1.7;overflow-wrap:anywhere}
+.status.error{color:#9b3029;background:#fff0ed;border:1px solid #e8b8ae;border-radius:8px}
+.range{width:min(420px,90%)}.hidden{display:none!important}
+@media(max-width:600px){.reader{margin:8px auto}.stage{min-height:48vh;padding:5px}.top{padding:10px}.title{font-size:14px}.toolbar{gap:6px}.btn{padding:8px 10px;font-size:13px}.pageinfo{min-width:110px;font-size:13px}}
+</style>
+</head>
+<body>
 <header class="top"><a href="/author-dashboard.html">← Dashboard</a><strong class="title" id="book-title">Bibipet History Book</strong><span>📖</span></header>
-<main class="reader"><div class="toolbar"><button class="btn" id="prev">← Previous</button><span class="pageinfo" id="pageinfo">Loading PDF…</span><button class="btn" id="next">Next →</button></div>
-<div class="stage"><div class="sheet" id="sheet"><canvas id="page"></canvas></div></div>
-<div class="toolbar"><label>Zoom <input id="zoom" type="range" min=".6" max="1.8" step=".1" value="1"></label><button class="btn" id="fit">Fit page</button></div>
-<section class="audio"><strong>🔊 పుస్తకం వినండి</strong><p>ప్రస్తుత PDF పేజీలోని చదవగలిగే టెక్స్ట్‌ను తెలుగు సహా అందుబాటులో ఉన్న ఫోన్ వాయిస్‌తో చదివిస్తుంది.</p><div class="toolbar"><button class="btn" id="speak">▶ Play audio</button><button class="btn" id="pause">Ⅱ Pause</button><button class="btn" id="stop">■ Stop</button><label><input type="checkbox" id="auto-next"> ఆటో Next Page</label></div><div class="status" id="status" aria-live="polite">PDF సిద్ధమవుతోంది…</div></section>
+<main class="reader">
+<div class="toolbar"><button class="btn" id="prev" disabled>← Previous</button><span class="pageinfo" id="pageinfo">PDF లోడ్ అవుతోంది…</span><button class="btn" id="next" disabled>Next →</button></div>
+<div class="stage"><div class="sheet" id="sheet"><canvas id="page"></canvas><div id="placeholder" class="status">పుస్తక PDF తెరవడానికి సిద్ధమవుతోంది…</div></div></div>
+<div class="toolbar"><label>Zoom <input id="zoom" class="range" type="range" min=".6" max="2.2" step=".1" value="1"></label><button class="btn" id="fit">Fit page</button><a class="btn hidden" id="open-pdf" target="_blank" rel="noopener">PDF నేరుగా తెరవండి ↗</a><button class="btn hidden" id="retry">మళ్లీ ప్రయత్నించండి</button></div>
+<section class="audio"><strong>🔊 పుస్తకం వినండి</strong><p>ప్రస్తుత PDF పేజీలోని selectable text‌ను ఫోన్ వాయిస్‌తో చదివిస్తుంది. స్కాన్ చేసిన చిత్ర పేజీలకు OCR అవసరం.</p><div class="toolbar"><button class="btn" id="speak" disabled>▶ Play audio</button><button class="btn" id="pause">Ⅱ Pause / Resume</button><button class="btn" id="stop">■ Stop</button><label><input type="checkbox" id="auto-next"> ఆటో Next Page</label></div><div class="status" id="status" aria-live="polite">PDF సిద్ధమవుతోంది…</div></section>
+<section class="help"><strong>పేజీలు మరియు పుస్తక వివరాలు</strong><p id="book-details">PDF విజయవంతంగా లోడ్ అయిన తర్వాత అసలు పేజీల మొత్తం సంఖ్య, ప్రస్తుత పేజీ ఇక్కడ కనిపిస్తాయి. పేజీల సంఖ్య PDF ఫైల్ నుంచే తీసుకోబడుతుంది; ఊహించి చూపించము.</p></section>
 </main>
-<script src="https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.min.js"></script><script>
-(()=>{const $=id=>document.getElementById(id),p=new URLSearchParams(location.search),src=p.get("src"),title=p.get("title")||"Bibipet History Book";$("book-title").textContent=title;let pdf=null,page=1,scale=1,rendering=false,queued=null,utterance=null,pageText={};if(window.pdfjsLib)pdfjsLib.GlobalWorkerOptions.workerSrc="https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.worker.min.js";
-function sayStatus(t){$("status").textContent=t}
-async function load(){if(!src){sayStatus("PDF URL లేదు. Dashboard నుంచి పుస్తకాన్ని తెరవండి.");return}try{pdf=await pdfjsLib.getDocument({url:src}).promise;page=1;await draw();sayStatus("పుస్తకం సిద్ధంగా ఉంది. Play నొక్కి వినండి.");}catch(e){sayStatus("PDF తెరవలేకపోయాం: "+e.message)}}
-async function draw(){if(!pdf)return;if(rendering){queued=page;return}rendering=true;try{const pg=await pdf.getPage(page),vp=pg.getViewport({scale:scale* Math.min(1.7,(innerWidth-36)/pg.getViewport({scale:1}).width)});const c=$("page"),ctx=c.getContext("2d");c.width=vp.width*devicePixelRatio;c.height=vp.height*devicePixelRatio;c.style.width=vp.width+"px";c.style.height=vp.height+"px";await pg.render({canvasContext:ctx,viewport:vp,transform:devicePixelRatio!==1?[devicePixelRatio,0,0,devicePixelRatio,0,0]:null}).promise;$("pageinfo").textContent="Page "+page+" / "+pdf.numPages;$("prev").disabled=page<=1;$("next").disabled=page>=pdf.numPages;if(!pageText[page]){const tc=await pg.getTextContent();pageText[page]=tc.items.map(x=>x.str).join(" ").replace(/\s+/g," ").trim()}}catch(e){sayStatus("Page render error: "+e.message)}finally{rendering=false;if(queued){page=queued;queued=null;draw()}}}
-function stop(){if("speechSynthesis"in window)speechSynthesis.cancel();utterance=null}
-async function turn(delta){if(!pdf)return;stop();const n=Math.max(1,Math.min(pdf.numPages,page+delta));if(n===page)return;const el=$("sheet");el.classList.add(delta>0?"turn-next":"turn-prev");await new Promise(resolve=>setTimeout(resolve,140));page=n;await draw();el.classList.remove("turn-next","turn-prev")}
-$("prev").onclick=()=>turn(-1);$("next").onclick=()=>turn(1);$("zoom").oninput=e=>{scale=Number(e.target.value);draw()};$("fit").onclick=()=>{$("zoom").value=1;scale=1;draw()};
-$("speak").onclick=async()=>{if(!pdf)return;if(!("speechSynthesis"in window)){sayStatus("ఈ బ్రౌజర్‌లో Text-to-Speech అందుబాటులో లేదు.");return}stop();let txt=pageText[page];if(txt===undefined){const pg=await pdf.getPage(page),tc=await pg.getTextContent();txt=pageText[page]=tc.items.map(x=>x.str).join(" ").trim()}if(!txt){sayStatus("ఈ PDF పేజీలో selectable text లేదు. Scanned page అయితే OCR అవసరం.");return}utterance=new SpeechSynthesisUtterance(txt);utterance.lang=/[\u0C00-\u0C7F]/.test(txt)?"te-IN":"en-IN";utterance.onend=()=>{if($("auto-next").checked&&page<pdf.numPages)turn(1).then(()=>$("speak").click());else sayStatus("ఈ పేజీ చదవడం పూర్తయింది.")};utterance.onerror=e=>sayStatus("Audio సమస్య: "+e.error);speechSynthesis.speak(utterance);sayStatus("Page "+page+" చదువుతోంది…")};
-$("pause").onclick=()=>{if(speechSynthesis.speaking)speechSynthesis.pause();else if(speechSynthesis.paused)speechSynthesis.resume()};$("stop").onclick=()=>{stop();sayStatus("Audio ఆపబడింది.")};document.addEventListener("keydown",e=>{if(e.key==="ArrowRight")turn(1);if(e.key==="ArrowLeft")turn(-1)});load()})();
-</script></body></html>
+<script>
+(()=> {
+ const $=id=>document.getElementById(id),params=new URLSearchParams(location.search);
+ const src=params.get("src"),title=params.get("title")||"Bibipet History Book";
+ $("book-title").textContent=title;
+ let pdf=null,page=1,scale=1,rendering=false,queuedPage=null,pageText=new Map(),speechToken=0,loading=false;
+ const canvas=$("page"),ctx=canvas.getContext("2d");
+ function status(message,error=false){$("status").textContent=message;$("status").classList.toggle("error",error);$("placeholder").textContent=message;$("placeholder").classList.toggle("hidden",!!pdf)}
+ function pageInfo(message){$("pageinfo").textContent=message}
+ function controls(){ $("prev").disabled=!pdf||page<=1;$("next").disabled=!pdf||page>=pdf.numPages;$("speak").disabled=!pdf; }
+ function loadScript(url){return new Promise((resolve,reject)=>{const s=document.createElement("script");s.src=url;s.onload=()=>resolve();s.onerror=()=>reject(new Error("PDF reader library download failed"));document.head.appendChild(s)})}
+ async function ensurePdfJs(){
+   if(window.pdfjsLib)return;
+   const urls=["https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.min.js","https://cdn.jsdelivr.net/npm/pdfjs-dist@3.11.174/build/pdf.min.js"];
+   let last;for(const url of urls){try{await loadScript(url);if(window.pdfjsLib)return}catch(e){last=e}}
+   throw last||new Error("PDF reader library unavailable");
+ }
+ async function getDocument(){
+   const workerUrls=["https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.worker.min.js","https://cdn.jsdelivr.net/npm/pdfjs-dist@3.11.174/build/pdf.worker.min.js"];
+   pdfjsLib.GlobalWorkerOptions.workerSrc=workerUrls[0];
+   try{return await pdfjsLib.getDocument({url:src,withCredentials:false,disableRange:true,disableStream:true}).promise}
+   catch(first){
+     // Fallback: fetch the signed PDF as bytes, then let PDF.js parse the local buffer.
+     try{const response=await fetch(src,{method:"GET",mode:"cors",credentials:"omit",cache:"no-store"});if(!response.ok)throw new Error("PDF server HTTP "+response.status);const type=response.headers.get("content-type")||"";if(type.includes("text/html"))throw new Error("PDF బదులుగా వెబ్ పేజీ వచ్చింది; storage link తనిఖీ చేయాలి.");const bytes=await response.arrayBuffer();if(bytes.byteLength<5||new TextDecoder().decode(bytes.slice(0,5))!=="%PDF-")throw new Error("Storage link నుంచి నిజమైన PDF ఫైల్ రాలేదు.");return await pdfjsLib.getDocument({data:new Uint8Array(bytes),disableWorker:true}).promise}
+     catch(second){throw new Error((second&&second.message)||((first&&first.message)||"PDF load failed"))}
+   }
+ }
+ async function load(){
+   if(!src){pageInfo("PDF లింక్ లేదు");status("PDF URL లేదు. Dashboard‌లో నిజమైన PDF upload చేసి మళ్లీ తెరవండి.",true);return}
+   if(!/^https:\/\//i.test(src)){pageInfo("సురక్షితం కాని PDF లింక్");status("HTTPS PDF URL మాత్రమే అనుమతించబడుతుంది.",true);return}
+   $("open-pdf").href=src;$("open-pdf").classList.remove("hidden");$("retry").classList.remove("hidden");
+   if(loading)return;loading=true;pageInfo("PDF లోడ్ అవుతోంది…");status("PDF ఫైల్‌ను పొందుతున్నాం. ఇంటర్నెట్ వేగాన్ని బట్టి కొంత సమయం పట్టవచ్చు.");
+   const timeout=new Promise((_,reject)=>setTimeout(()=>reject(new Error("PDF లోడ్ కావడానికి 30 సెకన్లకు మించి పట్టింది. నెట్‌వర్క్ లేదా PDF Storage link తనిఖీ చేయండి.")),30000));
+   try{await Promise.race([(async()=>{await ensurePdfJs();pdf=await getDocument();page=1;await draw();pageInfo("Page 1 / "+pdf.numPages);$("book-details").textContent="ఈ పుస్తకంలో మొత్తం "+pdf.numPages+" PDF పేజీలు ఉన్నాయి. ప్రతి పేజీ అసలు PDF నుంచే చూపబడుతోంది.";status("పుస్తకం సిద్ధంగా ఉంది. Previous / Next లేదా Play audio ఉపయోగించండి.");controls()})(),timeout])}
+   catch(e){pdf=null;canvas.width=0;canvas.height=0;pageInfo("PDF తెరవలేదు");status("పుస్తకం లోడ్ కాలేదు: "+(e.message||"తెలియని సమస్య")+" — PDF URL, Storage permissions, file validity, internet connection తనిఖీ చేయండి.",true);$("placeholder").classList.remove("hidden");controls()}
+   finally{loading=false}
+ }
+ async function draw(){
+   if(!pdf)return;if(rendering){queuedPage=page;return}rendering=true;
+   try{
+     const pg=await pdf.getPage(page),base=pg.getViewport({scale:1}),available=Math.max(240,Math.min(innerWidth-42,1000)),fit=Math.min(1.7,available/base.width),vp=pg.getViewport({scale:fit*scale});
+     const dpr=Math.min(window.devicePixelRatio||1,2);canvas.width=Math.floor(vp.width*dpr);canvas.height=Math.floor(vp.height*dpr);canvas.style.width=vp.width+"px";canvas.style.height=vp.height+"px";
+     await pg.render({canvasContext:ctx,viewport:vp,transform:dpr!==1?[dpr,0,0,dpr,0,0]:null}).promise;
+     $("placeholder").classList.add("hidden");pageInfo("Page "+page+" / "+pdf.numPages);controls();
+     if(!pageText.has(page)){const tc=await pg.getTextContent();pageText.set(page,tc.items.map(x=>x.str).join(" ").replace(/\s+/g," ").trim())}
+   }catch(e){status("ఈ పేజీ చూపించలేకపోయాం: "+e.message,true);pageInfo("Page "+page+" render error")}
+   finally{rendering=false;if(queuedPage!==null){page=queuedPage;queuedPage=null;draw()}}
+ }
+ function stop(){speechToken++;if("speechSynthesis"in window)speechSynthesis.cancel()}
+ async function turn(delta){if(!pdf)return;stop();const next=Math.max(1,Math.min(pdf.numPages,page+delta));if(next===page)return;const el=$("sheet");el.classList.add(delta>0?"turn-next":"turn-prev");await new Promise(r=>setTimeout(r,140));page=next;await draw();el.classList.remove("turn-next","turn-prev")}
+ $("prev").onclick=()=>turn(-1);$("next").onclick=()=>turn(1);
+ $("zoom").oninput=e=>{scale=Number(e.target.value);draw()};
+ $("fit").onclick=()=>{$("zoom").value=1;scale=1;draw()};
+ $("retry").onclick=()=>{pdf=null;loading=false;pageText.clear();load()};
+ $("speak").onclick=async()=>{
+   if(!pdf)return;if(!("speechSynthesis"in window)){status("ఈ బ్రౌజర్‌లో Text-to-Speech అందుబాటులో లేదు.",true);return}
+   stop();const token=speechToken;let txt=pageText.get(page);
+   if(txt===undefined){const pg=await pdf.getPage(page),tc=await pg.getTextContent();txt=tc.items.map(x=>x.str).join(" ").trim();pageText.set(page,txt)}
+   if(token!==speechToken)return;if(!txt){status("ఈ PDF పేజీలో selectable text లేదు. ఇది scanned image page అయితే OCR చేయాలి.",true);return}
+   const u=new SpeechSynthesisUtterance(txt);u.lang=/[\u0C00-\u0C7F]/.test(txt)?"te-IN":"en-IN";u.onend=()=>{if(token!==speechToken)return;if($("auto-next").checked&&page<pdf.numPages)turn(1).then(()=>$("speak").click());else status("ఈ పేజీ చదవడం పూర్తయింది.")};u.onerror=e=>status("Audio సమస్య: "+e.error,true);speechSynthesis.speak(u);status("Page "+page+" చదువుతోంది…")
+ };
+ $("pause").onclick=()=>{if(!("speechSynthesis"in window))return;if(speechSynthesis.speaking)speechSynthesis.pause();else if(speechSynthesis.paused)speechSynthesis.resume()};
+ $("stop").onclick=()=>{stop();status("Audio ఆపబడింది.")};
+ document.addEventListener("keydown",e=>{if(e.key==="ArrowRight")turn(1);if(e.key==="ArrowLeft")turn(-1)});
+ let resizeTimer;window.addEventListener("resize",()=>{clearTimeout(resizeTimer);resizeTimer=setTimeout(()=>draw(),180)});
+ load();
+})();
+</script>
+</body></html>
