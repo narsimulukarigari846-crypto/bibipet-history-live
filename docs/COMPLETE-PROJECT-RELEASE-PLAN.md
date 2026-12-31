@@ -121,3 +121,12 @@ Each homepage book card opens its own dedicated public book page, not an outline
 - Visitor photo/name submission and mobile menu need physical retest after deployment.
 - Android physical test failures remain open. CI does not prove menu, camera/photo chooser, Back, WebView, sync or recovery on a real device.
 - Accessibility, OCR for scanned PDFs, full page translation beyond 4,200 characters, audio voice availability, browser compatibility, and security review remain open.
+
+## Runtime backend observations (read-only inspection; 2026-12-31)
+- Supabase project reference currently configured by the website is aqvnqdziuojbsczthtnn, and the Supabase project display name is B2B Outskirts. It contains the Bibipet tables and Edge Functions, so it is currently shared/ambiguous. No DDL, row mutation, storage policy change, or function deployment was made during this audit.
+- Existing scheduled jobs are active: research worker every 5 minutes, source discovery daily, and research queue every 2 hours.
+- Research task queue at inspection: 288 succeeded, 60 queued, 3 failed.
+- Latest daily discovery run (2026-12-31): 14 discovered sources, 13 tasks created, 0 verified PDF pages; status completed_with_warnings because several source URLs could not be fetched.
+- The 16 registered research bots were idle at inspection. Several stored retry messages report Groq on-demand daily token-rate limits; therefore the presence of active cron schedules does not mean all bots are continuously processing. Do not upgrade or pay to bypass limits. Add fair backoff, queue rotation, and an honest rate-limited / waiting status.
+- Supabase security advisor also reported three exposed SECURITY DEFINER functions executable by anon/authenticated and leaked-password protection disabled. These need a separate, careful review because the project is labelled B2B Outskirts; do not change shared auth/database behavior without confirming scope.
+- The public-book resolver has not been deployed to the Edge Function. Existing bibipet_books RLS is author-only and the bibipet-books-private Storage policy is author-only; this is intentionally retained. Public readers must use the reviewed resolver, not broaden the bucket/table to public.
