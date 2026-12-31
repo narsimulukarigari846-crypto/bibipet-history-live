@@ -1,7 +1,7 @@
 {
-  "version": "61",
-  "label": "LIVE",
-  "updatedAt": "2026-12-31T01:55:41.000Z",
-  "summary": "fix(responsive): render desktop-site mode correctly on touch phones",
+  "version": "62",
+  "label": "RELEASE CANDIDATE",
+  "updatedAt": "2026-12-31T00:00:00.000Z",
+  "summary": "Complete Bibipet History audit candidate: public book publishing resolver, responsive and navigation refinements",
   "refreshIntervalSeconds": 10
 }
