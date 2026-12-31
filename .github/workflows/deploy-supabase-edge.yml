@@ -40,6 +40,20 @@ jobs:
         env:
           SUPABASE_ACCESS_TOKEN: ${{ secrets.SUPABASE_ACCESS_TOKEN }}
         run: supabase functions deploy bibipet-visitor-api --remote=aqvnqdziuojbsczthtnn --no-verify-jwt --yes
+      - name: Verify live website version API
+        if: steps.credential.outputs.configured == 'true'
+        shell: bash
+        run: |
+          set -euo pipefail
+          SITE_JSON="$(curl --fail --silent --show-error --retry 3 --retry-all-errors "https://bibipet-history-live.vercel.app/version.json")"
+          API_JSON="$(curl --fail --silent --show-error --retry 3 --retry-all-errors "https://aqvnqdziuojbsczthtnn.supabase.co/functions/v1/bibipet-visitor-api?mode=version")"
+          SITE_VERSION="$(jq -er '.version | tostring' <<< "$SITE_JSON")"
+          API_VERSION="$(jq -er '.version | tostring' <<< "$API_JSON")"
+          if [[ "$SITE_VERSION" != "$API_VERSION" ]]; then
+            echo "::error::Supabase API version ($API_VERSION) does not match live website version ($SITE_VERSION)"
+            exit 1
+          fi
+          echo "Verified: Supabase API and live website both report version $SITE_VERSION."
       - name: Report credential setup requirement
         if: steps.credential.outputs.configured != 'true'
         run: echo "Supabase auto-deploy is waiting for the SUPABASE_ACCESS_TOKEN repository secret." >> "$GITHUB_STEP_SUMMARY"
