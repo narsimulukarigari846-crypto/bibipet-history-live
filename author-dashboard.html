@@ -126,7 +126,7 @@ function openEditor(row){
  $("modal-title").textContent=(row?"Edit: ":"కొత్తగా జోడించండి: ")+currentSpec.title;
  $("editor-fields").innerHTML=currentSpec.fields.map(([key,label,type,opts])=>{
   const value=fieldValue(row||{},key);
-  if(type==="file")return '<label>'+label+'<input name="'+key+'" type="file"></label>';
+  if(type==="file")return '<label>'+label+'<input name="'+key+'" type="file" '+(currentSpec.table==="bibipet_books"?'accept="application/pdf,.pdf"':"")+'></label>';
   if(type==="textarea")return '<label class="wide">'+label+'<textarea name="'+key+'">'+esc(value)+'</textarea></label>';
   if(type==="select")return '<label>'+label+'<select name="'+key+'">'+opts.split("|").map(v=>'<option value="'+v+'" '+(String(value||"")===v?"selected":"")+'>'+v+'</option>').join("")+'</select></label>';
   if(type==="checkbox")return '<label>'+label+'<input type="checkbox" name="'+key+'" '+(value===true?"checked":"")+'></label>';
