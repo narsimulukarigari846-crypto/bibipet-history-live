@@ -1,7 +1,7 @@
 {
-  "version": "65",
+  "version": "66",
   "label": "LIVE",
-  "updatedAt": "2026-12-31T16:01:57.000Z",
-  "summary": "Fix Bibipet media search, playlists, and live radio",
+  "updatedAt": "2026-12-31T19:04:13.000Z",
+  "summary": "Simplify visitor name and photo popup",
   "refreshIntervalSeconds": 10
 }

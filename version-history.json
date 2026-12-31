@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "currentVersion": 65,
+  "currentVersion": 66,
   "versions": [
     {
       "version": 35,
@@ -441,6 +441,20 @@
       "evidence": "Vercel production status: success · https://vercel.com/narsimulukarigari846-6959/bibipet-history-live/BXPz4V3vg6t6PssoGKXVeFqAGfpZ",
       "sourceCommitSha": "7e518862c400855c445121c9f65e811605ae998c",
       "commitUrl": "https://github.com/narsimulukarigari846-crypto/bibipet-history-live/commit/7e518862c400855c445121c9f65e811605ae998c"
+    },
+    {
+      "version": 66,
+      "status": "LIVE",
+      "releaseDate": "2026-12-31T19:04:13.000Z",
+      "releaseDateLabel": "01 జనవరి, 2027 12:34 AMకి IST",
+      "title": "Simplify visitor name and photo popup",
+      "feature": "Simplify visitor name and photo popup. మారిన ఫైళ్లు: index.html",
+      "why": "ఈ మార్పును ప్రొడక్షన్ వెబ్‌సైట్‌లో ప్రజలకు అందుబాటులోకి తీసుకురావడానికి.",
+      "how": "GitHub main branch commitను Vercel Production విజయవంతంగా deploy చేసినట్లు నిర్ధారించిన తర్వాత ఈ విడుదల రికార్డును ఆటోమేటిక్‌గా నమోదు చేశాము. మారిన ఫైళ్లు: index.html",
+      "benefit": "ఈ వెర్షన్‌లో విడుదలైన మార్పులు లైవ్ వెబ్‌సైట్‌లో అందుబాటులో ఉంటాయి.",
+      "evidence": "Vercel production status: success · https://vercel.com/narsimulukarigari846-6959/bibipet-history-live/9K3kq6zcRmz2vkuVDbGAzQLiNcvm",
+      "sourceCommitSha": "af109a5028b53a469f68db3f13343f63e63896c0",
+      "commitUrl": "https://github.com/narsimulukarigari846-crypto/bibipet-history-live/commit/af109a5028b53a469f68db3f13343f63e63896c0"
     }
   ]
 }
