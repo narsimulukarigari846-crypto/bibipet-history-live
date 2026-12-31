@@ -31,7 +31,8 @@ canvas{display:block;max-width:100%;height:auto}
 <main class="reader">
 <div class="toolbar"><button class="btn" id="prev" disabled>← Previous</button><span class="pageinfo" id="pageinfo">PDF లోడ్ అవుతోంది…</span><button class="btn" id="next" disabled>Next →</button></div>
 <div class="stage"><div class="sheet" id="sheet"><canvas id="page"></canvas><div id="placeholder" class="status">పుస్తక PDF తెరవడానికి సిద్ధమవుతోంది…</div></div></div>
-<div class="toolbar"><label>Zoom <input id="zoom" class="range" type="range" min=".6" max="2.2" step=".1" value="1"></label><button class="btn" id="fit">Fit page</button><a class="btn hidden" id="open-pdf" target="_blank" rel="noopener">PDF నేరుగా తెరవండి ↗</a><button class="btn hidden" id="retry">మళ్లీ ప్రయత్నించండి</button></div>
+<div class="toolbar"><label>Zoom <input id="zoom" class="range" type="range" min=".6" max="2.2" step=".1" value="1"></label><button class="btn" id="fit">Fit page</button><label>పేజీకి వెళ్లండి <input id="jump-page" type="number" min="1" step="1" inputmode="numeric" style="width:76px;padding:8px;border:1px solid #c6a66b;border-radius:8px"></label><button class="btn" id="jump-go" disabled>Go</button><a class="btn hidden" id="open-pdf" target="_blank" rel="noopener">PDF నేరుగా తెరవండి ↗</a><button class="btn hidden" id="retry">మళ్లీ ప్రయత్నించండి</button></div>
+<details class="help" id="toc-panel"><summary><strong>📚 పుస్తక విషయ సూచిక / అధ్యాయాల పేజీ స్థానాలు</strong></summary><div id="toc-list" class="status">PDF లోడ్ అయిన తర్వాత అధ్యాయాల స్థానాలు ఇక్కడ కనిపిస్తాయి.</div></details>
 <section class="audio"><strong>🔊 పుస్తకం వినండి</strong><p>ప్రస్తుత PDF పేజీలోని selectable text‌ను ఫోన్ వాయిస్‌తో చదివిస్తుంది. స్కాన్ చేసిన చిత్ర పేజీలకు OCR అవసరం.</p><div class="toolbar"><button class="btn" id="speak" disabled>▶ Play audio</button><button class="btn" id="pause">Ⅱ Pause / Resume</button><button class="btn" id="stop">■ Stop</button><label><input type="checkbox" id="auto-next"> ఆటో Next Page</label></div><div class="status" id="status" aria-live="polite">PDF సిద్ధమవుతోంది…</div></section>
 <section class="help"><strong>పేజీలు మరియు పుస్తక వివరాలు</strong><p id="book-details">PDF విజయవంతంగా లోడ్ అయిన తర్వాత అసలు పేజీల మొత్తం సంఖ్య, ప్రస్తుత పేజీ ఇక్కడ కనిపిస్తాయి. పేజీల సంఖ్య PDF ఫైల్ నుంచే తీసుకోబడుతుంది; ఊహించి చూపించము.</p></section>
 </main>
@@ -44,7 +45,7 @@ canvas{display:block;max-width:100%;height:auto}
  const canvas=$("page"),ctx=canvas.getContext("2d");
  function status(message,error=false){$("status").textContent=message;$("status").classList.toggle("error",error);$("placeholder").textContent=message;$("placeholder").classList.toggle("hidden",!!pdf)}
  function pageInfo(message){$("pageinfo").textContent=message}
- function controls(){ $("prev").disabled=!pdf||page<=1;$("next").disabled=!pdf||page>=pdf.numPages;$("speak").disabled=!pdf; }
+ function controls(){ $("prev").disabled=!pdf||page<=1;$("next").disabled=!pdf||page>=pdf.numPages;$("speak").disabled=!pdf;$("jump-go").disabled=!pdf;$("jump-page").max=pdf?pdf.numPages:1;if(pdf)$("jump-page").value=page; }
  function loadScript(url){return new Promise((resolve,reject)=>{const s=document.createElement("script");s.src=url;s.onload=()=>resolve();s.onerror=()=>reject(new Error("PDF reader library download failed"));document.head.appendChild(s)})}
  async function ensurePdfJs(){
    if(window.pdfjsLib)return;
@@ -62,13 +63,13 @@ canvas{display:block;max-width:100%;height:auto}
      catch(second){throw new Error((second&&second.message)||((first&&first.message)||"PDF load failed"))}
    }
  }
- async function load(){
+ async function buildToc(){\n   const host=$("toc-list");host.innerHTML="";\n   try{const outline=await pdf.getOutline();if(outline&&outline.length){\n     const list=document.createElement("ol");\n     async function add(items,parent){for(const item of items){const li=document.createElement("li"),button=document.createElement("button");button.type="button";button.className="btn secondary";button.style.margin="4px";button.style.maxWidth="100%";button.style.whiteSpace="normal";button.textContent=item.title||"అధ్యాయం";let target=null;try{const dest=typeof item.dest==="string"?await pdf.getDestination(item.dest):item.dest;if(dest&&dest[0])target=(await pdf.getPageIndex(dest[0]))+1}catch(e){}if(target){button.textContent+=" · పేజీ "+target;button.onclick=()=>{page=target;draw();$("toc-panel").open=false}}else{button.disabled=true;button.title="ఈ PDF bookmark‌కు page destination లేదు"}li.appendChild(button);if(item.items&&item.items.length){const nested=document.createElement("ol");await add(item.items,nested);li.appendChild(nested)}parent.appendChild(li)}}\n     await add(outline,list);host.appendChild(list);\n   }else{host.textContent="ఈ PDFలో embedded chapter bookmarks / విషయ సూచిక లేదు. పేజీల సంఖ్య మాత్రం నిజమైన PDF ఆధారంగా చూపబడుతుంది. పై “పేజీకి వెళ్లండి” ద్వారా ఏ పేజీకైనా వెళ్లవచ్చు.";}}catch(e){host.textContent="PDF విషయ సూచిక చదవలేకపోయాం: "+e.message}\n }\n async function load(){
    if(!src){pageInfo("PDF లింక్ లేదు");status("PDF URL లేదు. Dashboard‌లో నిజమైన PDF upload చేసి మళ్లీ తెరవండి.",true);return}
    if(!/^https:\/\//i.test(src)){pageInfo("సురక్షితం కాని PDF లింక్");status("HTTPS PDF URL మాత్రమే అనుమతించబడుతుంది.",true);return}
    $("open-pdf").href=src;$("open-pdf").classList.remove("hidden");$("retry").classList.remove("hidden");
    if(loading)return;loading=true;pageInfo("PDF లోడ్ అవుతోంది…");status("PDF ఫైల్‌ను పొందుతున్నాం. ఇంటర్నెట్ వేగాన్ని బట్టి కొంత సమయం పట్టవచ్చు.");
    const timeout=new Promise((_,reject)=>setTimeout(()=>reject(new Error("PDF లోడ్ కావడానికి 30 సెకన్లకు మించి పట్టింది. నెట్‌వర్క్ లేదా PDF Storage link తనిఖీ చేయండి.")),30000));
-   try{await Promise.race([(async()=>{await ensurePdfJs();pdf=await getDocument();page=1;await draw();pageInfo("Page 1 / "+pdf.numPages);$("book-details").textContent="ఈ పుస్తకంలో మొత్తం "+pdf.numPages+" PDF పేజీలు ఉన్నాయి. ప్రతి పేజీ అసలు PDF నుంచే చూపబడుతోంది.";status("పుస్తకం సిద్ధంగా ఉంది. Previous / Next లేదా Play audio ఉపయోగించండి.");controls()})(),timeout])}
+   try{await Promise.race([(async()=>{await ensurePdfJs();pdf=await getDocument();page=1;await draw();await buildToc();pageInfo("Page 1 / "+pdf.numPages);$("book-details").textContent="ఈ పుస్తకంలో మొత్తం "+pdf.numPages+" PDF పేజీలు ఉన్నాయి. ప్రతి పేజీ అసలు PDF నుంచే చూపబడుతోంది. అధ్యాయ స్థానాలు PDF bookmarks నుంచి తీసుకోబడతాయి.";status("పుస్తకం సిద్ధంగా ఉంది. Previous / Next, పేజీకి వెళ్లండి లేదా Play audio ఉపయోగించండి.");controls()})(),timeout])}
    catch(e){pdf=null;canvas.width=0;canvas.height=0;pageInfo("PDF తెరవలేదు");status("పుస్తకం లోడ్ కాలేదు: "+(e.message||"తెలియని సమస్య")+" — PDF URL, Storage permissions, file validity, internet connection తనిఖీ చేయండి.",true);$("placeholder").classList.remove("hidden");controls()}
    finally{loading=false}
  }
@@ -85,7 +86,7 @@ canvas{display:block;max-width:100%;height:auto}
  }
  function stop(){speechToken++;if("speechSynthesis"in window)speechSynthesis.cancel()}
  async function turn(delta){if(!pdf)return;stop();const next=Math.max(1,Math.min(pdf.numPages,page+delta));if(next===page)return;const el=$("sheet");el.classList.add(delta>0?"turn-next":"turn-prev");await new Promise(r=>setTimeout(r,140));page=next;await draw();el.classList.remove("turn-next","turn-prev")}
- $("prev").onclick=()=>turn(-1);$("next").onclick=()=>turn(1);
+ $("prev").onclick=()=>turn(-1);$("next").onclick=()=>turn(1);$("jump-go").onclick=()=>{if(!pdf)return;const n=Number($("jump-page").value);if(Number.isInteger(n)&&n>=1&&n<=pdf.numPages){stop();page=n;draw()}else status("1 నుంచి "+pdf.numPages+" మధ్య సరైన పేజీ సంఖ్య ఇవ్వండి.",true)};
  $("zoom").oninput=e=>{scale=Number(e.target.value);draw()};
  $("fit").onclick=()=>{$("zoom").value=1;scale=1;draw()};
  $("retry").onclick=()=>{pdf=null;loading=false;pageText.clear();load()};
