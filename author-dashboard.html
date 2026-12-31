@@ -1,0 +1,165 @@
+<!doctype html>
+<html lang="te">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#20382d">
+<title>Author Dashboard | Bibipet History</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Noto+Serif+Telugu:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{--forest:#20382d;--deep:#17271f;--gold:#c6a66b;--ivory:#f6f0e4;--paper:#fffdf7;--ink:#26372e;--muted:#718075;--line:#e2d9c7;--red:#9c403d;--green:#2d7650}
+*{box-sizing:border-box}body{margin:0;background:#f1ecdf;color:var(--ink);font-family:"DM Sans","Noto Serif Telugu",sans-serif}button,input,select,textarea{font:inherit}button{cursor:pointer}
+.top{position:sticky;top:0;z-index:20;background:linear-gradient(110deg,#17271f,#294536);color:var(--ivory);border-bottom:2px solid var(--gold);padding:13px 20px;display:flex;align-items:center;justify-content:space-between;gap:12px;box-shadow:0 5px 20px #17271f22}.brand{display:flex;align-items:center;gap:12px}.seal{width:42px;height:42px;border-radius:50%;display:grid;place-items:center;background:#f0dfbb;color:#24392d;border:1px solid var(--gold);font-size:21px}.brand strong{display:block;font:700 17px "Noto Serif Telugu",serif;color:#f2dfb7}.brand small{display:block;color:#c8b998;font-size:10px;letter-spacing:.12em}.top-right{display:flex;align-items:center;gap:10px}.who{font-size:11px;color:#e3d5b7}.top button,.btn{border:1px solid var(--gold);border-radius:8px;padding:9px 13px;background:#e9d7ae;color:#24392d;font-weight:700}.layout{display:grid;grid-template-columns:235px minmax(0,1fr);min-height:calc(100vh - 70px)}aside{background:var(--forest);color:#f4ead7;padding:18px 12px;position:sticky;top:70px;height:calc(100vh - 70px);overflow:auto}aside .section-label{font-size:9px;letter-spacing:.18em;color:#cbb27d;padding:10px 12px}nav{display:grid;gap:4px}nav button{width:100%;text-align:left;border:1px solid transparent;background:transparent;color:#eee4d1;border-radius:8px;padding:11px 12px;font-size:13px}nav button.active,nav button:hover{background:#ffffff12;border-color:#a88a55;color:#f4dba8}nav button span{display:inline-block;width:25px;font-size:16px}.side-note{margin:22px 7px 0;padding:12px;border:1px solid #ffffff24;border-radius:8px;color:#c8c9b9;font-size:10px;line-height:1.7}
+main{padding:24px;min-width:0}.page-head{display:flex;align-items:flex-start;justify-content:space-between;gap:14px;flex-wrap:wrap;margin-bottom:20px}.page-head h1{font:700 clamp(22px,3vw,30px)/1.5 "Noto Serif Telugu",serif;margin:0;color:#294535}.page-head p{margin:4px 0;color:var(--muted);font-size:12px}.actions{display:flex;gap:8px;flex-wrap:wrap}.btn.secondary{background:#fffdf7;border-color:#cdbb94;color:#3b4a3c}.btn.danger{background:#fff3f0;color:#8a302b;border-color:#d5aaa1}.btn.small{padding:6px 9px;font-size:11px}.cards{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;margin-bottom:18px}.stat{background:var(--paper);border:1px solid var(--line);border-radius:12px;padding:15px;box-shadow:0 4px 12px #24392d08}.stat small{display:block;color:var(--muted);font-size:11px}.stat strong{display:block;font-size:27px;margin-top:5px;color:#294535}.panel{background:var(--paper);border:1px solid var(--line);border-radius:12px;padding:16px;box-shadow:0 4px 12px #24392d08;margin-bottom:16px}.panel h2{font:700 17px "Noto Serif Telugu",serif;margin:0 0 12px;color:#294535}.toolbar{display:flex;gap:8px;align-items:center;flex-wrap:wrap;margin-bottom:12px}.toolbar input{flex:1;min-width:160px}.field,input,select,textarea{width:100%;border:1px solid #d8cfbd;background:#fff;color:#293a30;border-radius:8px;padding:10px 11px;outline:none}.field:focus,input:focus,select:focus,textarea:focus{border-color:#ad8c50;box-shadow:0 0 0 3px #c6a66b25}textarea{min-height:110px;resize:vertical}.table-wrap{width:100%;overflow:auto}table{border-collapse:collapse;width:100%;min-width:680px;font-size:12px}th,td{padding:11px 9px;text-align:left;vertical-align:top;border-bottom:1px solid #eee6d8}th{background:#f4efe4;color:#5b685e;font-size:10px;letter-spacing:.04em;position:sticky;top:0}td .muted{color:#849084;font-size:10px}.pill{display:inline-block;border-radius:99px;padding:4px 8px;background:#f1eadb;color:#66573b;font-size:10px}.pill.pending,.pill.needs_review,.pill.unreviewed{background:#fff0cf;color:#805a13}.pill.approved,.pill.published{background:#e3f2e6;color:#24633b}.pill.rejected{background:#f8e4e0;color:#8e3932}.row-actions{display:flex;gap:5px;flex-wrap:wrap}.empty{padding:28px;text-align:center;color:#7d897d;font-size:13px}.notice{padding:12px 14px;border-radius:9px;background:#eef4eb;border:1px solid #c8d9c2;color:#355b3b;font-size:12px;line-height:1.7;margin-bottom:14px}.notice.warn{background:#fff4df;border-color:#ead3a5;color:#76531d}.editor{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}.editor label{display:grid;gap:5px;color:#58665a;font-size:11px;font-weight:700}.editor .wide{grid-column:1/-1}.modal-back{position:fixed;inset:0;background:#101a15a6;z-index:50;display:none;align-items:center;justify-content:center;padding:14px}.modal-back.open{display:flex}.modal{width:min(850px,100%);max-height:92vh;overflow:auto;background:var(--paper);border:1px solid var(--gold);border-radius:14px;padding:18px;box-shadow:0 24px 70px #0006}.modal-head{display:flex;justify-content:space-between;align-items:center;gap:10px;margin-bottom:14px}.modal-head h2{margin:0;font:700 19px "Noto Serif Telugu",serif}.x{border:0;background:transparent;font-size:24px;color:#536457}.status{min-height:20px;color:#8b5a1c;font-size:12px;margin-top:8px}.photo{max-width:110px;max-height:90px;object-fit:cover;border-radius:6px;border:1px solid var(--line)}.mobile-menu{display:none}
+@media(max-width:850px){.layout{grid-template-columns:1fr}aside{position:relative;top:auto;height:auto;padding:8px 10px}nav{display:flex;overflow:auto;gap:5px}nav button{white-space:nowrap;width:auto;flex:0 0 auto;padding:9px;font-size:11px}aside .section-label,.side-note{display:none}main{padding:14px}.cards{grid-template-columns:repeat(2,minmax(0,1fr))}.top{padding:10px 12px}.who{display:none}}
+@media(max-width:520px){.cards{gap:8px}.stat{padding:11px}.stat strong{font-size:22px}.editor{grid-template-columns:1fr}.editor .wide{grid-column:auto}.brand strong{font-size:14px}.brand small{font-size:8px}.top button{padding:8px 9px;font-size:11px}.panel{padding:12px}}
+</style>
+</head>
+<body>
+<header class="top">
+ <div class="brand"><div class="seal">✦</div><div><strong>రచయిత కార్యాలయం</strong><small>BIBIPET HISTORY · PRIVATE AUTHOR STUDIO</small></div></div>
+ <div class="top-right"><span class="who" id="who">Checking author session…</span><button id="signout">Sign out ↗</button></div>
+</header>
+<div class="layout">
+<aside>
+ <div class="section-label">AUTHOR WORKSPACE</div>
+ <nav id="nav">
+  <button class="active" data-view="overview"><span>⌂</span>Overview</button>
+  <button data-view="submissions"><span>✉</span>ప్రజల చరిత్ర సమాచారం</button>
+  <button data-view="chapters"><span>▤</span>చరిత్ర అధ్యాయాలు</button>
+  <button data-view="sources"><span>◈</span>Sources / ఆధారాలు</button>
+  <button data-view="claims"><span>✓</span>చరిత్ర వాదనలు</button>
+  <button data-view="drafts"><span>✎</span>Research Drafts</button>
+  <button data-view="media"><span>♫</span>Media Library</button>
+  <button data-view="books"><span>▣</span>Books</button>
+  <button data-view="apps"><span>▦</span>App Store</button>
+ </nav>
+ <div class="side-note">ఈ కార్యాలయం అనుమతించిన రచయిత Gmail‌కే. ఇక్కడ చేసిన Publish మార్పులు సంబంధిత public data source‌కు వర్తిస్తాయి.</div>
+</aside>
+<main>
+ <div id="notice" class="notice">మీ రచయిత ఖాతాను భద్రంగా తనిఖీ చేస్తున్నాం…</div>
+ <div id="view"></div>
+</main>
+</div>
+<div class="modal-back" id="modal-back"><section class="modal"><div class="modal-head"><h2 id="modal-title">Edit item</h2><button class="x" id="modal-close" aria-label="Close">×</button></div><form id="editor-form"><div class="editor" id="editor-fields"></div><div class="actions" style="margin-top:15px"><button class="btn" type="submit">Save changes</button><button class="btn secondary" type="button" id="modal-cancel">Cancel</button></div><div class="status" id="editor-status"></div></form></section></div>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<script>
+(()=> {
+const SUPABASE_URL="https://aqvnqdziuojbsczthtnn.supabase.co";
+const SUPABASE_KEY="sb_publishable_PTJx0a4tRfnzoAHdJieaGw_UNw2aQvj";
+const AUTHOR="karigariprashanthkumar@gmail.com";
+const db=window.supabase.createClient(SUPABASE_URL,SUPABASE_KEY);
+const $=id=>document.getElementById(id);
+let currentView="overview",currentRows=[],currentSpec=null,editingId=null,sessionUser=null;
+const specs={
+ submissions:{table:"history_contributions",title:"ప్రజల చరిత్ర సమర్పణలు",desc:"సందర్శకులు పంపిన చరిత్ర సమాచారం, సంప్రదింపు వివరాలు, ఫోటోలు, ఆధారాలు. Review చేసి approve / reject చేయండి.",search:["contributor_name","subject","place_name","note"],fields:[["contributor_name","పేరు","text"],["contact","ఫోన్ / సంప్రదింపు","text"],["subject","విషయం","text"],["place_name","ప్రాంతం / గ్రామం","text"],["historical_period","చారిత్రక కాలం","text"],["note","వివరాలు","textarea"],["source_url","ఆధారం / మూలం","textarea"],["review_status","Review status","select","pending|approved|rejected"]]},
+ chapters:{table:"bibipet_chapters",title:"చరిత్ర అధ్యాయాలు",desc:"ప్రధాన చరిత్ర అధ్యాయాలను ఇక్కడ రాయండి, సవరించండి, draft లేదా published‌గా ఉంచండి.",search:["chapter_key","title","body"],fields:[["chapter_key","Chapter key","text"],["title","శీర్షిక","text"],["body","పూర్తి అధ్యాయం","textarea"],["status","స్థితి","select","draft|published|archived"]]},
+ sources:{table:"bibipet_sources",title:"పరిశోధన ఆధారాలు",desc:"పుస్తకాలు, పత్రికలు, వెబ్‌సైట్లు, ఆర్కైవ్‌లు, తేదీలు, సంబంధిత excerpts నిర్వహించండి.",search:["title","publisher","source_url","research_notes"],fields:[["title","ఆధారం పేరు","text"],["publisher","ప్రచురణకర్త","text"],["source_url","URL","url"],["source_type","రకం","select","book|newspaper|website|archive|government|oral_history|other"],["publication_date","ప్రచురణ తేదీ","date"],["archive_reference","Archive reference","text"],["relevant_excerpt","సంబంధిత భాగం","textarea"],["research_notes","పరిశోధన గమనికలు","textarea"],["review_status","Review status","select","unreviewed|needs_review|approved|rejected"],["confidence","నమ్మక స్థాయి","select","unassessed|low|medium|high"]]},
+ claims:{table:"bibipet_claims",title:"చరిత్ర వాదనలు / Claims",desc:"ప్రతి చారిత్రక వాదనను ఆధారాలతో కలిపి review చేయండి. Source UUIDలను commaతో ఇవ్వండి.",search:["claim_text","chapter_key","rationale"],fields:[["claim_text","వాదన","textarea"],["chapter_key","Chapter key","text"],["source_ids","Source UUIDs (comma separated)","text"],["confidence","నమ్మక స్థాయి","select","unassessed|low|medium|high"],["review_status","Review status","select","unreviewed|approved|rejected"],["rationale","వివరణ / rationale","textarea"]]},
+ drafts:{table:"bibipet_chapter_drafts",title:"Research Drafts",desc:"పరిశోధన బాట్స్ తయారు చేసిన draftలను చదివి, సవరించి, approve / reject చేయండి.",search:["chapter_key","title","draft_body"],fields:[["chapter_key","Chapter key","text"],["title","శీర్షిక","text"],["draft_body","Draft content","textarea"],["source_ids","Source UUIDs (comma separated)","text"],["status","స్థితి","select","needs_review|approved|published|rejected"]]},
+ media:{table:"bibipet_media_library",title:"Media Library",desc:"Music, video music, video player media records నిర్వహించండి. Publish చేసినవి మాత్రమే public libraryలో కనిపిస్తాయి.",search:["title","artist","category","media_url"],fields:[["player_type","Player type","select","music|video_music|video"],["title","Title","text"],["artist","Artist","text"],["description","Description","textarea"],["category","Category","text"],["language_code","Language code","text"],["playlist","Playlist","text"],["source_type","Source type","select","url|youtube|storage"],["media_url","Media URL","url"],["storage_path","Storage path","text"],["youtube_video_id","YouTube video ID","text"],["thumbnail_url","Thumbnail URL","url"],["license_name","License name","text"],["license_url","License URL","url"],["status","Status","select","draft|published|archived"],["sort_order","Sort order","number"]]},
+ books:{table:"bibipet_books",title:"Books Library",desc:"పుస్తక వివరాలు, PDF path, volume, review మరియు publication status నిర్వహించండి. Private bucketలోని PDFలను author మాత్రమే పొందగలరు.",search:["title","subtitle","description","original_file_name"],fields:[["title","Book title","text"],["subtitle","Subtitle","text"],["description","Description","textarea"],["file_path","Private PDF storage path","text"],["original_file_name","Original file name","text"],["file_size_bytes","File size bytes","number"],["status","Status","select","pending_review|approved|published|rejected"],["volume_number","Volume number","number"]]},
+ apps:{table:"bibipet_app_store_apps",title:"App Store",desc:"Android apps వివరాలు, APK storage path, version, license, verification, publication నిర్వహించండి.",search:["name","description","package_name","developer"],fields:[["name","App name","text"],["description","Description","textarea"],["category","Category","text"],["package_name","Package name","text"],["version","Version","text"],["file_size","File size","text"],["developer","Developer","text"],["source_url","Source URL","url"],["apk_storage_path","APK storage path","text"],["icon_url","Icon URL","url"],["license_name","License","text"],["license_url","License URL","url"],["sha256","SHA256","text"],["min_android","Minimum Android","text"],["is_free","Free","checkbox"],["is_open_source","Open source","checkbox"],["is_verified","Verified","checkbox"],["is_published","Published","checkbox"]]}
+};
+function notify(msg,warn){$("notice").textContent=msg;$("notice").className=warn?"notice warn":"notice"}
+function esc(v){return String(v??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]))}
+function date(v){if(!v)return "—";try{return new Date(v).toLocaleString("en-IN",{dateStyle:"medium",timeStyle:"short"})}catch(e){return v}}
+function pill(v){return '<span class="pill '+esc(v)+'">'+esc(v||"—")+"</span>"}
+function fieldValue(row,key){let v=row[key];if(Array.isArray(v))return v.join(",");if(v===null||v===undefined)return "";return v}
+async function ensureAuthor(){
+ const {data,error}=await db.auth.getSession();
+ if(error)throw error;
+ const s=data.session;
+ if(!s){location.replace("/author-login.html");return false}
+ const {data:u,error:ue}=await db.auth.getUser();
+ if(ue||!u.user||String(u.user.email||"").toLowerCase()!==AUTHOR){
+  await db.auth.signOut();notify("ఈ Gmail‌కు రచయిత అనుమతి లేదు. అనుమతించిన Gmail‌తో మళ్లీ Login అవ్వండి.",true);setTimeout(()=>location.replace("/author-login.html"),1800);return false
+ }
+ sessionUser=u.user;$("who").textContent=u.user.email;notify("రచయిత ఖాతా నిర్ధారించబడింది. మీ private workspace సిద్ధంగా ఉంది.");return true
+}
+async function count(table,filter){let q=db.from(table).select("*",{count:"exact",head:true});if(filter)q=q.eq(filter[0],filter[1]);const {count,error}=await q;if(error)throw error;return count||0}
+async function overview(){
+ const [sub,pending,chap,src,claims,drafts,media,books,apps]=await Promise.all([
+ count("history_contributions"),count("history_contributions",["review_status","pending"]),count("bibipet_chapters"),count("bibipet_sources"),count("bibipet_claims"),count("bibipet_chapter_drafts",["status","needs_review"]),count("bibipet_media_library"),count("bibipet_books"),count("bibipet_app_store_apps")
+ ]);
+ $("view").innerHTML='<div class="page-head"><div><h1>రచయిత Dashboard</h1><p>మీ Bibipet History private editorial workspace‌కు స్వాగతం.</p></div><div class="actions"><button class="btn secondary" id="refresh">↻ Refresh</button></div></div><div class="cards">'+[
+ ["ప్రజల submissions",sub],["Pending review",pending],["చరిత్ర అధ్యాయాలు",chap],["పరిశోధన ఆధారాలు",src],["Claims",claims],["Drafts pending",drafts],["Media records",media],["Books / Apps",books+" / "+apps]
+ ].map(x=>'<div class="stat"><small>'+x[0]+'</small><strong>'+x[1]+'</strong></div>').join("")+'</div><section class="panel"><h2>మీ పని ప్రదేశం</h2><div class="notice">ప్రజలు పంపిన సమాచారం మొదట Pending‌లో ఉంటుంది. మీరు పరిశీలించి Approved చేస్తేనే ఆమోదిత సమాచారంగా పరిగణించాలి. ఆధారం లేని విషయాలను నిర్ధారిత చరిత్రగా ప్రచురించవద్దు.</div><div class="actions"><button class="btn" data-go="submissions">ప్రజల submissions చూడండి</button><button class="btn secondary" data-go="chapters">అధ్యాయాలు సవరించండి</button><button class="btn secondary" data-go="sources">ఆధారాలు నిర్వహించండి</button><button class="btn secondary" data-go="media">Media నిర్వహించండి</button></div></section><section class="panel"><h2>భద్రత</h2><p style="font-size:12px;line-height:1.8;color:#657367">ఈ dashboard Supabase login session‌ను ధృవీకరిస్తుంది. Database మరియు storage permissions కూడా రచయిత Gmail‌పై RLS ద్వారా పరిమితం చేయబడ్డాయి. Main website‌లో dashboard embed చేయబడదు.</p></section>';
+ $("refresh").onclick=()=>render("overview");document.querySelectorAll("[data-go]").forEach(b=>b.onclick=()=>render(b.dataset.go));
+}
+function renderTable(spec,rows){
+ const headers=spec.table==="history_contributions"?["పేరు / Contact","విషయం","ప్రాంతం","కాలం","ఫోటోలు","స్థితి","తేదీ","చర్యలు"]:spec.table==="bibipet_chapters"?["Chapter key","శీర్షిక","Content preview","స్థితి","చివరి మార్పు","చర్యలు"]:spec.table==="bibipet_sources"?["ఆధారం","Publisher / URL","రకం","Review","Confidence","చర్యలు"]:spec.table==="bibipet_claims"?["వాదన","Chapter","Confidence","Review","చర్యలు"]:spec.table==="bibipet_chapter_drafts"?["Draft","Chapter","Status","Created","చర్యలు"]:spec.table==="bibipet_media_library"?["Title","Player","Category","Source","Status","చర్యలు"]:spec.table==="bibipet_books"?["Book","File","Volume","Status","చర్యలు"]:["App","Package / Version","Developer","Verified","Published","చర్యలు"];
+ const body=rows.map(r=>{
+  let cells=[];
+  if(spec.table==="history_contributions"){let photos=(r.photo_paths||[]);if(!photos.length&&r.photo_path)photos=[r.photo_path];cells=[esc(r.contributor_name)+"<div class='muted'>"+esc(r.contact||"")+"</div>",esc(r.subject),esc(r.place_name||"—"),esc(r.historical_period||"—"),photos.length?photos.map(p=>'<a href="'+esc(photoUrl(p))+'" target="_blank" rel="noopener">Photo ↗</a>').join(" · "):"—",pill(r.review_status),date(r.created_at)];}
+  else if(spec.table==="bibipet_chapters")cells=[esc(r.chapter_key),esc(r.title),esc((r.body||"").slice(0,150)),pill(r.status),date(r.updated_at)];
+  else if(spec.table==="bibipet_sources")cells=[esc(r.title),esc(r.publisher||"")+"<div class='muted'>"+(r.source_url?'<a target="_blank" rel="noopener" href="'+esc(r.source_url)+'">Open source ↗</a>':"")+"</div>",esc(r.source_type),pill(r.review_status),pill(r.confidence)];
+  else if(spec.table==="bibipet_claims")cells=[esc((r.claim_text||"").slice(0,190)),esc(r.chapter_key||"—"),pill(r.confidence),pill(r.review_status)];
+  else if(spec.table==="bibipet_chapter_drafts")cells=[esc(r.title),esc(r.chapter_key),pill(r.status),date(r.created_at)];
+  else if(spec.table==="bibipet_media_library")cells=[esc(r.title),esc(r.player_type),esc(r.category||"—"),esc(r.source_type),pill(r.status)];
+  else if(spec.table==="bibipet_books")cells=[esc(r.title)+"<div class='muted'>"+esc(r.subtitle||"")+"</div>",esc(r.original_file_name),esc(r.volume_number||"—"),pill(r.status)];
+  else cells=[esc(r.name),esc(r.package_name||"")+"<div class='muted'>"+esc(r.version||"")+"</div>",esc(r.developer||"—"),pill(r.is_verified?"yes":"no"),pill(r.is_published?"yes":"no")];
+  cells.push('<div class="row-actions"><button class="btn secondary small" data-edit="'+esc(r.id||r.chapter_key)+'">Edit</button><button class="btn danger small" data-delete="'+esc(r.id||r.chapter_key)+'">Delete</button></div>');
+  return "<tr>"+cells.map(c=>"<td>"+c+"</td>").join("")+"</tr>"
+ }).join("");
+ return '<div class="table-wrap"><table><thead><tr>'+headers.map(h=>"<th>"+h+"</th>").join("")+'</tr></thead><tbody>'+body+'</tbody></table></div>';
+}
+function photoUrl(path){if(/^https?:\/\//i.test(path))return path;const clean=String(path).replace(/^public\//,"");return SUPABASE_URL+"/storage/v1/object/public/history-contribution-photos/"+clean}
+async function listView(key,query){
+ const spec=specs[key];currentSpec=spec;
+ let q=db.from(spec.table).select("*").order("created_at",{ascending:false});
+ if(key==="chapters")q=db.from(spec.table).select("*").order("updated_at",{ascending:false});
+ if(key==="submissions"&&query==="pending")q=q.eq("review_status","pending");
+ if(query&&query!=="pending"){const cols=spec.search.map(c=>c+".ilike.%"+query+"%").join(",");q=q.or(cols)}
+ const {data,error}=await q.limit(250);if(error)throw error;currentRows=data||[];
+ $("view").innerHTML='<div class="page-head"><div><h1>'+spec.title+'</h1><p>'+spec.desc+'</p></div><div class="actions"><button class="btn secondary" id="refresh">↻ Refresh</button><button class="btn" id="add">＋ కొత్తది జోడించు</button></div></div><section class="panel"><div class="toolbar"><input id="search" placeholder="Search records…" value="'+esc(query==="pending"?"":query||"")+'"><button class="btn secondary" id="search-go">Search</button><button class="btn secondary" id="all-items">All</button>'+(key==="submissions"?'<button class="btn secondary" id="pending-items">Pending only</button>':"")+'</div><div id="table-area">'+renderTable(spec,currentRows)+'</div></section>';
+ $("refresh").onclick=()=>render(key);$("add").onclick=()=>openEditor(null);
+ $("search-go").onclick=()=>render(key,$("search").value.trim());$("search").onkeydown=e=>{if(e.key==="Enter")$("search-go").click()};
+ $("all-items").onclick=()=>render(key);if($("pending-items"))$("pending-items").onclick=()=>render(key,"pending");
+ $("table-area").querySelectorAll("[data-edit]").forEach(b=>b.onclick=()=>openEditor(currentRows.find(r=>String(r.id||r.chapter_key)===b.dataset.edit)));
+ $("table-area").querySelectorAll("[data-delete]").forEach(b=>b.onclick=()=>deleteRow(b.dataset.delete));
+}
+function openEditor(row){
+ editingId=row?(row.id||row.chapter_key):null;
+ $("modal-title").textContent=(row?"Edit: ":"కొత్తగా జోడించండి: ")+currentSpec.title;
+ $("editor-fields").innerHTML=currentSpec.fields.map(([key,label,type,opts])=>{
+  const value=fieldValue(row||{},key);
+  if(type==="textarea")return '<label class="wide">'+label+'<textarea name="'+key+'">'+esc(value)+'</textarea></label>';
+  if(type==="select")return '<label>'+label+'<select name="'+key+'">'+opts.split("|").map(v=>'<option value="'+v+'" '+(String(value||"")===v?"selected":"")+'>'+v+'</option>').join("")+'</select></label>';
+  if(type==="checkbox")return '<label>'+label+'<input type="checkbox" name="'+key+'" '+(value===true?"checked":"")+'></label>';
+  return '<label>'+label+'<input name="'+key+'" type="'+type+'" value="'+esc(value)+'"></label>';
+ }).join("");
+ $("editor-status").textContent="";$("modal-back").classList.add("open");
+}
+function closeEditor(){$("modal-back").classList.remove("open")}
+$("modal-close").onclick=closeEditor;$("modal-cancel").onclick=closeEditor;$("modal-back").onclick=e=>{if(e.target===$("modal-back"))closeEditor()};
+$("editor-form").onsubmit=async e=>{
+ e.preventDefault();$("editor-status").textContent="Saving…";
+ const payload={};for(const f of currentSpec.fields){const [key,label,type]=f;const el=$("editor-form").elements[key];let v=type==="checkbox"?el.checked:el.value;if(type==="number")v=v===""?null:Number(v);if(key==="source_ids")v=v? v.split(",").map(x=>x.trim()).filter(Boolean):[];payload[key]=v}
+ if(currentSpec.table==="bibipet_books"&&!editingId){payload.author_id=sessionUser.id}
+ if(currentSpec.table==="bibipet_chapters")payload.updated_at=new Date().toISOString();
+ if(currentSpec.table==="bibipet_media_library")payload.updated_at=new Date().toISOString();
+ if(currentSpec.table==="bibipet_app_store_apps")payload.updated_at=new Date().toISOString();
+ let q;if(editingId){const key=currentSpec.table==="bibipet_chapters"?"chapter_key":"id";q=db.from(currentSpec.table).update(payload).eq(key,editingId)}else q=db.from(currentSpec.table).insert(payload);
+ const {error}=await q;if(error){$("editor-status").textContent="Save failed: "+error.message;return}
+ closeEditor();notify("మార్పులు సేవ్ అయ్యాయి.");render(currentView);
+};
+async function deleteRow(id){
+ if(!confirm("ఈ రికార్డును శాశ్వతంగా తొలగించాలా?"))return;
+ const key=currentSpec.table==="bibipet_chapters"?"chapter_key":"id";
+ const {error}=await db.from(currentSpec.table).delete().eq(key,id);
+ if(error){notify("Delete failed: "+error.message,true);return}notify("రికార్డు తొలగించబడింది.");render(currentView)
+}
+async function render(key,query){
+ currentView=key;
+ document.querySelectorAll("#nav button").forEach(b=>b.classList.toggle("active",b.dataset.view===key));
+ try{if(key==="overview")await overview();else await listView(key,query)}catch(e){notify("డేటా లోడ్ కాలేదు: "+e.message,true);$("view").innerHTML='<section class="panel"><h2>Data loading error</h2><p>'+esc(e.message)+'</p><button class="btn" onclick="location.reload()">Reload</button></section>'}
+}
+$("nav").querySelectorAll("button").forEach(b=>b.onclick=()=>render(b.dataset.view));
+$("signout").onclick=async()=>{await db.auth.signOut();location.replace("/author-login.html")};
+db.auth.onAuthStateChange((event)=>{if(event==="SIGNED_OUT")location.replace("/author-login.html")});
+(async()=>{const ok=await ensureAuthor();if(ok)await render("overview")})();
+})();
+</script>
+</body>
+</html>
