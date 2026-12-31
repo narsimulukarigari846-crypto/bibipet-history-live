@@ -100,7 +100,7 @@ function renderTable(spec,rows){
   else if(spec.table==="bibipet_media_library")cells=[esc(r.title),esc(r.player_type),esc(r.category||"—"),esc(r.source_type),pill(r.status)];
   else if(spec.table==="bibipet_books")cells=[esc(r.title)+"<div class='muted'>"+esc(r.subtitle||"")+"</div>",esc(r.original_file_name),esc(r.volume_number||"—"),pill(r.status)];
   else cells=[esc(r.name),esc(r.package_name||"")+"<div class='muted'>"+esc(r.version||"")+"</div>",esc(r.developer||"—"),pill(r.is_verified?"yes":"no"),pill(r.is_published?"yes":"no")];
-  cells.push('<div class="row-actions"><button class="btn secondary small" data-edit="'+esc(r.id||r.chapter_key)+'">Edit</button><button class="btn danger small" data-delete="'+esc(r.id||r.chapter_key)+'">Delete</button></div>');
+  cells.push('<div class="row-actions">'+(spec.table==="bibipet_books"?'<button class="btn small" data-read-book="'+esc(r.id)+'">📖 Read / వినండి</button>':"")+'<button class="btn secondary small" data-edit="'+esc(r.id||r.chapter_key)+'">Edit</button><button class="btn danger small" data-delete="'+esc(r.id||r.chapter_key)+'">Delete</button></div>');
   return "<tr>"+cells.map(c=>"<td>"+c+"</td>").join("")+"</tr>"
  }).join("");
  return '<div class="table-wrap"><table><thead><tr>'+headers.map(h=>"<th>"+h+"</th>").join("")+'</tr></thead><tbody>'+body+'</tbody></table></div>';
@@ -117,6 +117,7 @@ async function listView(key,query){
  $("refresh").onclick=()=>render(key);$("add").onclick=()=>openEditor(null);
  $("search-go").onclick=()=>render(key,$("search").value.trim());$("search").onkeydown=e=>{if(e.key==="Enter")$("search-go").click()};
  $("all-items").onclick=()=>render(key);if($("pending-items"))$("pending-items").onclick=()=>render(key,"pending");
+ $("table-area").querySelectorAll("[data-read-book]").forEach(b=>b.onclick=async()=>{const row=currentRows.find(r=>String(r.id)===b.dataset.readBook);if(!row?.file_path){notify("ఈ పుస్తకానికి PDF ఫైల్ జత కాలేదు.",true);return}b.disabled=true;try{const {data,error}=await db.storage.from("bibipet-books-private").createSignedUrl(row.file_path,3600);if(error)throw error;location.href="/author-book-reader.html?src="+encodeURIComponent(data.signedUrl)+"&title="+encodeURIComponent(row.title||"Bibipet History Book")}catch(e){notify("PDF తెరవలేకపోయాం: "+e.message,true)}finally{b.disabled=false}});
  $("table-area").querySelectorAll("[data-edit]").forEach(b=>b.onclick=()=>openEditor(currentRows.find(r=>String(r.id||r.chapter_key)===b.dataset.edit)));
  $("table-area").querySelectorAll("[data-delete]").forEach(b=>b.onclick=()=>deleteRow(b.dataset.delete));
 }
