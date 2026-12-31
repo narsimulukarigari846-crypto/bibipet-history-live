@@ -98,3 +98,26 @@ Each homepage book card opens its own dedicated public book page, not an outline
 - Existing visitor Edge Function SITE_VERSION and SOURCE_URL are stale relative to the current website version.json.
 - Desktop-site-on-phone responsive CSS has been committed on main but has not been physically retested.
 - Physical Android test #1 reported menu non-response, visitor form/photo popup problems and horse animation alignment; source fixes need physical retest.
+
+## Staging work completed in this review branch
+- Draft PR: https://github.com/narsimulukarigari846-crypto/bibipet-history-live/pull/1 (not merged; production untouched).
+- Staging release candidate version: 62. The staging header says RC, not LIVE.
+- Public homepage: all three book cards route to dedicated public book pages; hero/menu book links route to the library instead of the legacy outline.
+- Public book reader: page navigation, zoom, PDF.js page rendering, bookmark/TOC support, Telugu selectable-text panel, TTS, page-scoped Google Translate, graceful "not yet published" state, and retry/error state.
+- Edge Function source: added GET mode=book&volume=1..3. It returns only a published record and a short-lived signed URL from the private book bucket; no raw storage path is exposed. This is source-only and has NOT been deployed to Supabase.
+- Author book workflow: PDF-only input, 25 MB client-side limit matching the existing database constraint, volume 1..3 validation, real-PDF-required publishing, and explicit rights confirmation before setting published status.
+- Author Design Studio: added a first-stage editor for hero/about/heritage/gallery/timeline/books/three book cards/author/vision copy; preview uses the same live site iframe and publishing stores copy in the existing design config JSON.
+- Staging static-audit workflow: run 52884225247 completed SUCCESS. It checked release manifest, inline JavaScript syntax in five pages, and public-book/resolver wiring. This is not browser rendering, OAuth, PDF-file or device testing.
+- A prior staging test caught literal escaped newlines and malformed content-editor markup; both were corrected before the successful run. The cancelled/failing earlier attempts are retained in Actions history and are not hidden.
+
+## Still not complete / must remain release blockers
+- Actual public PDF files and verified distribution rights: none of the three book records exists yet (database count 0). Do not claim the books are published.
+- Supabase backend project is labelled "B2B Outskirts" while it contains Bibipet tables/functions. Do not change live schema, storage policies, or deploy functions until the project ownership/data separation is confirmed. Current branch only stages source.
+- Google OAuth provider and redirect configuration need an end-to-end test with the approved author account.
+- Full website CMS coverage is not yet complete: the first-stage content editor covers selected major text fields, not every section, gallery item, player record, ticker/news item, remote profile, timeline record, legal page or all dynamic content. Existing database editors cover chapters/sources/claims/drafts/media/books/apps.
+- Design presets/controls need browser/mobile/desktop preview testing; live CSS config already exists but rollback/version history UI is still incomplete.
+- Live ticker source freshness and 24/7 research worker/scheduler need independent verification. UI counters alone are not proof of continuous execution.
+- Render is still on commit bb11a3d... and Vercel has a free deployment rate limit. Exact cross-platform version parity is not achieved.
+- Visitor photo/name submission and mobile menu need physical retest after deployment.
+- Android physical test failures remain open. CI does not prove menu, camera/photo chooser, Back, WebView, sync or recovery on a real device.
+- Accessibility, OCR for scanned PDFs, full page translation beyond 4,200 characters, audio voice availability, browser compatibility, and security review remain open.
