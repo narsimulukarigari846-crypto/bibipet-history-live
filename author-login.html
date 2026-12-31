@@ -50,9 +50,8 @@ Google ద్వారా Login
      say('ఈ Google ఖాతాకు రచయిత అనుమతి లేదు. అనుమతించిన Gmail ఖాతాతో ప్రయత్నించండి.');
      return;
    }
-   say('రచయిత ఖాతా నిర్ధారించబడింది. ప్రధాన వెబ్‌సైట్‌కు వెళ్తున్నారు…');
-   sessionStorage.setItem('author_login_pending','1');
-   location.replace('/#author-control');
+   say('రచయిత ఖాతా నిర్ధారించబడింది. మీ ప్రత్యేక Dashboard తెరుస్తోంది…');
+   location.replace('/author-dashboard.html');
  }
  button.addEventListener('click',async()=>{
    button.disabled=true;say('Google Login తెరుచుకుంటోంది…');
