@@ -27,7 +27,7 @@ async function getLiveWebsiteVersion(): Promise<Record<string, unknown>> {
   const version = typeof rawVersion === "number" && Number.isSafeInteger(rawVersion)
     ? String(rawVersion)
     : typeof rawVersion === "string" ? rawVersion.trim() : "";
-  if (!/^[1-9]\\d*$/.test(version) || !Number.isSafeInteger(Number(version))) {
+  if (!/^[1-9]\d*$/.test(version) || !Number.isSafeInteger(Number(version))) {
     throw new Error("Live website returned an invalid version");
   }
   return {
