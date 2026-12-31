@@ -533,6 +533,37 @@ body{background:var(--bh-paper);color:#29362e}
  .header .author-login-shortcut{flex-basis:25px;width:25px;height:25px}
 }
 </style>
+
+<style id="bibipet-mobile-menu-fit-v2">
+@media(max-width:800px){
+ .header{z-index:100}
+ .header .brandrow{position:relative}
+ .header .nav.open{
+  position:absolute!important;top:100%!important;left:0!important;right:0!important;
+  display:flex!important;flex-direction:column!important;align-items:stretch!important;
+  gap:0!important;width:100%!important;max-height:min(72dvh,560px)!important;
+  overflow-y:auto!important;overflow-x:hidden!important;overscroll-behavior:contain;
+  -webkit-overflow-scrolling:touch;touch-action:pan-y;
+  padding:6px 14px max(12px,env(safe-area-inset-bottom))!important;
+  background:linear-gradient(160deg,#20382d,#1b2e25)!important;
+  border-top:1px solid #c7a66e!important;border-bottom:1px solid #c7a66e!important;
+  box-shadow:0 14px 28px #0006!important;scrollbar-width:thin;scrollbar-color:#b9975e #20382d;
+ }
+ .header .nav.open a{
+  display:flex!important;align-items:center!important;min-height:39px!important;
+  padding:8px 10px!important;margin:0!important;border-bottom:1px solid #ffffff20!important;
+  color:#f6ead6!important;font-size:12px!important;line-height:1.5!important;
+  white-space:normal!important;overflow-wrap:anywhere!important;
+ }
+ .header .nav.open a:last-child{border-bottom:0!important}
+ .header .nav.open a:after{display:none!important}
+ .header .nav.open a:active{background:#ffffff12!important}
+}
+@media(max-width:380px){
+ .header .nav.open{max-height:70dvh!important;padding-left:10px!important;padding-right:10px!important}
+ .header .nav.open a{min-height:36px!important;padding:7px 8px!important;font-size:11px!important}
+}
+</style>
 </head><body class="site-motion"><div id="bibipet-welcome-loader" role="status" aria-live="polite"><div class="bwl-card"><div class="bwl-kicker">WELCOME TO BIBIPET HERITAGE</div><h1 class="bwl-title">బీబీపేట్ మహోన్నత చరిత్ర</h1><p class="bwl-note">తెలంగాణ నేల సంస్కృతి, సంప్రదాయాలు, వీరగాథలు, వారసత్వ సంపదను అన్వేషించేందుకు విచ్చేసిన మీకు హృదయపూర్వక స్వాగతం!</p><div class="bwl-runway"><img class="bwl-horse" src="https://aqvnqdziuojbsczthtnn.supabase.co/storage/v1/object/public/bibipet-loader-assets/black-horse-rider-buffering-oneway.gif" alt="నల్ల గుర్రంపై స్వారీ చేస్తున్న వ్యక్తి యానిమేషన్"></div><div class="bwl-track"><div class="bwl-fill" id="bwl-fill"></div></div><div class="bwl-pct" id="bwl-pct">0%</div><div class="bwl-wait">మన గతాన్ని తెలుసుకుందాం… మన వారసత్వాన్ని భావితరాలకు అందిద్దాం.</div></div></div><audio id="bibipet-hoofbeat-audio" preload="auto" src="https://aqvnqdziuojbsczthtnn.supabase.co/storage/v1/object/public/bibipet-loader-assets/bibipet-horse-hooves.mp3"></audio><div class="progress" id="progress"></div>
 <div class="topline"><span>BIBIPET · KAMAREDDY · TELANGANA</span><span>మన ఊరు · మన వారసత్వం · మన చరిత్ర</span></div>
 <header class="header"><div class="brandrow"><a class="brand" href="#home" aria-label="Bibipet — A Glorious History home">
