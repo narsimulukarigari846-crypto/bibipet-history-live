@@ -1,7 +1,7 @@
 {
-  "version": "70",
+  "version": "71",
   "label": "LIVE",
-  "updatedAt": "2027-01-01T13:24:08.000Z",
-  "summary": "Add dedicated historical digital library hub",
+  "updatedAt": "2027-01-01T13:45:51.000Z",
+  "summary": "Add per-edition scanner and PDF download section",
   "refreshIntervalSeconds": 10
 }
