@@ -77,18 +77,13 @@ jobs:
           echo "- Vercel live version: $vercel_version (matches GitHub)" >> "$GITHUB_STEP_SUMMARY"
           echo "- Render live version: $render_version (matches GitHub)" >> "$GITHUB_STEP_SUMMARY"
 
-      - name: Check Supabase deployed version against source
+      - name: Check Supabase live version against canonical website manifest
         run: |
-          expected="$(python3 - <<'PY'
-          import re
-          from pathlib import Path
-          source = Path("supabase/functions/bibipet-visitor-api/index.ts").read_text()
-          match = re.search(r'const SITE_VERSION = "([^"]+)"', source)
-          if not match:
-              raise SystemExit("SITE_VERSION was not found in the checked-out source.")
-          print(match.group(1))
-          PY
-          )"
+          expected="$(jq -r '.version // empty' version.json)"
+          if [ -z "$expected" ]; then
+            echo "::error::GitHub version.json does not contain a version."
+            exit 1
+          fi
           response="$(curl --fail --silent --show-error --location --retry 3 --retry-delay 5 --retry-all-errors \
             "https://aqvnqdziuojbsczthtnn.supabase.co/functions/v1/bibipet-visitor-api?mode=version&ts=$(date +%s)")"
           actual="$(jq -r '.version // empty' <<< "$response")"
@@ -96,13 +91,13 @@ jobs:
             echo "::error::Supabase version endpoint did not return a version."
             exit 1
           fi
-          echo "Supabase deployed version: $actual"
-          echo "Supabase source version: $expected"
+          echo "GitHub canonical website version: $expected"
+          echo "Supabase live version response: $actual"
           if [ "$actual" != "$expected" ]; then
-            echo "::error::Supabase deployed version does not match the checked-out source version."
+            echo "::error::Supabase live version response does not match GitHub version.json."
             exit 1
           fi
-          echo "- Supabase Edge Function version: $actual (matches source)" >> "$GITHUB_STEP_SUMMARY"
+          echo "- Supabase version endpoint: $actual (matches canonical website manifest)" >> "$GITHUB_STEP_SUMMARY"
 
       - name: Summarize verified parity
         run: |
