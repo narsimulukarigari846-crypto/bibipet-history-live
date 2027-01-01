@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "currentVersion": 67,
+  "currentVersion": 68,
   "versions": [
     {
       "version": 35,
@@ -469,6 +469,20 @@
       "evidence": "Vercel production status: success · https://vercel.com/narsimulukarigari846-6959/bibipet-history-live/68yieRKpGxdJxcJkNDDDKcVQn2AQ",
       "sourceCommitSha": "101fcc260216f2ab897cbd00d16826372a99f55f",
       "commitUrl": "https://github.com/narsimulukarigari846-crypto/bibipet-history-live/commit/101fcc260216f2ab897cbd00d16826372a99f55f"
+    },
+    {
+      "version": 68,
+      "status": "LIVE",
+      "releaseDate": "2027-01-01T05:53:11.000Z",
+      "releaseDateLabel": "01 జనవరి, 2027 11:23 AMకి IST",
+      "title": "Add Indur Vol 02 sourced research draft",
+      "feature": "Add Indur Vol 02 sourced research draft. మారిన ఫైళ్లు: research/vol02-indur-research-edition-0.1.md",
+      "why": "ఈ మార్పును ప్రొడక్షన్ వెబ్‌సైట్‌లో ప్రజలకు అందుబాటులోకి తీసుకురావడానికి.",
+      "how": "GitHub main branch commitను Vercel Production విజయవంతంగా deploy చేసినట్లు నిర్ధారించిన తర్వాత ఈ విడుదల రికార్డును ఆటోమేటిక్‌గా నమోదు చేశాము. మారిన ఫైళ్లు: research/vol02-indur-research-edition-0.1.md",
+      "benefit": "ఈ వెర్షన్‌లో విడుదలైన మార్పులు లైవ్ వెబ్‌సైట్‌లో అందుబాటులో ఉంటాయి.",
+      "evidence": "Vercel production status: success · https://vercel.com/narsimulukarigari846-6959/bibipet-history-live/2oiBdqFLfq5t6WLxwFDdUHhae63Y",
+      "sourceCommitSha": "627f7af51045e31b388f0906f8aa57fe059270a2",
+      "commitUrl": "https://github.com/narsimulukarigari846-crypto/bibipet-history-live/commit/627f7af51045e31b388f0906f8aa57fe059270a2"
     }
   ]
 }
