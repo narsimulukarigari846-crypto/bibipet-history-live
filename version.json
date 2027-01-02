@@ -1,7 +1,7 @@
 {
-  "version": "76",
+  "version": "77",
   "label": "LIVE",
-  "updatedAt": "2027-01-02T06:04:05.000Z",
-  "summary": "Add expanded Vol 01 author profile to public reader",
+  "updatedAt": "2027-01-02T06:04:11.000Z",
+  "summary": "Add Vol 01 author profile shortcut to bookshelf",
   "refreshIntervalSeconds": 10
 }
