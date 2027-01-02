@@ -1,7 +1,7 @@
 {
-  "version": "74",
+  "version": "75",
   "label": "LIVE",
-  "updatedAt": "2027-01-02T03:58:21.000Z",
-  "summary": "Add protected Review and Cancel Queue to author dashboard",
+  "updatedAt": "2027-01-02T04:25:38.000Z",
+  "summary": "fix(author): include needs-review claims in review queue",
   "refreshIntervalSeconds": 10
 }
