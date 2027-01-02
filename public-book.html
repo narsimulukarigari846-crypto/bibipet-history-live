@@ -35,7 +35,7 @@ if(!book&&key.startsWith("state-")){const i=Number(key.slice(6))-1;if(i>=0&&i<st
 if(!book&&key.startsWith("ut-")){const i=Number(key.slice(3))-1;if(i>=0&&i<uts.length)book={title:uts[i]+" చరిత్ర",description:uts[i]+" ప్రాంతపు భౌగోళిక, ప్రాచీన–ఆధునిక చరిత్ర, స్థానిక సమాజాలు, భాషలు, వృత్తులు, మతాలు, విద్య, సాంకేతికత, పరిపాలనా పరిణామాలు మరియు సాంస్కృతిక వారసత్వం.",publication:"గ్రంథ స్థితి: కేంద్రపాలిత ప్రాంత చరిత్ర పరిశోధన ప్రాజెక్టు నమోదు చేయబడింది. పూర్తి పాఠ్యం మరియు PDF ఇంకా ప్రచురించబడలేదు."};}
 book=book||books.bibipet;
 document.title=book.title+" · Bibipet History";document.getElementById("title").textContent=book.title;document.getElementById("description").textContent=book.description;document.getElementById("publication").textContent=book.publication;
-const src=q.get("pdf"),$=id=>document.getElementById(id);let pdf=null,n=1,scale=1,text="";if(src&&/^https:\/\//i.test(src)){$("download-book").href=src;$("download-book").style.pointerEvents="auto";$("download-book").style.opacity="1";$("download-book").removeAttribute("aria-disabled");$("download-status").textContent="పూర్తి PDF సిద్ధంగా ఉంది. నొక్కితే ఈ సంచిక మొత్తం ఫైల్ డౌన్‌లోడ్ అవుతుంది.";}
+let src=q.get("pdf");const $=id=>document.getElementById(id);let pdf=null,n=1,scale=1,text="";if(src&&/^https:\/\//i.test(src)){$("download-book").href=src;$("download-book").style.pointerEvents="auto";$("download-book").style.opacity="1";$("download-book").removeAttribute("aria-disabled");$("download-status").textContent="పూర్తి PDF సిద్ధంగా ఉంది. నొక్కితే ఈ సంచిక మొత్తం ఫైల్ డౌన్‌లోడ్ అవుతుంది.";}
 function status(s,err=false){$("placeholder").textContent=s;$("placeholder").classList.toggle("error",err)}
 function controls(){$("prev").disabled=!pdf||n<=1;$("next").disabled=!pdf||n>=pdf.numPages;$("translate").disabled=!text}
 async function draw(){if(!pdf)return;const p=await pdf.getPage(n),base=p.getViewport({scale:1}),fit=Math.min(1.5,(innerWidth-50)/base.width),v=p.getViewport({scale:fit*scale}),dpr=Math.min(devicePixelRatio||1,2),cv=$("page"),ctx=cv.getContext("2d");cv.width=v.width*dpr;cv.height=v.height*dpr;cv.style.width=v.width+"px";cv.style.height=v.height+"px";await p.render({canvasContext:ctx,viewport:v,transform:dpr===1?null:[dpr,0,0,dpr,0,0]}).promise;const tc=await p.getTextContent();text=tc.items.map(x=>x.str).join(" ").replace(/\s+/g," ").trim();$("page-text").textContent=text||"ఈ పేజీలో selectable text లేదు. OCR అవసరం."; $("pageinfo").textContent="పేజీ "+n+" / "+pdf.numPages;$("placeholder").classList.add("hidden");controls()}
@@ -70,6 +70,21 @@ async function loadChapterUpdates(){
   $("chapter-updates").hidden=false;
  }catch(error){console.warn("Vol-01 chapter updates are temporarily unavailable",error)}
 }
-window.addEventListener("resize",()=>{if(pdf)draw()});init();loadChapterUpdates();
+async function loadBookPdf(){
+ try{
+  const response=await fetch("https://aqvnqdziuojbsczthtnn.supabase.co/functions/v1/bibipet-vol01-pdf-link",{method:"GET",headers:{"apikey":"sb_publishable_PTJx0a4tRfnzoAHdJieaGw_UNw2aQvj"},cache:"no-store"});
+  const payload=await response.json();
+  if(!response.ok||!payload.ok||!payload.pdf_url)throw new Error("PDF link unavailable");
+  src=payload.pdf_url;
+  $("download-book").href=src;$("download-book").style.pointerEvents="auto";$("download-book").style.opacity="1";$("download-book").removeAttribute("aria-disabled");
+  $("download-status").textContent="బీబీపేట్ మహోన్నత చరిత్ర PDF సిద్ధంగా ఉంది. అసలు PDFను మార్చకుండా ఇక్కడ చదవవచ్చు లేదా డౌన్‌లోడ్ చేసుకోవచ్చు.";
+  $("publication").textContent="గ్రంథ స్థితి: PDF పబ్లిక్ రీడర్‌కు అనుసంధానించబడింది. కొత్త పరిశోధన చేర్పులు ఆమోదం తర్వాత మాత్రమే అదనంగా కనిపిస్తాయి.";
+  await init();
+ }catch(error){
+  $("pageinfo").textContent="PDF తాత్కాలికంగా అందుబాటులో లేదు";
+  status("పుస్తక PDF లింక్‌ను ఇప్పుడే తెరవలేకపోయాం. కొద్దిసేపటి తర్వాత మళ్లీ ప్రయత్నించండి.",true);
+ }
+}
+window.addEventListener("resize",()=>{if(pdf)draw()});if(src){init()}else if(key==="bibipet"){loadBookPdf()}else{init()}loadChapterUpdates();
 })();
 </script></body></html>
