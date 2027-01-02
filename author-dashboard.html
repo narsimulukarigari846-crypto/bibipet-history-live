@@ -183,7 +183,7 @@ async function reviewCancelQueue(){
  const sources = [
   {key:"drafts",table:"bibipet_chapter_drafts",label:"Research Drafts",status:"status",allowed:["needs_review"],date:"created_at",title:"title",body:"draft_body"},
   {key:"sources",table:"bibipet_sources",label:"Sources",status:"review_status",allowed:["unreviewed","needs_review"],date:"created_at",title:"title",body:"research_notes"},
-  {key:"claims",table:"bibipet_claims",label:"చరిత్ర వాదనలు",status:"review_status",allowed:["unreviewed"],date:"created_at",title:"claim_text",body:"rationale"},
+  {key:"claims",table:"bibipet_claims",label:"చరిత్ర వాదనలు",status:"review_status",allowed:["unreviewed","needs_review"],date:"created_at",title:"claim_text",body:"rationale"},
   {key:"submissions",table:"history_contributions",label:"ప్రజల చరిత్ర సమర్పణలు",status:"review_status",allowed:["pending"],date:"created_at",title:"subject",body:"note"}
  ];
  const results = await Promise.all(sources.map(async s=>{
