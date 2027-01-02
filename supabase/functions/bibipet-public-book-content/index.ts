@@ -25,13 +25,6 @@ Deno.serve(async (req: Request) => {
       .from("bibipet_chapters")
       .select("chapter_key,title,body,updated_at")
       .eq("status", "published")
-      .in("chapter_key", [
-        "introduction-and-geography","ancient-regional-history","buruj-and-built-heritage",
-        "tanks-and-irrigation","agriculture-and-betel-leaf","floods-and-waterways",
-        "village-records-and-identity","education-history","health-services",
-        "temples-and-religious-heritage","festivals-and-folk-culture",
-        "community-contributors","literature-and-oral-memories"
-      ])
       .order("updated_at", { ascending: true })
       .limit(100);
     if (error) throw error;
