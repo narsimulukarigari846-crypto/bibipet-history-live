@@ -9,3 +9,12 @@ verify_jwt = false
 
 [functions.bibipet-vol01-pdf-link]
 verify_jwt = false
+
+[functions.bibipet-research-worker]
+verify_jwt = false
+
+[functions.bibipet-research-queue]
+verify_jwt = false
+
+[functions.bibipet-source-discovery]
+verify_jwt = false

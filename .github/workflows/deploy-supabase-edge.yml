@@ -7,6 +7,9 @@ on:
       - "supabase/functions/bibipet-publish-approved/**"
       - "supabase/functions/bibipet-public-book-content/**"
       - "supabase/functions/bibipet-vol01-pdf-link/**"
+      - "supabase/functions/bibipet-research-worker/**"
+      - "supabase/functions/bibipet-research-queue/**"
+      - "supabase/functions/bibipet-source-discovery/**"
       - "supabase/config.toml"
   workflow_dispatch:
 permissions:
@@ -43,6 +46,22 @@ jobs:
         env:
           SUPABASE_ACCESS_TOKEN: ${{ secrets.SUPABASE_ACCESS_TOKEN }}
         run: supabase functions deploy bibipet-visitor-api --remote=aqvnqdziuojbsczthtnn --no-verify-jwt --yes
+
+      - name: Deploy nightly research source discovery
+        if: steps.credential.outputs.configured == 'true'
+        env:
+          SUPABASE_ACCESS_TOKEN: ${{ secrets.SUPABASE_ACCESS_TOKEN }}
+        run: supabase functions deploy bibipet-source-discovery --remote=aqvnqdziuojbsczthtnn --no-verify-jwt --yes
+      - name: Deploy nightly research queue
+        if: steps.credential.outputs.configured == 'true'
+        env:
+          SUPABASE_ACCESS_TOKEN: ${{ secrets.SUPABASE_ACCESS_TOKEN }}
+        run: supabase functions deploy bibipet-research-queue --remote=aqvnqdziuojbsczthtnn --no-verify-jwt --yes
+      - name: Deploy nightly research worker
+        if: steps.credential.outputs.configured == 'true'
+        env:
+          SUPABASE_ACCESS_TOKEN: ${{ secrets.SUPABASE_ACCESS_TOKEN }}
+        run: supabase functions deploy bibipet-research-worker --remote=aqvnqdziuojbsczthtnn --no-verify-jwt --yes
       - name: Deploy Vol-01 approved chapter publisher
         if: steps.credential.outputs.configured == 'true'
         env:
