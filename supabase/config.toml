@@ -1,2 +1,11 @@
 [functions.bibipet-visitor-api]
 verify_jwt = false
+
+[functions.bibipet-publish-approved]
+verify_jwt = false
+
+[functions.bibipet-public-book-content]
+verify_jwt = false
+
+[functions.bibipet-vol01-pdf-link]
+verify_jwt = false
