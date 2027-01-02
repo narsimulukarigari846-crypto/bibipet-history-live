@@ -1,7 +1,7 @@
 {
-  "version": "75",
+  "version": "76",
   "label": "LIVE",
-  "updatedAt": "2027-01-02T04:25:38.000Z",
-  "summary": "fix(author): include needs-review claims in review queue",
+  "updatedAt": "2027-01-02T06:04:05.000Z",
+  "summary": "Add expanded Vol 01 author profile to public reader",
   "refreshIntervalSeconds": 10
 }
