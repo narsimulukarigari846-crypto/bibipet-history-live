@@ -37,7 +37,7 @@ function inferChapterKey(task: any, sources: any[] = []): string | null {
   const titleRules: Array<[string[], string]> = [
     [["mpps","zphs","school","education","teacher","student"],"education-history"],
     [["hospital","health","phc","unani","dispensary","medical"],"health-services"],
-    [["temple","hanuman","nagareswara","venugopala","shiva temple"],"temples-and-religious-heritage"],
+    [["temple","hanuman","nagareswara","venugopala","shiva temple","endowment"],"temples-and-religious-heritage"],
     [["tank","cheruvu","irrigation","ayacut","dam","canal","bhavani","edlakatla"],"tanks-and-irrigation"],
     [["flood","bridge","stream","mattadi","alugu","vagu"],"floods-and-waterways"],
     [["betel","agriculture","farmer","crop","beedi"],"agriculture-and-betel-leaf"],
@@ -45,8 +45,8 @@ function inferChapterKey(task: any, sources: any[] = []): string | null {
     [["foundation","community","ambulance","service","contributor"],"community-contributors"],
     [["buruj","fort","fortification"],"buruj-and-built-heritage"],
     [["inscription","epigraph","yadaram","kakatiya","chalukya","satavahana","buddhist"],"ancient-regional-history"],
-    [["census","population","household","village directory","revenue","taluk","mandal","village code","administrative"],"village-records-and-identity"],
-    [["map","survey","boundary","topo","geography","coordinates","drainage"],"introduction-and-geography"]
+    [["map","survey","boundary","topo","geography","coordinates","drainage"],"introduction-and-geography"],
+    [["census","population","household","village directory","revenue","taluk","mandal","village code","administrative"],"village-records-and-identity"]
   ];
   for (const [terms, key] of titleRules) if (terms.some((term) => titles.includes(term))) return key;
   const defaults: Record<string, string> = {

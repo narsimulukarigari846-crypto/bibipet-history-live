@@ -6,6 +6,14 @@ const cors = {
   "Access-Control-Allow-Methods": "POST, OPTIONS",
 };
 
+const VALID_CHAPTER_KEYS = new Set([
+  "introduction-and-geography","ancient-regional-history","buruj-and-built-heritage",
+  "tanks-and-irrigation","agriculture-and-betel-leaf","floods-and-waterways",
+  "village-records-and-identity","education-history","health-services",
+  "temples-and-religious-heritage","festivals-and-folk-culture",
+  "community-contributors","literature-and-oral-memories"
+]);
+
 Deno.serve(async (req: Request) => {
   if (req.method === "OPTIONS") return new Response("ok", { headers: cors });
   if (req.method !== "POST") return Response.json({ ok: false, error: "POST required" }, { status: 405, headers: cors });
@@ -34,6 +42,10 @@ Deno.serve(async (req: Request) => {
 
   for (const draft of drafts ?? []) {
     const sourceIds = Array.isArray(draft.source_ids) ? [...new Set(draft.source_ids)] : [];
+    if (!VALID_CHAPTER_KEYS.has(String(draft.chapter_key ?? ""))) {
+      skipped.push({ draft_id: draft.id, reason: "Draft chapter key is not one of the approved Vol-01 chapters" });
+      continue;
+    }
     if (!draft.chapter_key || !draft.title || typeof draft.draft_body !== "string" || draft.draft_body.trim().length < 300) {
       skipped.push({ draft_id: draft.id, reason: "Draft is incomplete or too short" });
       continue;
