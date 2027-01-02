@@ -1,7 +1,7 @@
 {
-  "version": "73",
+  "version": "74",
   "label": "LIVE",
-  "updatedAt": "2027-01-02T03:33:05.000Z",
-  "summary": "Use canonical Vol-01 title in the digital library",
+  "updatedAt": "2027-01-02T03:58:21.000Z",
+  "summary": "Add protected Review and Cancel Queue to author dashboard",
   "refreshIntervalSeconds": 10
 }
