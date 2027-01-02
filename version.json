@@ -1,7 +1,7 @@
 {
-  "version": "72",
+  "version": "73",
   "label": "LIVE",
-  "updatedAt": "2027-01-02T03:31:28.000Z",
-  "summary": "Additive Vol-01 approved chapter update feed",
+  "updatedAt": "2027-01-02T03:33:05.000Z",
+  "summary": "Use canonical Vol-01 title in the digital library",
   "refreshIntervalSeconds": 10
 }
