@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "currentVersion": 71,
+  "currentVersion": 72,
   "versions": [
     {
       "version": 35,
@@ -525,6 +525,20 @@
       "evidence": "Vercel production status: success · https://vercel.com/narsimulukarigari846-6959/bibipet-history-live/qyF71VVjitEDbLz9WQoGDwwLhHUm",
       "sourceCommitSha": "22b2cb636ec2a6996b9b2b9b9e1ab4072bad9f72",
       "commitUrl": "https://github.com/narsimulukarigari846-crypto/bibipet-history-live/commit/22b2cb636ec2a6996b9b2b9b9e1ab4072bad9f72"
+    },
+    {
+      "version": 72,
+      "status": "LIVE",
+      "releaseDate": "2027-01-02T03:31:28.000Z",
+      "releaseDateLabel": "02 జనవరి, 2027 09:01 AMకి IST",
+      "title": "Additive Vol-01 approved chapter update feed",
+      "feature": "Additive Vol-01 approved chapter update feed. మారిన ఫైళ్లు: public-book.html",
+      "why": "ఈ మార్పును ప్రొడక్షన్ వెబ్‌సైట్‌లో ప్రజలకు అందుబాటులోకి తీసుకురావడానికి.",
+      "how": "GitHub main branch commitను Vercel Production విజయవంతంగా deploy చేసినట్లు నిర్ధారించిన తర్వాత ఈ విడుదల రికార్డును ఆటోమేటిక్‌గా నమోదు చేశాము. మారిన ఫైళ్లు: public-book.html",
+      "benefit": "ఈ వెర్షన్‌లో విడుదలైన మార్పులు లైవ్ వెబ్‌సైట్‌లో అందుబాటులో ఉంటాయి.",
+      "evidence": "Vercel production status: success · https://vercel.com/narsimulukarigari846-6959/bibipet-history-live/7H5zDjqp9QePzGxjsEMRG59mJe9a",
+      "sourceCommitSha": "8703a0c162a7a46e346f3b3c6bce81e1dc95167e",
+      "commitUrl": "https://github.com/narsimulukarigari846-crypto/bibipet-history-live/commit/8703a0c162a7a46e346f3b3c6bce81e1dc95167e"
     }
   ]
 }
