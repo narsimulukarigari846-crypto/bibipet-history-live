@@ -30,6 +30,7 @@ main{padding:24px;min-width:0}.page-head{display:flex;align-items:flex-start;jus
   <button data-view="sources"><span>◈</span>Sources / ఆధారాలు</button>
   <button data-view="claims"><span>✓</span>చరిత్ర వాదనలు</button>
   <button data-view="drafts"><span>✎</span>Research Drafts</button>
+  <button data-view="review-cancel"><span>⌕</span>Review &amp; Cancel Queue</button>
   <button data-view="media"><span>♫</span>Media Library</button>
   <button data-view="books"><span>▣</span>Books</button>
   <button data-view="apps"><span>▦</span>App Store</button>
@@ -178,10 +179,26 @@ function studioView(){
  $("design-publish").onclick=async()=>{const btn=$("design-publish");btn.disabled=true;$("design-status").textContent="Publishing live design…";try{const {error}=await db.from("site_design_settings").upsert({id:"global",config:designConfig,updated_at:new Date().toISOString(),updated_by:sessionUser.id},{onConflict:"id"});if(error)throw error;$("design-status").textContent="Published successfully. Public website will refresh the new design automatically.";notify("Website design Live‌లో Publish అయింది.");}catch(e){$("design-status").textContent="Publish failed: "+e.message;notify("Design Publish కాలేదు: "+e.message,true)}finally{btn.disabled=false}};
  setTimeout(()=>studioApply(designConfig),900);
 }
+async function reviewCancelQueue(){
+ const sources = [
+  {key:"drafts",table:"bibipet_chapter_drafts",label:"Research Drafts",status:"status",allowed:["needs_review"],date:"created_at",title:"title",body:"draft_body"},
+  {key:"sources",table:"bibipet_sources",label:"Sources",status:"review_status",allowed:["unreviewed","needs_review"],date:"created_at",title:"title",body:"research_notes"},
+  {key:"claims",table:"bibipet_claims",label:"చరిత్ర వాదనలు",status:"review_status",allowed:["unreviewed"],date:"created_at",title:"claim_text",body:"rationale"},
+  {key:"submissions",table:"history_contributions",label:"ప్రజల చరిత్ర సమర్పణలు",status:"review_status",allowed:["pending"],date:"created_at",title:"subject",body:"note"}
+ ];
+ const results = await Promise.all(sources.map(async s=>{
+  const {data,error}=await db.from(s.table).select("*").in(s.status,s.allowed).order(s.date,{ascending:false}).limit(100);
+  if(error)throw new Error(s.label+": "+error.message);
+  return {spec:s,rows:data||[]};
+ }));
+ const total=results.reduce((n,x)=>n+x.rows.length,0);
+ $("view").innerHTML='<div class="page-head"><div><h1>Review &amp; Cancel Queue</h1><p>కొత్తగా వచ్చిన లేదా ఇంకా పరిశీలనలో ఉన్న అంశాల ప్రత్యేక తనిఖీ జాబితా.</p></div><div class="actions"><button class="btn secondary" id="queue-refresh">↻ Refresh</button></div></div><div class="notice warn">ఈ జాబితా స్వయంచాలకంగా ఏదీ Cancel చేయదు. Approved / Published అధ్యాయాలు, పుస్తకాలు, PDFs, Live కంటెంట్ ఈ Queueలో చేర్చబడవు. ప్రతి అంశాన్ని ఆధారాలతో పరిశీలించి మాత్రమే నిర్ణయం తీసుకోవాలి.</div><div class="cards"><div class="stat"><small>పరిశీలనకు ఉన్న అంశాలు</small><strong>'+total+'</strong></div><div class="stat"><small>స్వయంచాలకంగా Cancel చేసినవి</small><strong>0</strong></div><div class="stat"><small>Published / Live రక్షణ</small><strong>ON</strong></div><div class="stat"><small>Bulk Cancel</small><strong>OFF</strong></div></div><section class="panel"><h2>ప్రత్యేక తనిఖీ జాబితా</h2><p style="font-size:12px;line-height:1.7;color:#657367">ప్రతి రికార్డు యొక్క శీర్షిక, పూర్తి వివరాలు, మూలాధారాలు, తేదీ, ప్రస్తుత స్థితి పరిశీలించాలి. సరైన ఆధారాలు ఉన్నవి కొనసాగాలి; డూప్లికేట్, సంబంధంలేని లేదా ఆధారరహిత అంశాలను మాత్రమే తిరస్కరించాలి. ఈ UIలో assistant-review verdict లేకుండా Cancel చర్య అందుబాటులో ఉండదు.</p></section>'+results.map(({spec,rows})=>'<section class="panel"><h2>'+spec.label+' · '+rows.length+'</h2>'+(rows.length?'<div class="table-wrap"><table><thead><tr><th>శీర్షిక / విషయం</th><th>వివరాలు</th><th>స్థితి</th><th>తేదీ</th></tr></thead><tbody>'+rows.map(row=>'<tr><td>'+esc(row[spec.title]||"—")+'</td><td>'+esc(String(row[spec.body]||"").slice(0,360))+'</td><td>'+pill(row[spec.status])+'</td><td>'+date(row[spec.date])+'</td></tr>').join("")+'</tbody></table></div>':'<div class="empty">పరిశీలనకు అంశాలు లేవు.</div>')+'</section>').join("");
+ $("queue-refresh").onclick=()=>render("review-cancel");
+}
 async function render(key,query){
  currentView=key;
  document.querySelectorAll("#nav button").forEach(b=>b.classList.toggle("active",b.dataset.view===key));
- try{if(key==="overview")await overview();else if(key==="studio")await studioLoad();else await listView(key,query)}catch(e){notify("డేటా లోడ్ కాలేదు: "+e.message,true);$("view").innerHTML='<section class="panel"><h2>Data loading error</h2><p>'+esc(e.message)+'</p><button class="btn" onclick="location.reload()">Reload</button></section>'}
+ try{if(key==="overview")await overview();else if(key==="studio")await studioLoad();else if(key==="review-cancel")await reviewCancelQueue();else await listView(key,query)}catch(e){notify("డేటా లోడ్ కాలేదు: "+e.message,true);$("view").innerHTML='<section class="panel"><h2>Data loading error</h2><p>'+esc(e.message)+'</p><button class="btn" onclick="location.reload()">Reload</button></section>'}
 }
 $("nav").querySelectorAll("button").forEach(b=>b.onclick=()=>render(b.dataset.view));
 $("signout").onclick=async()=>{await db.auth.signOut();location.replace("/author-login.html")};
